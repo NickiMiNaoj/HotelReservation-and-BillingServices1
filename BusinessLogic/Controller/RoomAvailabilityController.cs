@@ -22,18 +22,14 @@ namespace BusinessLogic.Controller
             DateTime checkIn,
             DateTime checkOut,
             string roomType,
-            decimal minPrice,
-            decimal maxPrice)
+            string statusFilter = "Available")
         {
             try
             {
-                if (maxPrice > 0m && minPrice > maxPrice)
-                    throw new Exception("Min Price cannot be greater than Max Price.");
-
                 if (checkOut < checkIn)
                     throw new Exception("Check-Out date/time cannot be earlier than Check-In.");
 
-                return repository.SearchAvailableRooms(checkIn, checkOut, roomType, minPrice, maxPrice);
+                return repository.SearchRoomsByStatus(checkIn, checkOut, roomType, statusFilter);
             }
             catch (Exception ex)
             {

@@ -10,7 +10,7 @@ namespace BusinessLogic.Repository
     public class EmployeeRepository
     {
         // Returns the employee when the login is valid, or null when it is not
-        public Employee Login(string username, string password, string role)
+        public Employee? Login(string username, string password)
         {
             using (SqlConnection conn = new SqlConnection(DatabaseConfig.ConnectionString))
             using (SqlCommand cmd = new SqlCommand("usp_Employee_Login", conn))
@@ -18,7 +18,6 @@ namespace BusinessLogic.Repository
                 cmd.CommandType = CommandType.StoredProcedure;
                 cmd.Parameters.AddWithValue("@Username", username);
                 cmd.Parameters.AddWithValue("@Password", password);
-                cmd.Parameters.AddWithValue("@Role", role);
 
                 conn.Open();
                 using (SqlDataReader reader = cmd.ExecuteReader())
@@ -28,9 +27,9 @@ namespace BusinessLogic.Repository
                         return new Employee
                         {
                             EmployeeID = Convert.ToInt32(reader["EmployeeID"]),
-                            FullName = reader["FullName"].ToString(),
-                            Username = reader["Username"].ToString(),
-                            Role = reader["Role"].ToString(),
+                            FullName = reader["FullName"].ToString() ?? string.Empty,
+                            Username = reader["Username"].ToString() ?? string.Empty,
+                            Role = reader["Role"].ToString() ?? string.Empty,
                             AccountStatus = "Active"
                         };
                     }
@@ -111,10 +110,10 @@ namespace BusinessLogic.Repository
                         employees.Add(new Employee
                         {
                             EmployeeID = Convert.ToInt32(reader["EmployeeID"]),
-                            FullName = reader["FullName"].ToString(),
-                            Username = reader["Username"].ToString(),
-                            Role = reader["Role"].ToString(),
-                            AccountStatus = reader["AccountStatus"].ToString()
+                            FullName = reader["FullName"].ToString() ?? string.Empty,
+                            Username = reader["Username"].ToString() ?? string.Empty,
+                            Role = reader["Role"].ToString() ?? string.Empty,
+                            AccountStatus = reader["AccountStatus"].ToString() ?? string.Empty
                         });
                     }
                 }

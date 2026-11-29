@@ -15,7 +15,7 @@ namespace BusinessLogic.Controller
         private static readonly string[] ValidStatuses = { "Active", "Inactive" };
 
         // Returns the employee on success, or null with a message on failure
-        public Employee Login(string username, string password, string role, out string message)
+        public Employee? Login(string username, string password, out string message)
         {
             message = string.Empty;
 
@@ -24,17 +24,12 @@ namespace BusinessLogic.Controller
                 message = "Please enter your username and password.";
                 return null;
             }
-            if (string.IsNullOrWhiteSpace(role))
-            {
-                message = "Please select a role.";
-                return null;
-            }
 
             try
             {
-                Employee employee = _repository.Login(username.Trim(), password, role);
+                Employee? employee = _repository.Login(username.Trim(), password);
                 if (employee == null)
-                    message = "Invalid username, password, or role.";
+                    message = "Invalid username or password, or account is inactive.";
                 return employee;
             }
             catch (SqlException ex)
@@ -46,7 +41,7 @@ namespace BusinessLogic.Controller
 
         public bool AddEmployee(Employee employee, out string message)
         {
-            string error = Validate(employee, passwordRequired: true);
+            string? error = Validate(employee, passwordRequired: true);
             if (error != null)
             {
                 message = error;
@@ -61,7 +56,7 @@ namespace BusinessLogic.Controller
             }
             catch (SqlException ex)
             {
-                message = ex.Message;   // e.g. "Username already exists."
+                message = ex.Message; // e.g. "Username already exists."
                 return false;
             }
         }
@@ -74,7 +69,7 @@ namespace BusinessLogic.Controller
                 return false;
             }
 
-            string error = Validate(employee, passwordRequired: false);
+            string? error = Validate(employee, passwordRequired: false);
             if (error != null)
             {
                 message = error;
@@ -110,7 +105,7 @@ namespace BusinessLogic.Controller
             }
             catch (SqlException ex)
             {
-                message = ex.Message;   // e.g. "Cannot deactivate the last active Admin account."
+                message = ex.Message; // e.g. "Cannot deactivate the last active Admin account."
                 return false;
             }
         }
@@ -121,7 +116,7 @@ namespace BusinessLogic.Controller
         }
 
         // Returns an error message, or null when everything is valid
-        private string Validate(Employee employee, bool passwordRequired)
+        private string? Validate(Employee employee, bool passwordRequired)
         {
             if (string.IsNullOrWhiteSpace(employee.FullName))
                 return "Full name is required.";
