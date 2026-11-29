@@ -36,12 +36,8 @@
             pnlLogin = new Panel();
             pnlCard = new Panel();
             btnExit = new Button();
-            lnkForgotPassword = new LinkLabel();
             btnLogin = new Button();
             chkShowPassword = new CheckBox();
-            chkRememberMe = new CheckBox();
-            cboRole = new ComboBox();
-            lblRole = new Label();
             txtPassword = new TextBox();
             lblPassword = new Label();
             txtUsername = new TextBox();
@@ -112,53 +108,38 @@
             pnlCard.Anchor = AnchorStyles.None;
             pnlCard.BackColor = Color.White;
             pnlCard.Controls.Add(btnExit);
-            pnlCard.Controls.Add(lnkForgotPassword);
             pnlCard.Controls.Add(btnLogin);
             pnlCard.Controls.Add(chkShowPassword);
-            pnlCard.Controls.Add(chkRememberMe);
-            pnlCard.Controls.Add(cboRole);
-            pnlCard.Controls.Add(lblRole);
             pnlCard.Controls.Add(txtPassword);
             pnlCard.Controls.Add(lblPassword);
             pnlCard.Controls.Add(txtUsername);
             pnlCard.Controls.Add(lblUsername);
             pnlCard.Controls.Add(lblSubtitle);
             pnlCard.Controls.Add(lblTitle);
-            pnlCard.Location = new Point(151, 80);
+            pnlCard.Location = new Point(151, 125);
             pnlCard.Name = "pnlCard";
-            pnlCard.Size = new Size(420, 560);
+            pnlCard.Size = new Size(420, 465);
             pnlCard.TabIndex = 0;
             // 
             // btnExit
             // 
             btnExit.BackColor = Color.Silver;
             btnExit.Font = new Font("Calisto MT", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnExit.Location = new Point(19, 505);
+            btnExit.Location = new Point(19, 385);
             btnExit.Name = "btnExit";
             btnExit.Size = new Size(384, 45);
-            btnExit.TabIndex = 7;
+            btnExit.TabIndex = 4;
             btnExit.Text = "Exit";
             btnExit.UseVisualStyleBackColor = false;
-            // 
-            // lnkForgotPassword
-            // 
-            lnkForgotPassword.AutoSize = true;
-            lnkForgotPassword.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lnkForgotPassword.Location = new Point(151, 470);
-            lnkForgotPassword.Name = "lnkForgotPassword";
-            lnkForgotPassword.Size = new Size(118, 19);
-            lnkForgotPassword.TabIndex = 6;
-            lnkForgotPassword.TabStop = true;
-            lnkForgotPassword.Text = "Forgot Password?";
             // 
             // btnLogin
             // 
             btnLogin.BackColor = SystemColors.GradientActiveCaption;
             btnLogin.Font = new Font("Calisto MT", 14F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnLogin.Location = new Point(19, 400);
+            btnLogin.Location = new Point(19, 315);
             btnLogin.Name = "btnLogin";
             btnLogin.Size = new Size(384, 55);
-            btnLogin.TabIndex = 5;
+            btnLogin.TabIndex = 3;
             btnLogin.Text = "Login";
             btnLogin.UseVisualStyleBackColor = false;
             // 
@@ -167,46 +148,12 @@
             chkShowPassword.AutoSize = true;
             chkShowPassword.BackColor = Color.Transparent;
             chkShowPassword.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            chkShowPassword.Location = new Point(264, 340);
+            chkShowPassword.Location = new Point(22, 270);
             chkShowPassword.Name = "chkShowPassword";
             chkShowPassword.Size = new Size(123, 23);
-            chkShowPassword.TabIndex = 4;
+            chkShowPassword.TabIndex = 2;
             chkShowPassword.Text = "Show Password";
             chkShowPassword.UseVisualStyleBackColor = false;
-            // 
-            // chkRememberMe
-            // 
-            chkRememberMe.AutoSize = true;
-            chkRememberMe.BackColor = Color.Transparent;
-            chkRememberMe.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            chkRememberMe.Location = new Point(22, 340);
-            chkRememberMe.Name = "chkRememberMe";
-            chkRememberMe.Size = new Size(118, 23);
-            chkRememberMe.TabIndex = 3;
-            chkRememberMe.Text = "Remember Me";
-            chkRememberMe.UseVisualStyleBackColor = false;
-            // 
-            // cboRole
-            // 
-            cboRole.BackColor = Color.White;
-            cboRole.DropDownStyle = ComboBoxStyle.DropDownList;
-            cboRole.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            cboRole.FormattingEnabled = true;
-            cboRole.Items.AddRange(new object[] { "Front Desk", "Admin" });
-            cboRole.Location = new Point(19, 295);
-            cboRole.Name = "cboRole";
-            cboRole.Size = new Size(384, 29);
-            cboRole.TabIndex = 2;
-            // 
-            // lblRole
-            // 
-            lblRole.AutoSize = true;
-            lblRole.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblRole.Location = new Point(22, 273);
-            lblRole.Name = "lblRole";
-            lblRole.Size = new Size(39, 19);
-            lblRole.TabIndex = 0;
-            lblRole.Text = "Role";
             // 
             // txtPassword
             // 
@@ -252,7 +199,7 @@
             lblSubtitle.AutoSize = true;
             lblSubtitle.Font = new Font("Segoe UI", 11F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblSubtitle.ForeColor = SystemColors.GrayText;
-            lblSubtitle.Location = new Point(4, 60);
+            lblSubtitle.Location = new Point(18, 60);
             lblSubtitle.Name = "lblSubtitle";
             lblSubtitle.Size = new Size(177, 20);
             lblSubtitle.TabIndex = 0;
@@ -262,7 +209,7 @@
             // 
             lblTitle.AutoSize = true;
             lblTitle.Font = new Font("Segoe UI", 24F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblTitle.Location = new Point(6, 5);
+            lblTitle.Location = new Point(16, 12);
             lblTitle.Name = "lblTitle";
             lblTitle.Size = new Size(238, 45);
             lblTitle.TabIndex = 0;
@@ -273,6 +220,7 @@
             AcceptButton = btnLogin;
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            CancelButton = btnExit;
             ClientSize = new Size(1200, 720);
             Controls.Add(pnlLogin);
             Controls.Add(pnlBrand);
@@ -298,12 +246,8 @@
         private Panel pnlLogin;
         private Panel pnlCard;
         private Button btnExit;
-        private LinkLabel lnkForgotPassword;
         private Button btnLogin;
         private CheckBox chkShowPassword;
-        private CheckBox chkRememberMe;
-        private ComboBox cboRole;
-        private Label lblRole;
         private TextBox txtPassword;
         private Label lblPassword;
         private TextBox txtUsername;

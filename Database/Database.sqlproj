@@ -59,13 +59,10 @@
     <Folder Include="Scripts" />
     <Folder Include="Tables" />
     <Folder Include="Stored Procedures" />
+    <Folder Include="Stored Procedures\Employee" />
   </ItemGroup>
   <ItemGroup>
     <Build Include="Tables\tblEmployees.sql" />
-    <Build Include="Stored Procedures\usp_Employee_Login.sql" />
-    <Build Include="Stored Procedures\usp_Employee_Insert.sql" />
-    <Build Include="Stored Procedures\usp_Employee_GetAll.sql" />
-    <Build Include="Stored Procedures\usp_Employee_Update.sql" />
     <Build Include="Stored Procedures\usp_Employee_Deactivate.sql" />
     <Build Include="Tables\tblRooms.sql" />
     <Build Include="Stored Procedures\usp_Room_Insert.sql" />
@@ -85,6 +82,10 @@
     <Build Include="Stored Procedures\usp_Billing_GetByReservation.sql" />
     <Build Include="Stored Procedures\usp_Billing_ProcessPayment.sql" />
     <Build Include="Stored Procedures\usp_Payment_GetHistory.sql" />
+    <Build Include="Stored Procedures\Employee\usp_Employee_GetAll.sql" />
+    <Build Include="Stored Procedures\Employee\usp_Employee_Insert.sql" />
+    <Build Include="Stored Procedures\Employee\usp_Employee_Login.sql" />
+    <Build Include="Stored Procedures\Employee\usp_Employee_Update.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Scripts\SeedEmployees.sql" />
