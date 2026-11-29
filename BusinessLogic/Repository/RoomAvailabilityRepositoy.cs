@@ -49,15 +49,15 @@ namespace BusinessLogic.Repository
                                 FROM dbo.tblReservations r
                                 WHERE r.RoomID = rm.RoomID
                                   AND (r.IsDeleted = 0 OR r.IsDeleted IS NULL)
-                                  AND r.Status NOT IN ('Cancelled', 'Checked-Out', 'No-Show')
-                                  AND (r.Status = 'Checked-In' OR (r.ActualCheckIn IS NOT NULL AND r.ActualCheckOut IS NULL))
+                                  AND r.Status NOT IN ('Cancelled', 'CheckedOut', 'Checked-Out', 'No-Show')
+                                  AND (r.Status IN ('CheckedIn', 'Checked-In') OR (r.ActualCheckIn IS NOT NULL AND r.ActualCheckOut IS NULL))
                             ) THEN 'Occupied'
                             WHEN EXISTS (
                                 SELECT 1
                                 FROM dbo.tblReservations r
                                 WHERE r.RoomID = rm.RoomID
                                   AND (r.IsDeleted = 0 OR r.IsDeleted IS NULL)
-                                  AND r.Status NOT IN ('Cancelled', 'Checked-Out', 'No-Show')
+                                  AND r.Status NOT IN ('Cancelled', 'CheckedOut', 'Checked-Out', 'No-Show')
                                   AND CAST(@CheckIn AS DATE) < r.CheckOutDate
                                   AND CAST(@CheckOut AS DATE) > r.CheckInDate
                             ) THEN 'Booked'

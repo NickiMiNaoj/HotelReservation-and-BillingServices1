@@ -20,13 +20,15 @@ namespace UI
             get => !_isAdmin && chkSelectRoom.Checked;
             set
             {
-                if (!_isAdmin) chkSelectRoom.Checked = value;
+                if (!_isAdmin)
+                    chkSelectRoom.Checked = value;
             }
         }
 
         public event EventHandler<bool>? SelectionChanged;
         public event EventHandler? DetailsClicked;
         public event EventHandler? EditRoomClicked;
+        public event EventHandler? StatusChangeClicked;
 
         public RoomCardControl() : this(new Room
         {
@@ -35,14 +37,18 @@ namespace UI
             RoomType = "Standard",
             NightlyRate = 100m,
             MaxCapacity = 2,
-            BedType = "Queen",
+            BedType = "1 Bed",
             Status = "Available",
             Amenities = "Wi-Fi, Air Conditioning, TV"
         }, 1, false)
         {
         }
 
-        public RoomCardControl(Room room, int nights, bool isAdmin = false)
+        public RoomCardControl(Room room, int nights) : this(room, nights, false)
+        {
+        }
+
+        public RoomCardControl(Room room, int nights, bool isAdmin)
         {
             InitializeComponent();
             RoomData = room ?? throw new ArgumentNullException(nameof(room));
@@ -58,7 +64,7 @@ namespace UI
             btnCardDetails.Click += (s, e) => DetailsClicked?.Invoke(this, EventArgs.Empty);
             picRoom.Paint += PicRoom_Paint;
 
-            // Allow clicking the card body to select (Front Desk only)
+            // Allow clicking anywhere on the card surface to toggle selection (Front Desk only)
             this.Click += CardSurface_Click;
             foreach (Control ctrl in new Control[] { picRoom, lblRoomTitle, lblRoomSpecs, lblAmenities, lblAvailability, lblPricePerNight, lblTotalStay })
             {
@@ -79,8 +85,12 @@ namespace UI
             int safeNights = Math.Max(1, nights);
             decimal totalCost = RoomData.NightlyRate * safeNights;
 
+            picRoom.SizeMode = PictureBoxSizeMode.Zoom;
+            picRoom.Image = RoomImages.GetImageForRoom(RoomData.RoomType, RoomData.BedType);
+
+            string bedLabel = FormatBedLabel(RoomData.BedType);
             lblRoomTitle.Text = $"Room {RoomData.RoomNumber} — {RoomData.RoomType}";
-            lblRoomSpecs.Text = $"Floor {RoomData.Floor}  •  Max {RoomData.MaxCapacity} Guest(s)  •  {RoomData.BedType} Bed";
+            lblRoomSpecs.Text = $"Floor {RoomData.Floor} • Max {RoomData.MaxCapacity} Guest(s) • {bedLabel}";
             lblAmenities.Text = string.IsNullOrWhiteSpace(RoomData.Amenities)
                 ? "Amenities: Standard Room Essentials"
                 : $"Amenities: {RoomData.Amenities}";
@@ -89,44 +99,103 @@ namespace UI
             lblTotalStay.Text = $"{totalCost:N2} total ({safeNights} {(safeNights == 1 ? "night" : "nights")})";
 
             bool isAvailable = RoomData.Status.Equals("Available", StringComparison.OrdinalIgnoreCase);
+            bool isLockedByBooking =
+                RoomData.Status.Equals("Occupied", StringComparison.OrdinalIgnoreCase) ||
+                RoomData.Status.Equals("Booked", StringComparison.OrdinalIgnoreCase);
+
             lblAvailability.Text = RoomData.Status;
-            lblAvailability.ForeColor = RoomData.Status switch
+            lblAvailability.ForeColor = GetStatusColor(RoomData.Status);
+
+            if (!isLockedByBooking)
             {
-                "Available" => Color.SeaGreen,
-                "Booked" => Color.DarkOrange,
-                "Occupied" => Color.Firebrick,
-                "Needs Housekeeping" => Color.Goldenrod,
-                _ => Color.SlateGray
-            };
+                lblAvailability.Cursor = Cursors.Hand;
+                lblAvailability.Click -= LblAvailability_Click;
+                lblAvailability.Click += LblAvailability_Click;
+            }
 
             if (_isAdmin)
             {
-                // Repurpose the right-side button for Admin room/rate editing
-                chkSelectRoom.Appearance = Appearance.Button;
+                // Admin mode: turn the right button into "Edit Room / Rate"
                 chkSelectRoom.Enabled = true;
                 chkSelectRoom.Text = "Edit Room / Rate";
                 chkSelectRoom.BackColor = Color.SteelBlue;
                 chkSelectRoom.ForeColor = Color.White;
-                chkSelectRoom.CheckedChanged -= ChkSelectRoom_CheckedChanged;
-                chkSelectRoom.Click += (s, e) => EditRoomClicked?.Invoke(this, EventArgs.Empty);
-                return;
-            }
-
-            chkSelectRoom.Enabled = isAvailable;
-            if (!isAvailable)
-            {
-                chkSelectRoom.Text = RoomData.Status;
-                chkSelectRoom.BackColor = Color.Gainsboro;
-                chkSelectRoom.ForeColor = Color.DimGray;
             }
             else
             {
-                UpdateVisualSelectionState();
+                chkSelectRoom.Enabled = isAvailable;
+                if (!isAvailable)
+                {
+                    chkSelectRoom.Text = isLockedByBooking ? RoomData.Status : "Change Status";
+                    chkSelectRoom.BackColor = isLockedByBooking ? Color.Gainsboro : Color.FromArgb(245, 240, 225);
+                    chkSelectRoom.ForeColor = isLockedByBooking ? Color.DimGray : Color.FromArgb(120, 85, 20);
+                    chkSelectRoom.Enabled = !isLockedByBooking;
+                }
+                else
+                {
+                    UpdateVisualSelectionState();
+                }
             }
+        }
+
+        private void LblAvailability_Click(object? sender, EventArgs e)
+        {
+            StatusChangeClicked?.Invoke(this, EventArgs.Empty);
+        }
+
+        private static string FormatBedLabel(string bedType)
+        {
+            if (string.IsNullOrWhiteSpace(bedType))
+                return "1 Bed";
+
+            string trimmed = bedType.Trim();
+            if (trimmed.EndsWith("Bed", StringComparison.OrdinalIgnoreCase) ||
+                trimmed.EndsWith("Beds", StringComparison.OrdinalIgnoreCase))
+            {
+                return trimmed;
+            }
+
+            return trimmed + " Bed";
+        }
+
+        private static Color GetStatusColor(string status)
+        {
+            if (status.Equals("Available", StringComparison.OrdinalIgnoreCase))
+                return Color.SeaGreen;
+            if (status.Equals("Occupied", StringComparison.OrdinalIgnoreCase) ||
+                status.Equals("Booked", StringComparison.OrdinalIgnoreCase))
+                return Color.Firebrick;
+            if (status.Equals("Needs Housekeeping", StringComparison.OrdinalIgnoreCase))
+                return Color.DarkOrange;
+            if (status.Equals("Under Maintenance", StringComparison.OrdinalIgnoreCase))
+                return Color.SlateGray;
+
+            return Color.Firebrick;
         }
 
         private void ChkSelectRoom_CheckedChanged(object? sender, EventArgs e)
         {
+            if (_isAdmin)
+            {
+                if (chkSelectRoom.Checked)
+                {
+                    chkSelectRoom.Checked = false;
+                    EditRoomClicked?.Invoke(this, EventArgs.Empty);
+                }
+                return;
+            }
+
+            // If room is Needs Housekeeping / Under Maintenance, clicking the right button opens Status Changer
+            if (!RoomData.Status.Equals("Available", StringComparison.OrdinalIgnoreCase))
+            {
+                if (chkSelectRoom.Checked)
+                {
+                    chkSelectRoom.Checked = false;
+                    StatusChangeClicked?.Invoke(this, EventArgs.Empty);
+                }
+                return;
+            }
+
             UpdateVisualSelectionState();
             SelectionChanged?.Invoke(this, chkSelectRoom.Checked);
         }
@@ -149,6 +218,7 @@ namespace UI
             }
         }
 
+        // Fallback badge only if picRoom.Image is null
         private void PicRoom_Paint(object? sender, PaintEventArgs e)
         {
             if (picRoom.Image != null) return;
@@ -164,7 +234,7 @@ namespace UI
 
             e.Graphics.DrawString($"FLOOR {RoomData.Floor}", floorFont, Brushes.White, new RectangleF(0, 0, picRoom.Width, 34), sf);
             e.Graphics.DrawString(RoomData.RoomNumber, roomFont, Brushes.SteelBlue, new RectangleF(0, 36, picRoom.Width, 58), sf);
-            e.Graphics.DrawString(RoomData.BedType + " Bed", typeFont, Brushes.DimGray, new RectangleF(4, 96, picRoom.Width - 8, 28), sf);
+            e.Graphics.DrawString(FormatBedLabel(RoomData.BedType), typeFont, Brushes.DimGray, new RectangleF(4, 96, picRoom.Width - 8, 28), sf);
         }
     }
 }
