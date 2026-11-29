@@ -1,6 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Model
 {
@@ -12,9 +10,25 @@ namespace Model
         public string RoomType { get; set; } = string.Empty;
         public decimal NightlyRate { get; set; }
         public int MaxCapacity { get; set; }
-        public string BedType { get; set; } = string.Empty;       // Single, Twin, Queen, King
-        public string Status { get; set; } = "Available";         // Available, Occupied, Needs Housekeeping, Under Maintenance
+        public string BedType { get; set; } = "1 Bed"; // 1 Bed, 2 Beds, 3 Beds (max 3 beds)
+        public string Status { get; set; } = "Available"; // Available, Occupied, Needs Housekeeping, Under Maintenance
         public string Description { get; set; } = string.Empty;
-        public string Amenities { get; set; } = string.Empty;     // comma-separated, e.g. "Wi-Fi, Safe"
+        public string Amenities { get; set; } = string.Empty; // comma-separated, e.g. "Wi-Fi, Safe"
+    }
+
+    public class RoomBookingInfo
+    {
+        public int ReservationID { get; set; }
+        public int GuestID { get; set; }
+        public string GuestName { get; set; } = string.Empty;
+        public string Phone { get; set; } = string.Empty;
+        public string Email { get; set; } = string.Empty;
+        public DateTime CheckInDate { get; set; }
+        public DateTime CheckOutDate { get; set; }
+        public int NumAdults { get; set; }
+        public int NumChildren { get; set; }
+        public string OccupancyState { get; set; } = string.Empty; // "Occupied" or "Booked / Reserved"
+        public string ReservationStatus { get; set; } = string.Empty; // "Pending", "Confirmed", "CheckedIn", etc.
+        public string SpecialRequests { get; set; } = string.Empty;
     }
 }

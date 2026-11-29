@@ -15,7 +15,6 @@
 
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             panelFilterBar = new Panel();
             lblCheckIn = new Label();
             dtpCheckIn = new DateTimePicker();
@@ -23,19 +22,15 @@
             dtpCheckOut = new DateTimePicker();
             lblRoomType = new Label();
             cmbRoomType = new ComboBox();
-            lblMinPrice = new Label();
-            numMinPrice = new NumericUpDown();
-            lblMaxPrice = new Label();
-            numMaxPrice = new NumericUpDown();
-            btnSearch = new Button();
+            lblStatusFilter = new Label();
+            cmbStatus = new ComboBox();
+            btnAddRoom = new Button();
             lblStatus = new Label();
-            dgvAvailableRooms = new DataGridView();
+            flpRooms = new FlowLayoutPanel();
+            lblSelectionSummary = new Label();
             btnViewDetails = new Button();
             btnBookSelected = new Button();
             panelFilterBar.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)numMinPrice).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)numMaxPrice).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)dgvAvailableRooms).BeginInit();
             SuspendLayout();
             // 
             // panelFilterBar
@@ -47,11 +42,9 @@
             panelFilterBar.Controls.Add(dtpCheckOut);
             panelFilterBar.Controls.Add(lblRoomType);
             panelFilterBar.Controls.Add(cmbRoomType);
-            panelFilterBar.Controls.Add(lblMinPrice);
-            panelFilterBar.Controls.Add(numMinPrice);
-            panelFilterBar.Controls.Add(lblMaxPrice);
-            panelFilterBar.Controls.Add(numMaxPrice);
-            panelFilterBar.Controls.Add(btnSearch);
+            panelFilterBar.Controls.Add(lblStatusFilter);
+            panelFilterBar.Controls.Add(cmbStatus);
+            panelFilterBar.Controls.Add(btnAddRoom);
             panelFilterBar.Location = new Point(18, 19);
             panelFilterBar.Name = "panelFilterBar";
             panelFilterBar.Size = new Size(1410, 107);
@@ -60,145 +53,136 @@
             // lblCheckIn
             // 
             lblCheckIn.AutoSize = true;
-            lblCheckIn.Font = new Font("Segoe UI Semibold", 14.25F, FontStyle.Bold);
+            lblCheckIn.Font = new Font("Segoe UI Semibold", 13F, FontStyle.Bold);
             lblCheckIn.ForeColor = Color.White;
-            lblCheckIn.Location = new Point(33, 19);
+            lblCheckIn.Location = new Point(22, 18);
             lblCheckIn.Name = "lblCheckIn";
-            lblCheckIn.Size = new Size(88, 25);
+            lblCheckIn.Size = new Size(82, 25);
             lblCheckIn.TabIndex = 0;
             lblCheckIn.Text = "Check-In";
             // 
             // dtpCheckIn
             // 
             dtpCheckIn.CustomFormat = "dd/MM/yyyy HH:mm";
-            dtpCheckIn.Font = new Font("Segoe UI Semibold", 14.25F, FontStyle.Bold);
+            dtpCheckIn.Font = new Font("Segoe UI Semibold", 12.5F, FontStyle.Bold);
             dtpCheckIn.Format = DateTimePickerFormat.Custom;
-            dtpCheckIn.Location = new Point(33, 52);
+            dtpCheckIn.Location = new Point(22, 50);
             dtpCheckIn.Name = "dtpCheckIn";
-            dtpCheckIn.Size = new Size(221, 33);
+            dtpCheckIn.Size = new Size(205, 30);
             dtpCheckIn.TabIndex = 1;
             // 
             // lblCheckOut
             // 
             lblCheckOut.AutoSize = true;
-            lblCheckOut.Font = new Font("Segoe UI Semibold", 14.25F, FontStyle.Bold);
+            lblCheckOut.Font = new Font("Segoe UI Semibold", 13F, FontStyle.Bold);
             lblCheckOut.ForeColor = Color.White;
-            lblCheckOut.Location = new Point(320, 19);
+            lblCheckOut.Location = new Point(248, 18);
             lblCheckOut.Name = "lblCheckOut";
-            lblCheckOut.Size = new Size(103, 25);
+            lblCheckOut.Size = new Size(98, 25);
             lblCheckOut.TabIndex = 2;
             lblCheckOut.Text = "Check-Out";
             // 
             // dtpCheckOut
             // 
             dtpCheckOut.CustomFormat = "dd/MM/yyyy HH:mm";
-            dtpCheckOut.Font = new Font("Segoe UI Semibold", 14.25F, FontStyle.Bold);
+            dtpCheckOut.Font = new Font("Segoe UI Semibold", 12.5F, FontStyle.Bold);
             dtpCheckOut.Format = DateTimePickerFormat.Custom;
-            dtpCheckOut.Location = new Point(320, 52);
+            dtpCheckOut.Location = new Point(248, 50);
             dtpCheckOut.Name = "dtpCheckOut";
-            dtpCheckOut.Size = new Size(220, 33);
+            dtpCheckOut.Size = new Size(205, 30);
             dtpCheckOut.TabIndex = 3;
             // 
             // lblRoomType
             // 
             lblRoomType.AutoSize = true;
-            lblRoomType.Font = new Font("Segoe UI Semibold", 14.25F, FontStyle.Bold);
+            lblRoomType.Font = new Font("Segoe UI Semibold", 13F, FontStyle.Bold);
             lblRoomType.ForeColor = Color.White;
-            lblRoomType.Location = new Point(632, 19);
+            lblRoomType.Location = new Point(478, 18);
             lblRoomType.Name = "lblRoomType";
-            lblRoomType.Size = new Size(107, 25);
+            lblRoomType.Size = new Size(105, 25);
             lblRoomType.TabIndex = 4;
             lblRoomType.Text = "Room Type";
             // 
             // cmbRoomType
             // 
-            cmbRoomType.Font = new Font("Segoe UI Semibold", 14.25F, FontStyle.Bold);
+            cmbRoomType.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbRoomType.Font = new Font("Segoe UI Semibold", 12.5F, FontStyle.Bold);
             cmbRoomType.FormattingEnabled = true;
             cmbRoomType.Items.AddRange(new object[] { "All Types", "Standard", "Deluxe", "Junior Suite", "Executive Suite", "Presidential Suite" });
-            cmbRoomType.Location = new Point(632, 52);
+            cmbRoomType.Location = new Point(478, 50);
             cmbRoomType.Name = "cmbRoomType";
-            cmbRoomType.Size = new Size(242, 33);
+            cmbRoomType.Size = new Size(220, 31);
             cmbRoomType.TabIndex = 5;
-            cmbRoomType.Text = "All Types";
             // 
-            // lblMinPrice
+            // lblStatusFilter
             // 
-            lblMinPrice.AutoSize = true;
-            lblMinPrice.Font = new Font("Segoe UI Semibold", 14.25F, FontStyle.Bold);
-            lblMinPrice.ForeColor = Color.White;
-            lblMinPrice.Location = new Point(940, 19);
-            lblMinPrice.Name = "lblMinPrice";
-            lblMinPrice.Size = new Size(93, 25);
-            lblMinPrice.TabIndex = 6;
-            lblMinPrice.Text = "Min Price";
+            lblStatusFilter.AutoSize = true;
+            lblStatusFilter.Font = new Font("Segoe UI Semibold", 13F, FontStyle.Bold);
+            lblStatusFilter.ForeColor = Color.White;
+            lblStatusFilter.Location = new Point(722, 18);
+            lblStatusFilter.Name = "lblStatusFilter";
+            lblStatusFilter.Size = new Size(117, 25);
+            lblStatusFilter.TabIndex = 6;
+            lblStatusFilter.Text = "Room Status";
             // 
-            // numMinPrice
+            // cmbStatus
             // 
-            numMinPrice.Font = new Font("Segoe UI Semibold", 14.25F, FontStyle.Bold);
-            numMinPrice.Location = new Point(940, 47);
-            numMinPrice.Name = "numMinPrice";
-            numMinPrice.Size = new Size(98, 33);
-            numMinPrice.TabIndex = 7;
-            numMinPrice.Value = new decimal(new int[] { 30, 0, 0, 0 });
+            cmbStatus.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbStatus.Font = new Font("Segoe UI Semibold", 12.5F, FontStyle.Bold);
+            cmbStatus.FormattingEnabled = true;
+            cmbStatus.Items.AddRange(new object[] { "Available", "All Statuses", "Booked", "Occupied", "Needs Housekeeping", "Under Maintenance" });
+            cmbStatus.Location = new Point(722, 50);
+            cmbStatus.Name = "cmbStatus";
+            cmbStatus.Size = new Size(235, 31);
+            cmbStatus.TabIndex = 7;
             // 
-            // lblMaxPrice
+            // btnAddRoom
             // 
-            lblMaxPrice.AutoSize = true;
-            lblMaxPrice.Font = new Font("Segoe UI Semibold", 14.25F, FontStyle.Bold);
-            lblMaxPrice.ForeColor = Color.White;
-            lblMaxPrice.Location = new Point(1073, 19);
-            lblMaxPrice.Name = "lblMaxPrice";
-            lblMaxPrice.Size = new Size(97, 25);
-            lblMaxPrice.TabIndex = 8;
-            lblMaxPrice.Text = "Max Price";
-            // 
-            // numMaxPrice
-            // 
-            numMaxPrice.Font = new Font("Segoe UI Semibold", 14.25F, FontStyle.Bold);
-            numMaxPrice.Location = new Point(1073, 47);
-            numMaxPrice.Name = "numMaxPrice";
-            numMaxPrice.Size = new Size(109, 33);
-            numMaxPrice.TabIndex = 9;
-            numMaxPrice.Value = new decimal(new int[] { 100, 0, 0, 0 });
-            // 
-            // btnSearch
-            // 
-            btnSearch.BackColor = Color.FromArgb(197, 160, 89);
-            btnSearch.FlatStyle = FlatStyle.Flat;
-            btnSearch.Font = new Font("Segoe UI Semibold", 14.25F, FontStyle.Bold);
-            btnSearch.ForeColor = Color.Black;
-            btnSearch.Location = new Point(1273, 27);
-            btnSearch.Name = "btnSearch";
-            btnSearch.Size = new Size(114, 50);
-            btnSearch.TabIndex = 10;
-            btnSearch.Text = "Search";
-            btnSearch.UseVisualStyleBackColor = false;
+            btnAddRoom.BackColor = Color.FromArgb(46, 139, 87);
+            btnAddRoom.FlatStyle = FlatStyle.Flat;
+            btnAddRoom.Font = new Font("Segoe UI Semibold", 13F, FontStyle.Bold);
+            btnAddRoom.ForeColor = Color.White;
+            btnAddRoom.Location = new Point(1145, 30);
+            btnAddRoom.Name = "btnAddRoom";
+            btnAddRoom.Size = new Size(240, 50);
+            btnAddRoom.TabIndex = 9;
+            btnAddRoom.Text = "+ Add Room / Rate";
+            btnAddRoom.UseVisualStyleBackColor = false;
             // 
             // lblStatus
             // 
             lblStatus.AutoSize = true;
             lblStatus.Font = new Font("Segoe UI Semibold", 14.25F, FontStyle.Bold);
-            lblStatus.ForeColor = Color.White;
+            lblStatus.ForeColor = Color.FromArgb(30, 42, 56);
             lblStatus.Location = new Point(18, 146);
             lblStatus.Name = "lblStatus";
-            lblStatus.Size = new Size(273, 25);
+            lblStatus.Size = new Size(178, 25);
             lblStatus.TabIndex = 3;
-            lblStatus.Text = "Availability View Status: Ready";
+            lblStatus.Text = "Rooms View: Ready";
             // 
-            // dgvAvailableRooms
+            // flpRooms
             // 
-            dgvAvailableRooms.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dgvAvailableRooms.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
-            dgvAvailableRooms.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvAvailableRooms.Location = new Point(18, 183);
-            dgvAvailableRooms.Name = "dgvAvailableRooms";
-            dgvAvailableRooms.RowHeadersWidth = 51;
-            dataGridViewCellStyle1.Font = new Font("Microsoft Tai Le", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            dgvAvailableRooms.RowsDefaultCellStyle = dataGridViewCellStyle1;
-            dgvAvailableRooms.RowTemplate.Height = 24;
-            dgvAvailableRooms.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvAvailableRooms.Size = new Size(1410, 684);
-            dgvAvailableRooms.TabIndex = 2;
+            flpRooms.AutoScroll = true;
+            flpRooms.BackColor = Color.FromArgb(224, 233, 245);
+            flpRooms.BorderStyle = BorderStyle.FixedSingle;
+            flpRooms.FlowDirection = FlowDirection.TopDown;
+            flpRooms.Location = new Point(18, 183);
+            flpRooms.Name = "flpRooms";
+            flpRooms.Padding = new Padding(6, 8, 6, 8);
+            flpRooms.Size = new Size(1410, 684);
+            flpRooms.TabIndex = 2;
+            flpRooms.WrapContents = false;
+            // 
+            // lblSelectionSummary
+            // 
+            lblSelectionSummary.AutoSize = true;
+            lblSelectionSummary.Font = new Font("Segoe UI Semibold", 14.25F, FontStyle.Bold);
+            lblSelectionSummary.ForeColor = Color.FromArgb(30, 42, 56);
+            lblSelectionSummary.Location = new Point(18, 897);
+            lblSelectionSummary.Name = "lblSelectionSummary";
+            lblSelectionSummary.Size = new Size(177, 25);
+            lblSelectionSummary.TabIndex = 4;
+            lblSelectionSummary.Text = "No rooms selected.";
             // 
             // btnViewDetails
             // 
@@ -215,6 +199,7 @@
             // btnBookSelected
             // 
             btnBookSelected.BackColor = Color.FromArgb(46, 139, 87);
+            btnBookSelected.Enabled = false;
             btnBookSelected.FlatStyle = FlatStyle.Flat;
             btnBookSelected.Font = new Font("Segoe UI Semibold", 14.25F, FontStyle.Bold);
             btnBookSelected.ForeColor = Color.White;
@@ -222,7 +207,7 @@
             btnBookSelected.Name = "btnBookSelected";
             btnBookSelected.Size = new Size(241, 54);
             btnBookSelected.TabIndex = 0;
-            btnBookSelected.Text = "Book Selected Room";
+            btnBookSelected.Text = "Book Selected Rooms";
             btnBookSelected.UseVisualStyleBackColor = false;
             // 
             // AvailabilityViewUserControl
@@ -230,37 +215,34 @@
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.LightSteelBlue;
+            Controls.Add(lblSelectionSummary);
             Controls.Add(btnBookSelected);
             Controls.Add(btnViewDetails);
-            Controls.Add(dgvAvailableRooms);
+            Controls.Add(flpRooms);
             Controls.Add(lblStatus);
             Controls.Add(panelFilterBar);
             Name = "AvailabilityViewUserControl";
             Size = new Size(1447, 965);
             panelFilterBar.ResumeLayout(false);
             panelFilterBar.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)numMinPrice).EndInit();
-            ((System.ComponentModel.ISupportInitialize)numMaxPrice).EndInit();
-            ((System.ComponentModel.ISupportInitialize)dgvAvailableRooms).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
 
-        private System.Windows.Forms.Panel panelFilterBar;
-        private System.Windows.Forms.Label lblCheckIn;
-        private System.Windows.Forms.DateTimePicker dtpCheckIn;
-        private System.Windows.Forms.Label lblCheckOut;
-        private System.Windows.Forms.DateTimePicker dtpCheckOut;
-        private System.Windows.Forms.Label lblRoomType;
-        private System.Windows.Forms.ComboBox cmbRoomType;
-        private System.Windows.Forms.Label lblMinPrice;
-        private System.Windows.Forms.NumericUpDown numMinPrice;
-        private System.Windows.Forms.Label lblMaxPrice;
-        private System.Windows.Forms.NumericUpDown numMaxPrice;
-        private System.Windows.Forms.Button btnSearch;
-        private System.Windows.Forms.Label lblStatus;
-        private System.Windows.Forms.DataGridView dgvAvailableRooms;
-        private System.Windows.Forms.Button btnViewDetails;
-        private System.Windows.Forms.Button btnBookSelected;
+        private Panel panelFilterBar;
+        private Label lblCheckIn;
+        private DateTimePicker dtpCheckIn;
+        private Label lblCheckOut;
+        private DateTimePicker dtpCheckOut;
+        private Label lblRoomType;
+        private ComboBox cmbRoomType;
+        private Label lblStatusFilter;
+        private ComboBox cmbStatus;
+        private Button btnAddRoom;
+        private Label lblStatus;
+        private FlowLayoutPanel flpRooms;
+        private Label lblSelectionSummary;
+        private Button btnViewDetails;
+        private Button btnBookSelected;
     }
 }

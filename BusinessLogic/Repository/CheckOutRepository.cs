@@ -32,7 +32,7 @@ namespace BusinessLogic.Repository
                 LEFT JOIN dbo.tblRooms rm ON r.RoomID = rm.RoomID
                 LEFT JOIN dbo.tblInvoices inv ON inv.ReservationID = r.ReservationID
                 WHERE (r.IsDeleted = 0 OR r.IsDeleted IS NULL)
-                  AND r.Status IN ('Checked-In', 'Active', 'Occupied', 'Cleared', 'Confirmed')
+                  AND r.Status IN ('CheckedIn', 'Checked-In', 'Active', 'Occupied', 'Cleared', 'Confirmed')
                   AND (
                         @SearchTerm IS NULL
                         OR @SearchTerm = ''
@@ -40,7 +40,7 @@ namespace BusinessLogic.Repository
                         OR (g.FirstName + ' ' + g.LastName) LIKE '%' + @SearchTerm + '%'
                         OR rm.RoomNumber LIKE '%' + @SearchTerm + '%'
                         OR r.Status LIKE '%' + @SearchTerm + '%'
-                      )
+                  )
                 ORDER BY r.ReservationID DESC;";
 
             using var conn = new SqlConnection(connectionString);
@@ -88,9 +88,10 @@ namespace BusinessLogic.Repository
                     END
                 WHERE ReservationID = @ReservationID;";
 
+            // Automatically sets room to Needs Housekeeping after check-out
             const string updateRoomSql = @"
                 UPDATE dbo.tblRooms
-                SET Status = 'Available'
+                SET Status = 'Needs Housekeeping'
                 WHERE RoomID = @RoomID;";
 
             const string getInvoiceSql = @"

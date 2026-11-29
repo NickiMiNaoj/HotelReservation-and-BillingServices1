@@ -7,7 +7,7 @@ namespace HotelReservation.BusinessLogic
 {
     public class CheckInRepository
     {
-        private readonly string connectionString = @"Server=LAPTOP-4TR6CTSS\SQLEXPRESS09;Database=HotelReservationDB;Trusted_Connection=True;TrustServerCertificate=True;";
+        private readonly string connectionString = @"Server=.\SQLEXPRESS;Database=DB;Trusted_Connection=True;TrustServerCertificate=True;";
 
         // SEARCH RESERVATIONS
         public DataTable GetPendingReservations(string searchTerm)

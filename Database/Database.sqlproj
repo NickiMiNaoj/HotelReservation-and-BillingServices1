@@ -60,16 +60,12 @@
     <Folder Include="Tables" />
     <Folder Include="Stored Procedures" />
     <Folder Include="Stored Procedures\Employee" />
+    <Folder Include="Stored Procedures\Rooms" />
   </ItemGroup>
   <ItemGroup>
     <Build Include="Tables\tblEmployees.sql" />
     <Build Include="Stored Procedures\usp_Employee_Deactivate.sql" />
     <Build Include="Tables\tblRooms.sql" />
-    <Build Include="Stored Procedures\usp_Room_Insert.sql" />
-    <Build Include="Stored Procedures\usp_Room_Update.sql" />
-    <Build Include="Stored Procedures\usp_Room_Delete.sql" />
-    <Build Include="Stored Procedures\usp_Room_GetAll.sql" />
-    <Build Include="Stored Procedures\usp_Room_GetGrid.sql" />
     <Build Include="Tables\tblReservations.sql" />
     <Build Include="Tables\tblGuests.sql" />
     <Build Include="Stored Procedures\usp_Reservation_Insert.sql" />
@@ -86,6 +82,12 @@
     <Build Include="Stored Procedures\Employee\usp_Employee_Insert.sql" />
     <Build Include="Stored Procedures\Employee\usp_Employee_Login.sql" />
     <Build Include="Stored Procedures\Employee\usp_Employee_Update.sql" />
+    <Build Include="Stored Procedures\Rooms\usp_Room_Delete.sql" />
+    <Build Include="Stored Procedures\Rooms\usp_Room_GetAll.sql" />
+    <Build Include="Stored Procedures\Rooms\usp_Room_GetGrid.sql" />
+    <Build Include="Stored Procedures\Rooms\usp_Room_Insert.sql" />
+    <Build Include="Stored Procedures\Rooms\usp_Room_UpdateStatus.sql" />
+    <Build Include="Stored Procedures\Rooms\usp_Room_GetBookingDetails.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Scripts\SeedEmployees.sql" />

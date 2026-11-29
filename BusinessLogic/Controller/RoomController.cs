@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Text;
 using Microsoft.Data.SqlClient;
 using Model;
 using BusinessLogic.Repository;
@@ -11,12 +10,13 @@ namespace BusinessLogic.Controller
     {
         private readonly RoomRepository _repository = new RoomRepository();
 
-        private static readonly string[] ValidBedTypes = { "Single", "Twin", "Queen", "King" };
+        private static readonly string[] ValidBedTypes = { "1 Bed", "2 Beds", "3 Beds" };
         private static readonly string[] ValidStatuses = { "Available", "Occupied", "Needs Housekeeping", "Under Maintenance" };
+        private static readonly string[] ManualChangeStatuses = { "Available", "Needs Housekeeping", "Under Maintenance" };
 
         public bool AddRoom(Room room, out string message)
         {
-            string error = Validate(room);
+            string? error = Validate(room);
             if (error != null)
             {
                 message = error;
@@ -31,7 +31,7 @@ namespace BusinessLogic.Controller
             }
             catch (SqlException ex)
             {
-                message = ex.Message;   // e.g. "Room number already exists."
+                message = ex.Message; // e.g. "Room number already exists."
                 return false;
             }
         }
@@ -44,7 +44,7 @@ namespace BusinessLogic.Controller
                 return false;
             }
 
-            string error = Validate(room);
+            string? error = Validate(room);
             if (error != null)
             {
                 message = error;
@@ -62,6 +62,46 @@ namespace BusinessLogic.Controller
                 message = ex.Message;
                 return false;
             }
+        }
+
+        public bool ChangeRoomStatus(int roomId, string currentLiveStatus, string newStatus, DateTime checkIn, DateTime checkOut, out string message)
+        {
+            if (roomId <= 0)
+            {
+                message = "Invalid room selected.";
+                return false;
+            }
+
+            if (string.Equals(currentLiveStatus, "Occupied", StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(currentLiveStatus, "Booked", StringComparison.OrdinalIgnoreCase))
+            {
+                message = $"Room status cannot be changed while it is {currentLiveStatus}.";
+                return false;
+            }
+
+            if (Array.IndexOf(ManualChangeStatuses, newStatus) < 0)
+            {
+                message = "Please select Available, Needs Housekeeping, or Under Maintenance.";
+                return false;
+            }
+
+            try
+            {
+                _repository.UpdateStatus(roomId, newStatus, checkIn, checkOut);
+                message = $"Room status updated to {newStatus}.";
+                return true;
+            }
+            catch (SqlException ex)
+            {
+                message = ex.Message;
+                return false;
+            }
+        }
+
+        public RoomBookingInfo? GetRoomBookingDetails(int roomId, DateTime checkIn, DateTime checkOut)
+        {
+            if (roomId <= 0) return null;
+            return _repository.GetBookingDetails(roomId, checkIn, checkOut);
         }
 
         public bool DeleteRoom(int roomId, out string message)
@@ -85,18 +125,18 @@ namespace BusinessLogic.Controller
             }
         }
 
-        public List<Room> GetAllRooms(string keyword = null)
+        public List<Room> GetAllRooms(string? keyword = null)
         {
             return _repository.GetAll(keyword);
         }
 
-        public List<Room> GetRoomGrid(DateTime date, string roomType = null)
+        public List<Room> GetRoomGrid(DateTime date, string? roomType = null)
         {
             return _repository.GetRoomGrid(date, roomType);
         }
 
         // Returns an error message, or null when everything is valid
-        private string Validate(Room room)
+        private string? Validate(Room room)
         {
             if (string.IsNullOrWhiteSpace(room.RoomNumber))
                 return "Room number is required.";
@@ -107,12 +147,10 @@ namespace BusinessLogic.Controller
             if (room.MaxCapacity < 1 || room.MaxCapacity > 10)
                 return "Maximum capacity must be between 1 and 10.";
             if (Array.IndexOf(ValidBedTypes, room.BedType) < 0)
-                return "Please select a valid bed type.";
+                return "Please select a valid bed option (1 Bed, 2 Beds, or 3 Beds).";
             if (Array.IndexOf(ValidStatuses, room.Status) < 0)
                 return "Please select a valid room status.";
 
-            // The Rooms Maintenance form has no Floor field, so use the first digit
-            // of the room number (101 = 1st floor, 205 = 2nd floor, 312 = 3rd floor).
             if (room.Floor <= 0)
             {
                 char first = room.RoomNumber.Trim()[0];

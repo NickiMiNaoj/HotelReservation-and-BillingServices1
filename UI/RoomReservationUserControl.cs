@@ -1,13 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Drawing;
-using System.Drawing.Printing;
-using System.Windows.Forms;
-using BusinessLogic.Controller;
-using Model;
-using System.Data;
+﻿using BusinessLogic.Controller;
 using Microsoft.Data.SqlClient;
+using Model;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing.Printing;
 
 namespace UI
 {
@@ -19,8 +15,7 @@ namespace UI
         private readonly RoomController _roomController = new RoomController();
         private List<Room> _rooms = new List<Room>();
         private int _selectedReservationId = 0;
-
-        // Set this from your Dashboard/Login session
+         
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public int CurrentEmployeeID { get; set; } = 1;
 
@@ -80,8 +75,7 @@ namespace UI
                     column.Visible = false;
             }
         }
-
-        // Updates lblRoomTypeVal and txtRatePerNight when cmbRoomNo changes
+         
         private void cmbRoomNo_SelectedIndexChanged(object? sender, EventArgs e)
         {
             if (cmbRoomNo.SelectedItem is Room selectedRoom)
@@ -91,9 +85,7 @@ namespace UI
                 UpdateLiveTotals();
             }
         }
-
-        // ARRIVAL DATE CONDITION:
-        // If Arrival is Nov 11, Departure calendar disables Nov 11, Nov 10, and earlier (MinDate = Nov 12)
+         
         private void dtpArrival_ValueChanged(object? sender, EventArgs e)
         {
             if (_selectedReservationId == 0 && dtpArrival.Value.Date < DateTime.Today)
@@ -113,8 +105,7 @@ namespace UI
 
             UpdateLiveTotals();
         }
-
-        // DEPARTURE DATE CONDITION: Safety check if typed manually
+         
         private void dtpDeparture_ValueChanged(object? sender, EventArgs e)
         {
             DateTime minDeparture = dtpArrival.Value.Date.AddDays(1);
@@ -128,10 +119,36 @@ namespace UI
             UpdateLiveTotals();
         }
 
+        private List<Room> _preselectedRooms = new List<Room>();
+
+        public void PreloadRooms(List<Room> rooms, DateTime checkIn, DateTime checkOut)
+        {
+            if (rooms == null || rooms.Count == 0) return;
+
+            _preselectedRooms = new List<Room>(rooms);
+
+            if (checkIn.Date >= DateTime.Today)
+                dtpArrival.Value = checkIn.Date;
+
+            DateTime minDep = dtpArrival.Value.Date.AddDays(1);
+            dtpDeparture.MinDate = minDep;
+            dtpDeparture.Value = checkOut.Date >= minDep ? checkOut.Date : minDep;
+
+            cmbRoomNo.SelectedValue = rooms[0].RoomID;
+
+            if (rooms.Count > 1)
+            {
+                lblRoomTypeVal.Text = $"{rooms.Count} Rooms ({string.Join(", ", rooms.ConvertAll(r => r.RoomNumber))})";
+                decimal combinedRate = 0m;
+                foreach (var r in rooms) combinedRate += r.NightlyRate;
+                txtRatePerNight.Text = combinedRate.ToString("0.00");
+                UpdateLiveTotals();
+            }
+        }
+
         private void numAddCharges_ValueChanged(object? sender, EventArgs e) => UpdateLiveTotals();
         private void numDiscount_ValueChanged(object? sender, EventArgs e) => UpdateLiveTotals();
-
-        // Live preview matching tblReservations persisted formulas
+         
         private void UpdateLiveTotals()
         {
             int nights = (dtpDeparture.Value.Date - dtpArrival.Value.Date).Days;
@@ -146,9 +163,7 @@ namespace UI
             if (total < 0) total = 0;
 
             txtTotalAmount.Text = total.ToString("0.00");
-        }
-
-        // Front-end guard before calling ReservationController
+        } 
         private bool ValidateDateConditions(bool isNewBooking)
         {
             if (isNewBooking && dtpArrival.Value.Date < DateTime.Today)
@@ -183,8 +198,7 @@ namespace UI
                 Status = "Confirmed"
             };
         }
-
-        // SAVE RESERVATION (btnSave)
+         
         private void btnSave_Click(object? sender, EventArgs e)
         {
             if (!ValidateDateConditions(isNewBooking: true)) return;
@@ -203,8 +217,7 @@ namespace UI
                 MessageBox.Show(message, "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
-
-        // UPDATE RESERVATION (btnUpdate)
+         
         private void btnUpdate_Click(object? sender, EventArgs e)
         {
             if (_selectedReservationId <= 0)
@@ -230,8 +243,7 @@ namespace UI
                 MessageBox.Show(message, "Update Failed", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
-
-        // CANCEL / SOFT-DELETE RESERVATION (btnCancel)
+         
         private void btnCancel_Click(object? sender, EventArgs e)
         {
             if (_selectedReservationId <= 0)
@@ -254,8 +266,7 @@ namespace UI
                 MessageBox.Show(message, "Action Blocked", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
-
-        // CLEAR FORM (btnClear)
+         
         private void btnClear_Click(object? sender, EventArgs e) => ClearForm();
 
         private void ClearForm()
@@ -266,8 +277,7 @@ namespace UI
             txtResId.Text = "Auto-Generated";
             if (cmbGuest.Items.Count > 0) cmbGuest.SelectedIndex = 0;
             if (cmbRoomNo.Items.Count > 0) cmbRoomNo.SelectedIndex = 0;
-
-            // Relax MinDate first so resetting dates never triggers out-of-range conflicts
+             
             dtpArrival.MinDate = DateTimePicker.MinimumDateTime;
             dtpDeparture.MinDate = DateTimePicker.MinimumDateTime;
 
@@ -284,8 +294,7 @@ namespace UI
             numDiscount.Value = 0;
             UpdateLiveTotals();
         }
-
-        // PRINT RESERVATION SLIP (btnPrint)
+         
         private void btnPrint_Click(object? sender, EventArgs e)
         {
             if (_selectedReservationId <= 0 && string.IsNullOrWhiteSpace(cmbRoomNo.Text))
@@ -355,8 +364,7 @@ namespace UI
             };
             preview.ShowDialog();
         }
-
-        // Populate form fields when a row in dgvReservations is clicked
+         
         private void dgvReservations_CellClick(object? sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0) return;
@@ -368,8 +376,7 @@ namespace UI
                 cmbGuest.SelectedValue = selected.GuestID;
                 cmbRoomNo.SelectedValue = selected.RoomID;
                 lblRoomTypeVal.Text = selected.RoomType;
-
-                // Temporarily relax MinDate so historical reservations load cleanly without ArgumentOutOfRangeException
+                 
                 dtpArrival.MinDate = DateTimePicker.MinimumDateTime;
                 dtpDeparture.MinDate = DateTimePicker.MinimumDateTime;
 
@@ -387,11 +394,9 @@ namespace UI
                 txtTotalAmount.Text = selected.TotalAmount.ToString("0.00");
             }
         }
-
-        // ADD NEW GUEST
+         
         private void btnAddGuest_Click(object? sender, EventArgs e)
-        {
-            // Get the current highest Guest ID before opening the form
+        { 
             int previousGuestID = 0;
 
             using (SqlConnection con = new SqlConnection(connectionString))
@@ -404,8 +409,7 @@ namespace UI
                     previousGuestID = Convert.ToInt32(cmd.ExecuteScalar());
                 }
             }
-
-            // Open Guest Maintenance
+             
             using (Form guestForm = new Form())
             {
                 guestForm.Text = "Guest Maintenance";
@@ -424,8 +428,7 @@ namespace UI
 
                 guestForm.ShowDialog(this.FindForm());
             }
-
-            // Check if a new guest was registered
+             
             int? newGuestID = null;
 
             using (SqlConnection con = new SqlConnection(connectionString))

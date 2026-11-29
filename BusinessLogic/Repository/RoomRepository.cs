@@ -1,8 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data;
-using System.Text;
-using Microsoft.Data.SqlClient;   // NuGet: Microsoft.Data.SqlClient
+using Microsoft.Data.SqlClient;
 using Model;
 
 namespace BusinessLogic.Repository
@@ -50,8 +49,63 @@ namespace BusinessLogic.Repository
             }
         }
 
+        // Safely updates room status (Available, Needs Housekeeping, Under Maintenance)
+        public void UpdateStatus(int roomId, string newStatus, DateTime checkIn, DateTime checkOut)
+        {
+            using (SqlConnection conn = new SqlConnection(DatabaseConfig.ConnectionString))
+            using (SqlCommand cmd = new SqlCommand("usp_Room_UpdateStatus", conn))
+            {
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.Parameters.Add("@RoomID", SqlDbType.Int).Value = roomId;
+                cmd.Parameters.Add("@NewStatus", SqlDbType.NVarChar, 30).Value = newStatus;
+                cmd.Parameters.Add("@CheckIn", SqlDbType.Date).Value = checkIn.Date;
+                cmd.Parameters.Add("@CheckOut", SqlDbType.Date).Value = checkOut.Date;
+
+                conn.Open();
+                cmd.ExecuteNonQuery();
+            }
+        }
+
+        // Returns who currently occupies or booked/reserved the room for the selected dates
+        public RoomBookingInfo? GetBookingDetails(int roomId, DateTime checkIn, DateTime checkOut)
+        {
+            using (SqlConnection conn = new SqlConnection(DatabaseConfig.ConnectionString))
+            using (SqlCommand cmd = new SqlCommand("usp_Room_GetBookingDetails", conn))
+            {
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.Parameters.Add("@RoomID", SqlDbType.Int).Value = roomId;
+                cmd.Parameters.Add("@CheckIn", SqlDbType.Date).Value = checkIn.Date;
+                cmd.Parameters.Add("@CheckOut", SqlDbType.Date).Value = checkOut.Date;
+
+                conn.Open();
+                using (SqlDataReader reader = cmd.ExecuteReader())
+                {
+                    if (reader.Read())
+                    {
+                        return new RoomBookingInfo
+                        {
+                            ReservationID = Convert.ToInt32(reader["ReservationID"]),
+                            GuestID = Convert.ToInt32(reader["GuestID"]),
+                            GuestName = reader["GuestName"]?.ToString() ?? string.Empty,
+                            Phone = reader["Phone"]?.ToString() ?? string.Empty,
+                            Email = reader["Email"]?.ToString() ?? string.Empty,
+                            CheckInDate = Convert.ToDateTime(reader["CheckInDate"]),
+                            CheckOutDate = Convert.ToDateTime(reader["CheckOutDate"]),
+                            NumAdults = Convert.ToInt32(reader["NumAdults"]),
+                            NumChildren = Convert.ToInt32(reader["NumChildren"]),
+                            OccupancyState = reader["OccupancyState"]?.ToString() ?? string.Empty,
+                            ReservationStatus = reader["ReservationStatus"]?.ToString() ?? string.Empty,
+                            SpecialRequests = reader["SpecialRequests"]?.ToString() ?? string.Empty
+                        };
+                    }
+                }
+            }
+
+            return null;
+        }
+
         // Room list for the grid. A keyword (optional) filters the list.
-        public List<Room> GetAll(string keyword = null)
+        public List<Room> GetAll(string? keyword = null)
         {
             using (SqlConnection conn = new SqlConnection(DatabaseConfig.ConnectionString))
             using (SqlCommand cmd = new SqlCommand("usp_Room_GetAll", conn))
@@ -68,7 +122,7 @@ namespace BusinessLogic.Repository
         }
 
         // Rooms for the floor grid. A null/empty roomType means all types.
-        public List<Room> GetRoomGrid(DateTime date, string roomType = null)
+        public List<Room> GetRoomGrid(DateTime date, string? roomType = null)
         {
             using (SqlConnection conn = new SqlConnection(DatabaseConfig.ConnectionString))
             using (SqlCommand cmd = new SqlCommand("usp_Room_GetGrid", conn))
@@ -112,15 +166,15 @@ namespace BusinessLogic.Repository
                     rooms.Add(new Room
                     {
                         RoomID = Convert.ToInt32(reader["RoomID"]),
-                        RoomNumber = reader["RoomNumber"].ToString(),
+                        RoomNumber = reader["RoomNumber"].ToString() ?? string.Empty,
                         Floor = Convert.ToInt32(reader["Floor"]),
-                        RoomType = reader["RoomType"].ToString(),
+                        RoomType = reader["RoomType"].ToString() ?? string.Empty,
                         NightlyRate = Convert.ToDecimal(reader["NightlyRate"]),
                         MaxCapacity = Convert.ToInt32(reader["MaxCapacity"]),
-                        BedType = reader["BedType"].ToString(),
-                        Status = reader["Status"].ToString(),
-                        Description = reader["Description"] == DBNull.Value ? string.Empty : reader["Description"].ToString(),
-                        Amenities = reader["Amenities"] == DBNull.Value ? string.Empty : reader["Amenities"].ToString()
+                        BedType = reader["BedType"].ToString() ?? "1 Bed",
+                        Status = reader["Status"].ToString() ?? "Available",
+                        Description = reader["Description"] == DBNull.Value ? string.Empty : reader["Description"].ToString() ?? string.Empty,
+                        Amenities = reader["Amenities"] == DBNull.Value ? string.Empty : reader["Amenities"].ToString() ?? string.Empty
                     });
                 }
             }
