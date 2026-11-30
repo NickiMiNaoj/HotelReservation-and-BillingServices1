@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.ComponentModel;
 using System.Drawing;
 using System.Windows.Forms;
@@ -11,28 +10,27 @@ namespace UI
     {
         private readonly string _userRole;
         private readonly string _fullName;
-        private readonly int _employeeId;
         private Button? _activeButton;
 
-        private readonly Color _activeBackColor = Color.SteelBlue;
+        private readonly Color _activeBackColor = WinTheme.SteelBlue;
         private readonly Color _activeForeColor = Color.White;
-        private readonly Color _defaultBackColor = SystemColors.Control;
-        private readonly Color _defaultForeColor = SystemColors.ControlText;
+        private readonly Color _defaultBackColor = Color.FromArgb(235, 242, 249);
+        private readonly Color _defaultForeColor = WinTheme.WinNavy;
 
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public Employee? CurrentEmployee { get; private set; }
 
-        public LandingPageForm() : this("Admin", "Administrator", 1)
+        public LandingPageForm()
+            : this(UserSession.CurrentUser ?? new Employee { EmployeeID = 1, FullName = "System Administrator", Role = "Admin" })
         {
         }
 
         public LandingPageForm(Employee employee)
-            : this(
-                employee?.Role ?? "Front Desk",
-                employee?.FullName ?? "User",
-                employee?.EmployeeID ?? 1)
+            : this(employee?.Role ?? "Front Desk", employee?.FullName ?? "User", employee?.EmployeeID ?? 1)
         {
             CurrentEmployee = employee;
+            if (employee != null && !UserSession.IsAuthenticated)
+                UserSession.SetUser(employee);
         }
 
         public LandingPageForm(string role, string fullName, int employeeId = 1)
@@ -41,15 +39,18 @@ namespace UI
 
             _userRole = string.IsNullOrWhiteSpace(role) ? "Front Desk" : role.Trim();
             _fullName = string.IsNullOrWhiteSpace(fullName) ? "User" : fullName.Trim();
-            _employeeId = employeeId > 0 ? employeeId : 1;
 
             lblLoggedInUser.Text = $"Signed in: {_fullName} ({_userRole})";
+            lblRolePill.Text = _userRole;
             ApplyRolePermissions();
         }
 
         private void LandingPageForm_Load(object? sender, EventArgs e)
         {
-            btnDashboard.PerformClick();
+            if (_userRole.Equals("Admin", StringComparison.OrdinalIgnoreCase))
+                btnDashboard.PerformClick();
+            else
+                btnRooms.PerformClick();
         }
 
         private void ApplyRolePermissions()
@@ -67,22 +68,15 @@ namespace UI
             {
                 btnDashboard.Visible = true;
                 btnRooms.Visible = true;
-                btnSearchGuest.Visible = true;
                 btnReservationStatus.Visible = true;
+                btnGuestMaintenance.Visible = true;
             }
             else if (_userRole.Equals("Front Desk", StringComparison.OrdinalIgnoreCase))
             {
-                btnDashboard.Visible = true;
                 btnRooms.Visible = true;
-                btnRoomsMaintenance.Visible = true;
+                btnReservationStatus.Visible = true;
                 btnGuestMaintenance.Visible = true;
-                btnSearchGuest.Visible = true;
-                btnRoomReservation.Visible = true;
                 btnCheckInOut.Visible = true;
-            }
-            else
-            {
-                btnDashboard.Visible = true;
             }
         }
 
@@ -90,7 +84,6 @@ namespace UI
         {
             btn.BackColor = _defaultBackColor;
             btn.ForeColor = _defaultForeColor;
-            btn.UseVisualStyleBackColor = true;
         }
 
         private bool ActivateMenuButton(Button clickedButton)
@@ -102,19 +95,15 @@ namespace UI
                 ResetButtonStyle(_activeButton);
 
             _activeButton = clickedButton;
-            _activeButton.UseVisualStyleBackColor = false;
             _activeButton.BackColor = _activeBackColor;
             _activeButton.ForeColor = _activeForeColor;
-
             return true;
         }
 
         private void ClearContentPanel()
         {
             foreach (Control ctrl in pnlHandlingUC.Controls)
-            {
                 ctrl.Dispose();
-            }
             pnlHandlingUC.Controls.Clear();
         }
 
@@ -128,6 +117,11 @@ namespace UI
 
         private void btnDashboard_Click(object? sender, EventArgs e)
         {
+            if (!UserSession.IsAdmin)
+            {
+                MessageBox.Show("Access Denied: Dashboard is restricted to Administrators.", "Access Denied", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
             if (!ActivateMenuButton(btnDashboard)) return;
 
             ClearContentPanel();
@@ -137,6 +131,7 @@ namespace UI
                 FormBorderStyle = FormBorderStyle.None,
                 Dock = DockStyle.Fill
             };
+            dashboardForm.NavigateToReservationsRequested += () => btnReservationStatus.PerformClick();
             pnlHandlingUC.Controls.Add(dashboardForm);
             dashboardForm.Show();
         }
@@ -146,87 +141,56 @@ namespace UI
             if (!ActivateMenuButton(btnRooms)) return;
 
             var roomsControl = new AvailabilityViewUserControl(_userRole);
-
-            // Multi-room (or single-room) booking handoff from Rooms cards -> Reservation
             roomsControl.BookRoomsRequested += (selectedRooms, checkIn, checkOut) =>
             {
-                OpenReservationWithRooms(selectedRooms, checkIn, checkOut);
+                if (!UserSession.IsFrontDesk) return;
+                using var dlg = new NewReservationDialog(selectedRooms, checkIn, checkOut);
+                if (dlg.ShowDialog(this) == DialogResult.OK)
+                    roomsControl.RefreshRooms();
             };
-
             LoadUserControl(roomsControl);
-        }
-
-        private void OpenReservationWithRooms(List<Room> selectedRooms, DateTime checkIn, DateTime checkOut)
-        {
-            if (!btnRoomReservation.Visible) return;
-
-            ActivateMenuButton(btnRoomReservation);
-
-            var reservationControl = new RoomReservationUserControl
-            {
-                CurrentEmployeeID = _employeeId
-            };
-            LoadUserControl(reservationControl);
-             
-            reservationControl.PreloadRooms(selectedRooms, checkIn, checkOut);
-        }
-
-        private void btnRoomsMaintenance_Click(object? sender, EventArgs e)
-        {
-            if (!ActivateMenuButton(btnRoomsMaintenance)) return;
-
-            LoadUserControl(new RoomsMaintenanceUserControl());
-        }
-
-        private void btnGuestMaintenance_Click(object? sender, EventArgs e)
-        {
-            if (!ActivateMenuButton(btnGuestMaintenance)) return;
-
-            LoadUserControl(new GuestMaintenanceUserControl());
-        }
-
-        private void btnSearchGuest_Click(object? sender, EventArgs e)
-        {
-            if (!ActivateMenuButton(btnSearchGuest)) return;
-
-            LoadUserControl(new SearchGuestInfoUserControl());
-        }
-
-        private void btnRoomReservation_Click(object? sender, EventArgs e)
-        {
-            if (!ActivateMenuButton(btnRoomReservation)) return;
-
-            var reservationControl = new RoomReservationUserControl
-            {
-                CurrentEmployeeID = _employeeId
-            };
-            LoadUserControl(reservationControl);
         }
 
         private void btnReservationStatus_Click(object? sender, EventArgs e)
         {
             if (!ActivateMenuButton(btnReservationStatus)) return;
+            var resCtrl = new ReservationStatusManagementUserControl();
+            resCtrl.ProceedToCheckInRequested += reservationId =>
+            {
+                if (!UserSession.IsFrontDesk) return;
+                ActivateMenuButton(btnCheckInOut);
+                LoadUserControl(new CheckInCheckOutUserControl(reservationId));
+            };
+            LoadUserControl(resCtrl);
+        }
 
-            LoadUserControl(new ReservationStatusManagementUserControl());
+        private void btnGuestMaintenance_Click(object? sender, EventArgs e)
+        {
+            if (!ActivateMenuButton(btnGuestMaintenance)) return;
+            LoadUserControl(new GuestMaintenanceUserControl());
         }
 
         private void btnCheckInOut_Click(object? sender, EventArgs e)
         {
+            if (!UserSession.IsFrontDesk)
+            {
+                MessageBox.Show("Access Denied: Check-In / Check-Out is restricted to Front Desk.", "Access Denied", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
             if (!ActivateMenuButton(btnCheckInOut)) return;
-
             LoadUserControl(new CheckInCheckOutUserControl());
         }
 
         private void btnLogout_Click(object? sender, EventArgs e)
         {
-            DialogResult result = MessageBox.Show(
-                "Are you sure you want to log out?",
-                "Confirm Logout",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Question);
+            bool hasOpenModal = Application.OpenForms.Count > 2;
+            string prompt = hasOpenModal
+                ? "A reservation or payment dialog is currently open. Are you sure you want to log out?"
+                : "Are you sure you want to log out?";
 
-            if (result == DialogResult.Yes)
+            if (MessageBox.Show(prompt, "Confirm Logout", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
             {
+                UserSession.Clear();
                 this.Close();
             }
         }
