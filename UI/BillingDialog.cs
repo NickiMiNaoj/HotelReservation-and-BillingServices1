@@ -34,14 +34,14 @@ namespace UI
         private void BindData()
         {
             this.Text = $"Billing & Invoice Dialog — Reservation #{_res.ReservationID}";
-            lblHeaderTitle.Text = this.Text;
+            lblHeaderTitle.Text = $"Billing && Invoice Dialog — Reservation #{_res.ReservationID}";
             lblHeaderSub.Text = $"Guest: {_res.GuestName} • Room {_res.RoomNumbersDisplay}";
 
             lblSummary.ForeColor = _res.BalanceDue > 0 ? Color.Firebrick : WinTheme.SeaGreen;
             lblSummary.Text =
                 $"Room Charges Subtotal:  {WinTheme.FormatCurrency(_res.RoomSubtotal)}\r\n" +
                 $"Discount ({_res.DiscountRate}%):  -{WinTheme.FormatCurrency(_res.Discount)}\r\n" +
-                $"Add-Ons & Services:  +{WinTheme.FormatCurrency(_res.AdditionalCharges)}\r\n" +
+                $"Add-Ons && Services:  +{WinTheme.FormatCurrency(_res.AdditionalCharges)}\r\n" +
                 $"VATable Sales:  {WinTheme.FormatCurrency(_res.VatableAmount)}   |   12% VAT:  {WinTheme.FormatCurrency(_res.VatAmount)}\r\n" +
                 $"Grand Total (VAT Incl.):  {WinTheme.FormatCurrency(_res.GrandTotal)}\r\n" +
                 $"Prior Paid:  -{WinTheme.FormatCurrency(_res.AmountPaid)}   |   BALANCE DUE NOW:  {WinTheme.FormatCurrency(_res.BalanceDue)}";
@@ -60,8 +60,8 @@ namespace UI
             }
 
             btnSubmit.Text = _mode == BillingMode.CheckInConfirm
-                ? "Settle, Print Receipt & Complete Check-In"
-                : (_res.BalanceDue > 0 ? "Settle Balance & Print Receipt" : "Verify Invoice & Print Receipt");
+                ? "Settle, Print Receipt && Complete Check-In"
+                : (_res.BalanceDue > 0 ? "Settle Balance && Print Receipt" : "Verify Invoice && Print Receipt");
         }
 
         private void WireEvents()

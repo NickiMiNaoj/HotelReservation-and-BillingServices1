@@ -52,14 +52,14 @@ namespace UI
             {
                 var card = new Panel
                 {
-                    Size = new Size(256, 52),
+                    Size = new Size(320, 64),
                     BackColor = ColorTranslator.FromHtml("#F8FAFC"),
                     BorderStyle = BorderStyle.FixedSingle,
-                    Margin = new Padding(0, 0, 8, 6)
+                    Margin = new Padding(0, 0, 12, 8)
                 };
-                card.Controls.Add(new Label { Text = name, Location = new Point(8, 6), AutoSize = true, Font = new Font("Segoe UI", 9f, FontStyle.Bold), ForeColor = WinTheme.WinNavy });
-                card.Controls.Add(new Label { Text = WinTheme.FormatCurrency(price), Location = new Point(8, 26), AutoSize = true, Font = new Font("Segoe UI", 8.5f, FontStyle.Bold), ForeColor = ColorTranslator.FromHtml("#4338CA") });
-                var btnAdd = new Button { Text = "+ Add", Location = new Point(178, 11), Size = new Size(68, 28), BackColor = WinTheme.SeaGreen, ForeColor = Color.White, FlatStyle = FlatStyle.Flat, Font = new Font("Segoe UI", 8f, FontStyle.Bold) };
+                card.Controls.Add(new Label { Text = name, Location = new Point(10, 8), AutoSize = true, Font = new Font("Segoe UI", 11f, FontStyle.Bold), ForeColor = WinTheme.WinNavy });
+                card.Controls.Add(new Label { Text = WinTheme.FormatCurrency(price), Location = new Point(10, 34), AutoSize = true, Font = new Font("Segoe UI", 10.5f, FontStyle.Bold), ForeColor = ColorTranslator.FromHtml("#4338CA") });
+                var btnAdd = new Button { Text = "+ Add", Location = new Point(224, 14), Size = new Size(84, 34), BackColor = WinTheme.SeaGreen, ForeColor = Color.White, FlatStyle = FlatStyle.Flat, Font = new Font("Segoe UI", 10f, FontStyle.Bold) };
                 btnAdd.FlatAppearance.BorderSize = 0;
                 btnAdd.Click += (s, e) => AddItem(name, "Preset", (int)nudQty.Value, price);
                 card.Controls.Add(btnAdd);

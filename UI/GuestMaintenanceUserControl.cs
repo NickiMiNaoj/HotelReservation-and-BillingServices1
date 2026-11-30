@@ -57,7 +57,6 @@ namespace UI
             public string ContactNo { get; init; } = string.Empty;
             public string Email { get; init; } = string.Empty;
             public string RecordState { get; init; } = string.Empty;
-            public string Reservations { get; init; } = string.Empty;
             public Guest Source { get; init; } = null!;
         }
 
@@ -110,7 +109,6 @@ namespace UI
                     ContactNo = g.ContactNumber,
                     Email = g.EmailAddress,
                     RecordState = g.IsDeleted ? $"Soft-Deleted ({g.DeletedBy})" : "Active",
-                    Reservations = g.ReservationsSummary,
                     Source = g
                 }).ToList();
 

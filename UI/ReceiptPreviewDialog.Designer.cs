@@ -31,20 +31,20 @@ namespace UI
             pnlHeader.Size = new System.Drawing.Size(474, 44);
 
             lblTitle.AutoSize = true;
-            lblTitle.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold);
+            lblTitle.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
             lblTitle.ForeColor = System.Drawing.Color.White;
-            lblTitle.Location = new System.Drawing.Point(14, 11);
+            lblTitle.Location = new System.Drawing.Point(16, 12);
             lblTitle.Text = "Printable Billing Receipt Preview";
 
             pnlPad.BackColor = System.Drawing.Color.White;
             pnlPad.Controls.Add(txtReceipt);
             pnlPad.Dock = DockStyle.Fill;
-            pnlPad.Padding = new Padding(14);
+            pnlPad.Padding = new Padding(16);
 
             txtReceipt.BackColor = System.Drawing.Color.White;
             txtReceipt.BorderStyle = BorderStyle.None;
             txtReceipt.Dock = DockStyle.Fill;
-            txtReceipt.Font = new System.Drawing.Font("Consolas", 10.5F);
+            txtReceipt.Font = new System.Drawing.Font("Consolas", 11.5F);
             txtReceipt.Multiline = true;
             txtReceipt.ReadOnly = true;
             txtReceipt.ScrollBars = ScrollBars.Vertical;
@@ -53,29 +53,29 @@ namespace UI
             pnlFooter.Controls.Add(btnPrint);
             pnlFooter.Controls.Add(btnDone);
             pnlFooter.Dock = DockStyle.Bottom;
-            pnlFooter.Size = new System.Drawing.Size(474, 50);
+            pnlFooter.Size = new System.Drawing.Size(580, 60);
 
             btnPrint.BackColor = System.Drawing.Color.FromArgb(70, 130, 180);
             btnPrint.FlatAppearance.BorderSize = 0;
             btnPrint.FlatStyle = FlatStyle.Flat;
-            btnPrint.Font = new System.Drawing.Font("Segoe UI", 8.5F, System.Drawing.FontStyle.Bold);
+            btnPrint.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
             btnPrint.ForeColor = System.Drawing.Color.White;
-            btnPrint.Location = new System.Drawing.Point(248, 9);
-            btnPrint.Size = new System.Drawing.Size(125, 32);
-            btnPrint.Text = "🖨️ Print Receipt";
+            btnPrint.Location = new System.Drawing.Point(290, 10);
+            btnPrint.Size = new System.Drawing.Size(166, 40);
+            btnPrint.Text = "Print Receipt";
             btnPrint.UseVisualStyleBackColor = false;
 
             btnDone.BackColor = System.Drawing.Color.FromArgb(46, 139, 87);
             btnDone.FlatAppearance.BorderSize = 0;
             btnDone.FlatStyle = FlatStyle.Flat;
-            btnDone.Font = new System.Drawing.Font("Segoe UI", 8.5F, System.Drawing.FontStyle.Bold);
+            btnDone.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
             btnDone.ForeColor = System.Drawing.Color.White;
-            btnDone.Location = new System.Drawing.Point(381, 9);
-            btnDone.Size = new System.Drawing.Size(80, 32);
+            btnDone.Location = new System.Drawing.Point(466, 10);
+            btnDone.Size = new System.Drawing.Size(100, 40);
             btnDone.Text = "Done";
             btnDone.UseVisualStyleBackColor = false;
 
-            ClientSize = new System.Drawing.Size(474, 521);
+            ClientSize = new System.Drawing.Size(580, 640);
             Controls.Add(pnlPad);
             Controls.Add(pnlFooter);
             Controls.Add(pnlHeader);

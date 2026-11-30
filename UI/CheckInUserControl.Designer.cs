@@ -51,17 +51,17 @@
             pnlLeft.Controls.Add(dgv);
             pnlLeft.Controls.Add(pnlLeftHdr);
             pnlLeft.Dock = DockStyle.Fill;
-            pnlLeft.Margin = new Padding(0, 0, 10, 0);
-            pnlLeft.Padding = new Padding(12);
+            pnlLeft.Margin = new Padding(0, 0, 12, 0);
+            pnlLeft.Padding = new Padding(14);
 
             pnlLeftHdr.BackColor = System.Drawing.Color.White;
             pnlLeftHdr.Controls.Add(lblLeftTitle);
             pnlLeftHdr.Controls.Add(lblLeftSub);
             pnlLeftHdr.Dock = DockStyle.Top;
-            pnlLeftHdr.Height = 46;
+            pnlLeftHdr.Height = 56;
 
             lblLeftTitle.AutoSize = true;
-            lblLeftTitle.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
+            lblLeftTitle.Font = new System.Drawing.Font("Segoe UI", 15F, System.Drawing.FontStyle.Bold);
             lblLeftTitle.ForeColor = System.Drawing.Color.FromArgb(30, 42, 56);
             lblLeftTitle.Location = new System.Drawing.Point(0, 0);
             lblLeftTitle.Text = "Reserved Arrivals";
@@ -69,9 +69,9 @@
             lblLeftSub.AutoSize = false;
             lblLeftSub.AutoEllipsis = true;
             lblLeftSub.Dock = DockStyle.Bottom;
-            lblLeftSub.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            lblLeftSub.Font = new System.Drawing.Font("Segoe UI", 10.5F);
             lblLeftSub.ForeColor = System.Drawing.Color.DimGray;
-            lblLeftSub.Height = 22;
+            lblLeftSub.Height = 24;
             lblLeftSub.Text = "Walk-ins (today) allowed; future arrivals blocked until scheduled check-in date";
 
             dgv.Dock = DockStyle.Fill;
@@ -86,68 +86,69 @@
             pnlRight.Controls.Add(txtKeyCardNo);
             pnlRight.Controls.Add(btnConfirmCheckIn);
             pnlRight.Dock = DockStyle.Fill;
-            pnlRight.Padding = new Padding(16);
+            pnlRight.Padding = new Padding(20);
+            pnlRight.Size = new System.Drawing.Size(650, 850);
 
             lblRightTitle.AutoSize = true;
-            lblRightTitle.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
+            lblRightTitle.Font = new System.Drawing.Font("Segoe UI", 15F, System.Drawing.FontStyle.Bold);
             lblRightTitle.ForeColor = System.Drawing.Color.FromArgb(30, 42, 56);
-            lblRightTitle.Location = new System.Drawing.Point(16, 14);
-            lblRightTitle.Text = "Check-In & Billing Verification";
+            lblRightTitle.Location = new System.Drawing.Point(20, 16);
+            lblRightTitle.Text = "Check-In && Billing Verification";
 
             pnlInfoBox.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             pnlInfoBox.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
             pnlInfoBox.BorderStyle = BorderStyle.FixedSingle;
             pnlInfoBox.Controls.Add(lblDetails);
-            pnlInfoBox.Location = new System.Drawing.Point(16, 48);
-            pnlInfoBox.Padding = new Padding(10);
-            pnlInfoBox.Size = new System.Drawing.Size(344, 140);
+            pnlInfoBox.Location = new System.Drawing.Point(20, 56);
+            pnlInfoBox.Padding = new Padding(14);
+            pnlInfoBox.Size = new System.Drawing.Size(610, 170);
 
             lblDetails.Dock = DockStyle.Fill;
-            lblDetails.Font = new System.Drawing.Font("Segoe UI", 10F);
+            lblDetails.Font = new System.Drawing.Font("Segoe UI", 11.5F);
             lblDetails.Text = "Select a reservation from the left list.";
 
             btnOpenBilling.BackColor = System.Drawing.Color.FromArgb(70, 130, 180);
             btnOpenBilling.Enabled = false;
             btnOpenBilling.FlatAppearance.BorderSize = 0;
             btnOpenBilling.FlatStyle = FlatStyle.Flat;
-            btnOpenBilling.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            btnOpenBilling.Font = new System.Drawing.Font("Segoe UI", 11.5F, System.Drawing.FontStyle.Bold);
             btnOpenBilling.ForeColor = System.Drawing.Color.White;
-            btnOpenBilling.Location = new System.Drawing.Point(16, 198);
-            btnOpenBilling.Size = new System.Drawing.Size(185, 36);
+            btnOpenBilling.Location = new System.Drawing.Point(20, 240);
+            btnOpenBilling.Size = new System.Drawing.Size(220, 42);
             btnOpenBilling.Text = "Open Billing Dialog";
             btnOpenBilling.UseVisualStyleBackColor = false;
 
             chkIdVerified.AutoSize = true;
-            chkIdVerified.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold);
-            chkIdVerified.Location = new System.Drawing.Point(16, 246);
+            chkIdVerified.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
+            chkIdVerified.Location = new System.Drawing.Point(20, 300);
             chkIdVerified.Text = "Government ID Verified";
 
             chkKeyIssued.AutoSize = true;
-            chkKeyIssued.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold);
-            chkKeyIssued.Location = new System.Drawing.Point(16, 278);
-            chkKeyIssued.Text = "Room Key Card Encoded & Issued";
+            chkKeyIssued.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
+            chkKeyIssued.Location = new System.Drawing.Point(20, 338);
+            chkKeyIssued.Text = "Room Key Card Encoded && Issued";
 
             lblKey.AutoSize = true;
-            lblKey.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            lblKey.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
             lblKey.ForeColor = System.Drawing.Color.DimGray;
-            lblKey.Location = new System.Drawing.Point(16, 316);
+            lblKey.Location = new System.Drawing.Point(20, 384);
             lblKey.Text = "Key Card Number (Required)";
 
             txtKeyCardNo.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            txtKeyCardNo.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
-            txtKeyCardNo.Location = new System.Drawing.Point(16, 338);
+            txtKeyCardNo.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
+            txtKeyCardNo.Location = new System.Drawing.Point(20, 412);
             txtKeyCardNo.PlaceholderText = "e.g. KC-204";
-            txtKeyCardNo.Width = 344;
+            txtKeyCardNo.Width = 610;
 
             btnConfirmCheckIn.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             btnConfirmCheckIn.BackColor = System.Drawing.Color.FromArgb(46, 139, 87);
             btnConfirmCheckIn.Enabled = false;
             btnConfirmCheckIn.FlatAppearance.BorderSize = 0;
             btnConfirmCheckIn.FlatStyle = FlatStyle.Flat;
-            btnConfirmCheckIn.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            btnConfirmCheckIn.Font = new System.Drawing.Font("Segoe UI", 12.5F, System.Drawing.FontStyle.Bold);
             btnConfirmCheckIn.ForeColor = System.Drawing.Color.White;
-            btnConfirmCheckIn.Location = new System.Drawing.Point(16, 388);
-            btnConfirmCheckIn.Size = new System.Drawing.Size(344, 44);
+            btnConfirmCheckIn.Location = new System.Drawing.Point(20, 472);
+            btnConfirmCheckIn.Size = new System.Drawing.Size(610, 50);
             btnConfirmCheckIn.Text = "Confirm Check-In (Set Room Occupied)";
             btnConfirmCheckIn.UseVisualStyleBackColor = false;
             btnConfirmCheckIn.Click += btnConfirmCheckIn_Click;
@@ -155,17 +156,15 @@
             BackColor = System.Drawing.Color.FromArgb(244, 246, 249);
             Controls.Add(layoutMain);
             Name = "CheckInUserControl";
-            Size = new System.Drawing.Size(920, 540);
+            Size = new System.Drawing.Size(1572, 850);
 
-            layoutMain.ResumeLayout(false);
-            pnlLeft.ResumeLayout(false);
-            pnlLeftHdr.ResumeLayout(false);
-            pnlLeftHdr.PerformLayout();
+            layoutMain.ResumeLayout(true);
+            pnlLeft.ResumeLayout(true);
+            pnlLeftHdr.ResumeLayout(true);
             ((System.ComponentModel.ISupportInitialize)dgv).EndInit();
-            pnlRight.ResumeLayout(false);
-            pnlRight.PerformLayout();
-            pnlInfoBox.ResumeLayout(false);
-            ResumeLayout(false);
+            pnlRight.ResumeLayout(true);
+            pnlInfoBox.ResumeLayout(true);
+            ResumeLayout(true);
         }
 
         private TableLayoutPanel layoutMain = null!;
