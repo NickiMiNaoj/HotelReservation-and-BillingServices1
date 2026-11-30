@@ -13,8 +13,8 @@ namespace UI
         private void InitializeComponent()
         {
             pnlHeader = new Panel();
-            lblHeaderTitle = new Label();
             lblHeaderSub = new Label();
+            lblHeaderTitle = new Label();
             pnlBody = new Panel();
             lblQty = new Label();
             nudQty = new NumericUpDown();
@@ -32,7 +32,6 @@ namespace UI
             lstCurrent = new ListBox();
             btnRemove = new Button();
             btnConfirm = new Button();
-
             pnlHeader.SuspendLayout();
             pnlBody.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)nudQty).BeginInit();
@@ -41,25 +40,42 @@ namespace UI
             pnlDamage.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)nudDamageFee).BeginInit();
             SuspendLayout();
-
-            pnlHeader.BackColor = System.Drawing.Color.FromArgb(67, 56, 202);
+            // 
+            // pnlHeader
+            // 
+            pnlHeader.BackColor = Color.FromArgb(67, 56, 202);
             pnlHeader.Controls.Add(lblHeaderSub);
             pnlHeader.Controls.Add(lblHeaderTitle);
             pnlHeader.Dock = DockStyle.Top;
-            pnlHeader.Size = new System.Drawing.Size(564, 54);
-
-            lblHeaderTitle.AutoSize = true;
-            lblHeaderTitle.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold);
-            lblHeaderTitle.ForeColor = System.Drawing.Color.White;
-            lblHeaderTitle.Location = new System.Drawing.Point(14, 8);
-
+            pnlHeader.Location = new Point(0, 0);
+            pnlHeader.Name = "pnlHeader";
+            pnlHeader.Size = new Size(700, 68);
+            pnlHeader.TabIndex = 1;
+            // 
+            // lblHeaderSub
+            // 
             lblHeaderSub.AutoSize = true;
-            lblHeaderSub.Font = new System.Drawing.Font("Segoe UI", 8.5F);
-            lblHeaderSub.ForeColor = System.Drawing.Color.FromArgb(224, 231, 255);
-            lblHeaderSub.Location = new System.Drawing.Point(14, 30);
-
+            lblHeaderSub.Font = new Font("Segoe UI", 10.5F);
+            lblHeaderSub.ForeColor = Color.FromArgb(224, 231, 255);
+            lblHeaderSub.Location = new Point(18, 38);
+            lblHeaderSub.Name = "lblHeaderSub";
+            lblHeaderSub.Size = new Size(0, 19);
+            lblHeaderSub.TabIndex = 0;
+            // 
+            // lblHeaderTitle
+            // 
+            lblHeaderTitle.AutoSize = true;
+            lblHeaderTitle.Font = new Font("Segoe UI", 13.5F, FontStyle.Bold);
+            lblHeaderTitle.ForeColor = Color.White;
+            lblHeaderTitle.Location = new Point(18, 10);
+            lblHeaderTitle.Name = "lblHeaderTitle";
+            lblHeaderTitle.Size = new Size(0, 25);
+            lblHeaderTitle.TabIndex = 1;
+            // 
+            // pnlBody
+            // 
             pnlBody.AutoScroll = true;
-            pnlBody.BackColor = System.Drawing.Color.White;
+            pnlBody.BackColor = Color.White;
             pnlBody.Controls.Add(lblQty);
             pnlBody.Controls.Add(nudQty);
             pnlBody.Controls.Add(flpPresets);
@@ -70,119 +86,196 @@ namespace UI
             pnlBody.Controls.Add(btnRemove);
             pnlBody.Controls.Add(btnConfirm);
             pnlBody.Dock = DockStyle.Fill;
-            pnlBody.Padding = new Padding(14);
-
+            pnlBody.Location = new Point(0, 68);
+            pnlBody.Name = "pnlBody";
+            pnlBody.Size = new Size(700, 769);
+            pnlBody.TabIndex = 0;
+            // 
+            // lblQty
+            // 
             lblQty.AutoSize = true;
-            lblQty.Font = new System.Drawing.Font("Segoe UI", 8.5F, System.Drawing.FontStyle.Bold);
-            lblQty.Location = new System.Drawing.Point(14, 13);
+            lblQty.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            lblQty.Location = new Point(20, 16);
+            lblQty.Name = "lblQty";
+            lblQty.Size = new Size(178, 20);
+            lblQty.TabIndex = 0;
             lblQty.Text = "Preset Quantity (Min 1):";
-
-            nudQty.Location = new System.Drawing.Point(175, 10);
+            // 
+            // nudQty
+            // 
+            nudQty.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            nudQty.Location = new Point(220, 12);
             nudQty.Maximum = new decimal(new int[] { 20, 0, 0, 0 });
             nudQty.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
-            nudQty.Size = new System.Drawing.Size(70, 23);
+            nudQty.Name = "nudQty";
+            nudQty.Size = new Size(84, 29);
+            nudQty.TabIndex = 1;
             nudQty.Value = new decimal(new int[] { 1, 0, 0, 0 });
-
-            flpPresets.Location = new System.Drawing.Point(14, 42);
-            flpPresets.Size = new System.Drawing.Size(534, 122);
-
-            pnlOverstay.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
+            // 
+            // flpPresets
+            // 
+            flpPresets.Location = new Point(20, 50);
+            flpPresets.Name = "flpPresets";
+            flpPresets.Size = new Size(660, 308);
+            flpPresets.TabIndex = 2;
+            // 
+            // pnlOverstay
+            // 
+            pnlOverstay.BackColor = Color.FromArgb(248, 250, 252);
             pnlOverstay.BorderStyle = BorderStyle.FixedSingle;
             pnlOverstay.Controls.Add(lblOverstay);
             pnlOverstay.Controls.Add(nudOverstayFee);
             pnlOverstay.Controls.Add(btnAddOverstay);
-            pnlOverstay.Location = new System.Drawing.Point(14, 170);
-            pnlOverstay.Size = new System.Drawing.Size(528, 60);
-
+            pnlOverstay.Location = new Point(24, 374);
+            pnlOverstay.Name = "pnlOverstay";
+            pnlOverstay.Size = new Size(656, 72);
+            pnlOverstay.TabIndex = 3;
+            // 
+            // lblOverstay
+            // 
             lblOverstay.AutoSize = true;
-            lblOverstay.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
-            lblOverstay.Location = new System.Drawing.Point(8, 6);
+            lblOverstay.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
+            lblOverstay.Location = new Point(10, 6);
+            lblOverstay.Name = "lblOverstay";
+            lblOverstay.Size = new Size(283, 19);
+            lblOverstay.TabIndex = 0;
             lblOverstay.Text = "Late Check-Out / Overstay Fee (Optional)";
-
+            // 
+            // nudOverstayFee
+            // 
             nudOverstayFee.DecimalPlaces = 2;
+            nudOverstayFee.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
             nudOverstayFee.Increment = new decimal(new int[] { 100, 0, 0, 0 });
-            nudOverstayFee.Location = new System.Drawing.Point(8, 28);
+            nudOverstayFee.Location = new Point(10, 32);
             nudOverstayFee.Maximum = new decimal(new int[] { 50000, 0, 0, 0 });
-            nudOverstayFee.Size = new System.Drawing.Size(140, 23);
+            nudOverstayFee.Name = "nudOverstayFee";
+            nudOverstayFee.Size = new Size(170, 29);
+            nudOverstayFee.TabIndex = 1;
             nudOverstayFee.Value = new decimal(new int[] { 500, 0, 0, 0 });
-
-            btnAddOverstay.BackColor = System.Drawing.Color.DarkOrange;
+            // 
+            // btnAddOverstay
+            // 
+            btnAddOverstay.BackColor = Color.DarkOrange;
             btnAddOverstay.FlatAppearance.BorderSize = 0;
             btnAddOverstay.FlatStyle = FlatStyle.Flat;
-            btnAddOverstay.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
-            btnAddOverstay.ForeColor = System.Drawing.Color.White;
-            btnAddOverstay.Location = new System.Drawing.Point(378, 15);
-            btnAddOverstay.Size = new System.Drawing.Size(138, 28);
+            btnAddOverstay.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
+            btnAddOverstay.ForeColor = Color.White;
+            btnAddOverstay.Location = new Point(466, 20);
+            btnAddOverstay.Name = "btnAddOverstay";
+            btnAddOverstay.Size = new Size(176, 36);
+            btnAddOverstay.TabIndex = 2;
             btnAddOverstay.Text = "+ Add Overstay Fee";
             btnAddOverstay.UseVisualStyleBackColor = false;
-
-            pnlDamage.BackColor = System.Drawing.Color.FromArgb(254, 242, 242);
+            // 
+            // pnlDamage
+            // 
+            pnlDamage.BackColor = Color.FromArgb(254, 242, 242);
             pnlDamage.BorderStyle = BorderStyle.FixedSingle;
             pnlDamage.Controls.Add(lblDamage);
             pnlDamage.Controls.Add(txtDamageDesc);
             pnlDamage.Controls.Add(nudDamageFee);
             pnlDamage.Controls.Add(btnAddDamage);
-            pnlDamage.Location = new System.Drawing.Point(14, 238);
-            pnlDamage.Size = new System.Drawing.Size(528, 62);
-
+            pnlDamage.Location = new Point(24, 456);
+            pnlDamage.Name = "pnlDamage";
+            pnlDamage.Size = new Size(656, 74);
+            pnlDamage.TabIndex = 4;
+            // 
+            // lblDamage
+            // 
             lblDamage.AutoSize = true;
-            lblDamage.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
-            lblDamage.ForeColor = System.Drawing.Color.Firebrick;
-            lblDamage.Location = new System.Drawing.Point(8, 6);
+            lblDamage.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
+            lblDamage.ForeColor = Color.Firebrick;
+            lblDamage.Location = new Point(10, 6);
+            lblDamage.Name = "lblDamage";
+            lblDamage.Size = new Size(235, 19);
+            lblDamage.TabIndex = 0;
             lblDamage.Text = "Room / Property Damage Charge";
-
-            txtDamageDesc.Location = new System.Drawing.Point(8, 28);
-            txtDamageDesc.Size = new System.Drawing.Size(225, 23);
+            // 
+            // txtDamageDesc
+            // 
+            txtDamageDesc.Font = new Font("Segoe UI", 11.5F);
+            txtDamageDesc.Location = new Point(10, 32);
+            txtDamageDesc.Name = "txtDamageDesc";
+            txtDamageDesc.Size = new Size(270, 28);
+            txtDamageDesc.TabIndex = 1;
             txtDamageDesc.Text = "Property Damage Charge";
-
+            // 
+            // nudDamageFee
+            // 
             nudDamageFee.DecimalPlaces = 2;
+            nudDamageFee.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
             nudDamageFee.Increment = new decimal(new int[] { 100, 0, 0, 0 });
-            nudDamageFee.Location = new System.Drawing.Point(242, 28);
+            nudDamageFee.Location = new Point(290, 32);
             nudDamageFee.Maximum = new decimal(new int[] { 100000, 0, 0, 0 });
-            nudDamageFee.Size = new System.Drawing.Size(126, 23);
+            nudDamageFee.Name = "nudDamageFee";
+            nudDamageFee.Size = new Size(160, 29);
+            nudDamageFee.TabIndex = 2;
             nudDamageFee.Value = new decimal(new int[] { 500, 0, 0, 0 });
-
-            btnAddDamage.BackColor = System.Drawing.Color.Firebrick;
+            // 
+            // btnAddDamage
+            // 
+            btnAddDamage.BackColor = Color.Firebrick;
             btnAddDamage.FlatAppearance.BorderSize = 0;
             btnAddDamage.FlatStyle = FlatStyle.Flat;
-            btnAddDamage.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
-            btnAddDamage.ForeColor = System.Drawing.Color.White;
-            btnAddDamage.Location = new System.Drawing.Point(378, 16);
-            btnAddDamage.Size = new System.Drawing.Size(138, 28);
+            btnAddDamage.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
+            btnAddDamage.ForeColor = Color.White;
+            btnAddDamage.Location = new Point(466, 22);
+            btnAddDamage.Name = "btnAddDamage";
+            btnAddDamage.Size = new Size(176, 36);
+            btnAddDamage.TabIndex = 3;
             btnAddDamage.Text = "+ Add Damage Fee";
             btnAddDamage.UseVisualStyleBackColor = false;
-
+            // 
+            // lblCurrentTitle
+            // 
             lblCurrentTitle.AutoSize = true;
-            lblCurrentTitle.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
-            lblCurrentTitle.ForeColor = System.Drawing.Color.Gray;
-            lblCurrentTitle.Location = new System.Drawing.Point(14, 308);
+            lblCurrentTitle.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
+            lblCurrentTitle.ForeColor = Color.Gray;
+            lblCurrentTitle.Location = new Point(24, 542);
+            lblCurrentTitle.Name = "lblCurrentTitle";
+            lblCurrentTitle.Size = new Size(179, 19);
+            lblCurrentTitle.TabIndex = 5;
             lblCurrentTitle.Text = "CURRENT STAY ADD-ONS";
-
-            lstCurrent.Font = new System.Drawing.Font("Segoe UI", 9F);
-            lstCurrent.Location = new System.Drawing.Point(14, 326);
-            lstCurrent.Size = new System.Drawing.Size(430, 96);
-
-            btnRemove.BackColor = System.Drawing.Color.Firebrick;
+            // 
+            // lstCurrent
+            // 
+            lstCurrent.Font = new Font("Segoe UI", 11F);
+            lstCurrent.Location = new Point(24, 566);
+            lstCurrent.Name = "lstCurrent";
+            lstCurrent.Size = new Size(530, 104);
+            lstCurrent.TabIndex = 6;
+            // 
+            // btnRemove
+            // 
+            btnRemove.BackColor = Color.Firebrick;
             btnRemove.FlatAppearance.BorderSize = 0;
             btnRemove.FlatStyle = FlatStyle.Flat;
-            btnRemove.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
-            btnRemove.ForeColor = System.Drawing.Color.White;
-            btnRemove.Location = new System.Drawing.Point(452, 326);
-            btnRemove.Size = new System.Drawing.Size(90, 48);
+            btnRemove.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
+            btnRemove.ForeColor = Color.White;
+            btnRemove.Location = new Point(566, 566);
+            btnRemove.Name = "btnRemove";
+            btnRemove.Size = new Size(114, 56);
+            btnRemove.TabIndex = 7;
             btnRemove.Text = "Remove\r\nSelected";
             btnRemove.UseVisualStyleBackColor = false;
-
-            btnConfirm.BackColor = System.Drawing.Color.FromArgb(70, 130, 180);
+            // 
+            // btnConfirm
+            // 
+            btnConfirm.BackColor = Color.FromArgb(70, 130, 180);
             btnConfirm.FlatAppearance.BorderSize = 0;
             btnConfirm.FlatStyle = FlatStyle.Flat;
-            btnConfirm.Font = new System.Drawing.Font("Segoe UI", 8.5F, System.Drawing.FontStyle.Bold);
-            btnConfirm.ForeColor = System.Drawing.Color.White;
-            btnConfirm.Location = new System.Drawing.Point(352, 434);
-            btnConfirm.Size = new System.Drawing.Size(190, 34);
+            btnConfirm.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            btnConfirm.ForeColor = Color.White;
+            btnConfirm.Location = new Point(440, 700);
+            btnConfirm.Name = "btnConfirm";
+            btnConfirm.Size = new Size(240, 44);
+            btnConfirm.TabIndex = 8;
             btnConfirm.Text = "Confirm Add-Ons & Return";
             btnConfirm.UseVisualStyleBackColor = false;
-
-            ClientSize = new System.Drawing.Size(564, 540);
+            // 
+            // AddOnsDialog
+            // 
+            ClientSize = new Size(700, 837);
             Controls.Add(pnlBody);
             Controls.Add(pnlHeader);
             FormBorderStyle = FormBorderStyle.FixedDialog;
@@ -190,7 +283,6 @@ namespace UI
             MinimizeBox = false;
             Name = "AddOnsDialog";
             StartPosition = FormStartPosition.CenterParent;
-
             pnlHeader.ResumeLayout(false);
             pnlHeader.PerformLayout();
             pnlBody.ResumeLayout(false);

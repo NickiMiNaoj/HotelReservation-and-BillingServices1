@@ -52,7 +52,7 @@ namespace UI
 
             string roomsText = string.Join("\r\n", _selectedRooms.Select(r =>
                 $"Room {r.RoomNumber} — {r.RoomType} ({r.QueenBedLabel}, Max {r.MaxCapacity})  |  {WinTheme.FormatCurrency(r.NightlyRate)}/night"));
-            lblRoomsSummary.Text = $"{roomsText}\r\n\r\n{_totalMaxPax} Adult Pax count  •  below 3y.o was free.";
+            lblRoomsSummary.Text = $"{roomsText}\r\n{_totalMaxPax} Adult Pax count  •  below 3y.o was free.";
 
             txtCi.Text = _checkIn.ToString("MMM dd, yyyy");
             txtCo.Text = _checkOut.ToString("MMM dd, yyyy");
@@ -76,7 +76,7 @@ namespace UI
             {
                 bool show = !quickGuestPanel.Visible;
                 quickGuestPanel.Visible = show;
-                int delta = show ? 158 : -158;
+                int delta = show ? 186 : -186;
                 foreach (Control ctrl in new Control[] { txtGuestSearch, btnSearch, dgvGuests, lblSelG, txtSelectedGuest, lblDisc, cmbDiscount, lblDiscAmt, txtDiscountDisp, pnlTotals, btnCancel, btnProceed })
                     ctrl.Top += delta;
             };
@@ -100,7 +100,7 @@ namespace UI
                     {
                         quickGuestPanel.Visible = false;
                         foreach (Control ctrl in new Control[] { txtGuestSearch, btnSearch, dgvGuests, lblSelG, txtSelectedGuest, lblDisc, cmbDiscount, lblDiscAmt, txtDiscountDisp, pnlTotals, btnCancel, btnProceed })
-                            ctrl.Top -= 158;
+                            ctrl.Top -= 186;
                     }
                     _selectedGuest = g;
                     txtSelectedGuest.Text = $"#{g.GuestID} — {g.FullName} ({g.ContactNumber})";

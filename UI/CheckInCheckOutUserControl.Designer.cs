@@ -24,22 +24,22 @@
             pnlTabBar.Controls.Add(btnCheckIn);
             pnlTabBar.Controls.Add(btnCheckOut);
             pnlTabBar.Dock = DockStyle.Top;
-            pnlTabBar.Height = 58;
-            pnlTabBar.Padding = new Padding(8);
+            pnlTabBar.Height = 66;
+            pnlTabBar.Padding = new Padding(10);
 
             btnCheckIn.FlatAppearance.BorderSize = 0;
             btnCheckIn.FlatStyle = FlatStyle.Flat;
-            btnCheckIn.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
-            btnCheckIn.Location = new System.Drawing.Point(8, 8);
-            btnCheckIn.Size = new System.Drawing.Size(210, 42);
+            btnCheckIn.Font = new System.Drawing.Font("Segoe UI", 12.5F, System.Drawing.FontStyle.Bold);
+            btnCheckIn.Location = new System.Drawing.Point(10, 10);
+            btnCheckIn.Size = new System.Drawing.Size(240, 46);
             btnCheckIn.Text = "Guest Check-In";
             btnCheckIn.Click += btnCheckIn_Click;
 
             btnCheckOut.FlatAppearance.BorderSize = 0;
             btnCheckOut.FlatStyle = FlatStyle.Flat;
-            btnCheckOut.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
-            btnCheckOut.Location = new System.Drawing.Point(226, 8);
-            btnCheckOut.Size = new System.Drawing.Size(210, 42);
+            btnCheckOut.Font = new System.Drawing.Font("Segoe UI", 12.5F, System.Drawing.FontStyle.Bold);
+            btnCheckOut.Location = new System.Drawing.Point(260, 10);
+            btnCheckOut.Size = new System.Drawing.Size(240, 46);
             btnCheckOut.Text = "Guest Check-Out";
             btnCheckOut.Click += btnCheckOut_Click;
 
@@ -52,11 +52,13 @@
             Controls.Add(pnlTabBar);
             Name = "CheckInCheckOutUserControl";
             Padding = new Padding(16);
-            Size = new System.Drawing.Size(960, 640);
+            MaximumSize = new System.Drawing.Size(1604, 959);
+            MinimumSize = new System.Drawing.Size(1604, 959);
+            Size = new System.Drawing.Size(1604, 959);
             Load += CheckInCheckOutUserControl_Load;
 
-            pnlTabBar.ResumeLayout(false);
-            ResumeLayout(false);
+            pnlTabBar.ResumeLayout(true);
+            ResumeLayout(true);
         }
 
         private Panel pnlTabBar = null!;

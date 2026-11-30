@@ -61,7 +61,7 @@
             pnlLeftHdr.Height = 46;
 
             lblLeftTitle.AutoSize = true;
-            lblLeftTitle.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
+            lblLeftTitle.Font = new System.Drawing.Font("Segoe UI", 15F, System.Drawing.FontStyle.Bold);
             lblLeftTitle.ForeColor = System.Drawing.Color.FromArgb(30, 42, 56);
             lblLeftTitle.Location = new System.Drawing.Point(0, 0);
             lblLeftTitle.Text = "Active Occupied Stays";
@@ -69,9 +69,9 @@
             lblLeftSub.AutoSize = false;
             lblLeftSub.AutoEllipsis = true;
             lblLeftSub.Dock = DockStyle.Bottom;
-            lblLeftSub.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            lblLeftSub.Font = new System.Drawing.Font("Segoe UI", 10.5F);
             lblLeftSub.ForeColor = System.Drawing.Color.DimGray;
-            lblLeftSub.Height = 22;
+            lblLeftSub.Height = 24;
             lblLeftSub.Text = "Step 1: Add-Ons (Presets / Overstay / Damage) → Step 2: Billing & Invoice → Finalize Check-Out";
 
             dgv.Dock = DockStyle.Fill;
@@ -84,46 +84,47 @@
             pnlRight.Controls.Add(btnStep2Billing);
             pnlRight.Controls.Add(btnFinalize);
             pnlRight.Dock = DockStyle.Fill;
-            pnlRight.Padding = new Padding(16);
+            pnlRight.Padding = new Padding(20);
+            pnlRight.Size = new System.Drawing.Size(650, 850);
 
             lblRightTitle.AutoSize = true;
-            lblRightTitle.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
+            lblRightTitle.Font = new System.Drawing.Font("Segoe UI", 15F, System.Drawing.FontStyle.Bold);
             lblRightTitle.ForeColor = System.Drawing.Color.FromArgb(30, 42, 56);
-            lblRightTitle.Location = new System.Drawing.Point(16, 14);
-            lblRightTitle.Text = "Active Stay Add-Ons & Check-Out";
+            lblRightTitle.Location = new System.Drawing.Point(20, 16);
+            lblRightTitle.Text = "Active Stay Add-Ons && Check-Out";
 
             pnlSummaryBox.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             pnlSummaryBox.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
             pnlSummaryBox.BorderStyle = BorderStyle.FixedSingle;
             pnlSummaryBox.Controls.Add(lblSummary);
-            pnlSummaryBox.Location = new System.Drawing.Point(16, 48);
-            pnlSummaryBox.Padding = new Padding(10);
-            pnlSummaryBox.Size = new System.Drawing.Size(344, 142);
+            pnlSummaryBox.Location = new System.Drawing.Point(20, 56);
+            pnlSummaryBox.Padding = new Padding(14);
+            pnlSummaryBox.Size = new System.Drawing.Size(610, 175);
 
             lblSummary.Dock = DockStyle.Fill;
-            lblSummary.Font = new System.Drawing.Font("Segoe UI", 10F);
+            lblSummary.Font = new System.Drawing.Font("Segoe UI", 11.5F);
             lblSummary.Text = "Select an active stay from the left table.";
 
             pnlStepsBox.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             pnlStepsBox.BackColor = System.Drawing.Color.FromArgb(255, 251, 235);
             pnlStepsBox.BorderStyle = BorderStyle.FixedSingle;
             pnlStepsBox.Controls.Add(lblSteps);
-            pnlStepsBox.Location = new System.Drawing.Point(16, 200);
-            pnlStepsBox.Padding = new Padding(8);
-            pnlStepsBox.Size = new System.Drawing.Size(344, 86);
+            pnlStepsBox.Location = new System.Drawing.Point(20, 244);
+            pnlStepsBox.Padding = new Padding(12);
+            pnlStepsBox.Size = new System.Drawing.Size(610, 102);
 
             lblSteps.Dock = DockStyle.Fill;
-            lblSteps.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            lblSteps.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
             lblSteps.ForeColor = System.Drawing.Color.FromArgb(120, 53, 15);
 
             btnStep1AddOns.BackColor = System.Drawing.Color.FromArgb(79, 70, 229);
             btnStep1AddOns.Enabled = false;
             btnStep1AddOns.FlatAppearance.BorderSize = 0;
             btnStep1AddOns.FlatStyle = FlatStyle.Flat;
-            btnStep1AddOns.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            btnStep1AddOns.Font = new System.Drawing.Font("Segoe UI", 11.5F, System.Drawing.FontStyle.Bold);
             btnStep1AddOns.ForeColor = System.Drawing.Color.White;
-            btnStep1AddOns.Location = new System.Drawing.Point(16, 298);
-            btnStep1AddOns.Size = new System.Drawing.Size(166, 40);
+            btnStep1AddOns.Location = new System.Drawing.Point(20, 362);
+            btnStep1AddOns.Size = new System.Drawing.Size(296, 48);
             btnStep1AddOns.Text = "1. Add-Ons Dialog";
             btnStep1AddOns.UseVisualStyleBackColor = false;
 
@@ -131,11 +132,11 @@
             btnStep2Billing.Enabled = false;
             btnStep2Billing.FlatAppearance.BorderSize = 0;
             btnStep2Billing.FlatStyle = FlatStyle.Flat;
-            btnStep2Billing.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            btnStep2Billing.Font = new System.Drawing.Font("Segoe UI", 11.5F, System.Drawing.FontStyle.Bold);
             btnStep2Billing.ForeColor = System.Drawing.Color.White;
-            btnStep2Billing.Location = new System.Drawing.Point(194, 298);
-            btnStep2Billing.Size = new System.Drawing.Size(166, 40);
-            btnStep2Billing.Text = "2. Billing & Invoice";
+            btnStep2Billing.Location = new System.Drawing.Point(334, 362);
+            btnStep2Billing.Size = new System.Drawing.Size(296, 48);
+            btnStep2Billing.Text = "2. Billing && Invoice";
             btnStep2Billing.UseVisualStyleBackColor = false;
 
             btnFinalize.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
@@ -143,28 +144,26 @@
             btnFinalize.Enabled = false;
             btnFinalize.FlatAppearance.BorderSize = 0;
             btnFinalize.FlatStyle = FlatStyle.Flat;
-            btnFinalize.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold);
+            btnFinalize.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
             btnFinalize.ForeColor = System.Drawing.Color.White;
-            btnFinalize.Location = new System.Drawing.Point(16, 350);
-            btnFinalize.Size = new System.Drawing.Size(344, 44);
+            btnFinalize.Location = new System.Drawing.Point(20, 424);
+            btnFinalize.Size = new System.Drawing.Size(610, 52);
             btnFinalize.Text = "Proceed to Check-Out Billing (Set Cleaning)";
             btnFinalize.UseVisualStyleBackColor = false;
 
             BackColor = System.Drawing.Color.FromArgb(244, 246, 249);
             Controls.Add(layoutMain);
             Name = "CheckOutUserControl";
-            Size = new System.Drawing.Size(920, 540);
+            Size = new System.Drawing.Size(1572, 850);
 
-            layoutMain.ResumeLayout(false);
-            pnlLeft.ResumeLayout(false);
-            pnlLeftHdr.ResumeLayout(false);
-            pnlLeftHdr.PerformLayout();
+            layoutMain.ResumeLayout(true);
+            pnlLeft.ResumeLayout(true);
+            pnlLeftHdr.ResumeLayout(true);
             ((System.ComponentModel.ISupportInitialize)dgv).EndInit();
-            pnlRight.ResumeLayout(false);
-            pnlRight.PerformLayout();
-            pnlSummaryBox.ResumeLayout(false);
-            pnlStepsBox.ResumeLayout(false);
-            ResumeLayout(false);
+            pnlRight.ResumeLayout(true);
+            pnlSummaryBox.ResumeLayout(true);
+            pnlStepsBox.ResumeLayout(true);
+            ResumeLayout(true);
         }
 
         private TableLayoutPanel layoutMain = null!;

@@ -46,28 +46,27 @@
             pnlTopBar.Controls.Add(lblSub);
             pnlTopBar.Controls.Add(btnRefresh);
             pnlTopBar.Dock = DockStyle.Top;
-            pnlTopBar.Height = 56;
+            pnlTopBar.Size = new System.Drawing.Size(1568, 68);
 
             lblHeader.AutoSize = true;
-            lblHeader.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Bold);
+            lblHeader.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold);
             lblHeader.ForeColor = System.Drawing.Color.FromArgb(30, 42, 56);
             lblHeader.Location = new System.Drawing.Point(0, 0);
             lblHeader.Text = "Executive Hotel Operations Dashboard";
 
             lblSub.AutoSize = true;
-            lblSub.Font = new System.Drawing.Font("Segoe UI", 10F);
+            lblSub.Font = new System.Drawing.Font("Segoe UI", 11F);
             lblSub.ForeColor = System.Drawing.Color.DimGray;
-            lblSub.Location = new System.Drawing.Point(2, 32);
+            lblSub.Location = new System.Drawing.Point(2, 36);
             lblSub.Text = "Live real-time overview across rooms, reservations, and revenue";
 
-            btnRefresh.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             btnRefresh.BackColor = System.Drawing.Color.FromArgb(70, 130, 180);
+            btnRefresh.Dock = DockStyle.Right;
             btnRefresh.FlatAppearance.BorderSize = 0;
             btnRefresh.FlatStyle = FlatStyle.Flat;
-            btnRefresh.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            btnRefresh.Font = new System.Drawing.Font("Segoe UI", 11.5F, System.Drawing.FontStyle.Bold);
             btnRefresh.ForeColor = System.Drawing.Color.White;
-            btnRefresh.Location = new System.Drawing.Point(770, 8);
-            btnRefresh.Size = new System.Drawing.Size(180, 38);
+            btnRefresh.Size = new System.Drawing.Size(220, 44);
             btnRefresh.Text = "↻ Refresh Live Stats";
             btnRefresh.UseVisualStyleBackColor = false;
 
@@ -155,25 +154,28 @@
             pnlGridHeader.Controls.Add(lblRecent);
             pnlGridHeader.Controls.Add(lnkViewAll);
             pnlGridHeader.Dock = DockStyle.Top;
-            pnlGridHeader.Height = 36;
+            pnlGridHeader.Size = new System.Drawing.Size(1544, 44);
 
             lblRecent.AutoSize = true;
-            lblRecent.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold);
+            lblRecent.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
             lblRecent.ForeColor = System.Drawing.Color.FromArgb(30, 42, 56);
-            lblRecent.Location = new System.Drawing.Point(0, 6);
+            lblRecent.Location = new System.Drawing.Point(0, 8);
             lblRecent.Text = "Recent Reservations Activity";
 
-            lnkViewAll.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             lnkViewAll.AutoSize = true;
-            lnkViewAll.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            lnkViewAll.Dock = DockStyle.Right;
+            lnkViewAll.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
             lnkViewAll.LinkColor = System.Drawing.Color.FromArgb(70, 130, 180);
-            lnkViewAll.Location = new System.Drawing.Point(770, 8);
+            lnkViewAll.Padding = new Padding(0, 10, 4, 0);
             lnkViewAll.Text = "View All Reservations →";
 
             dgvRecent.Dock = DockStyle.Fill;
 
             BackColor = System.Drawing.Color.FromArgb(244, 246, 249);
-            ClientSize = new System.Drawing.Size(984, 661);
+            ClientSize = new System.Drawing.Size(1604, 959);
+            MaximumSize = new System.Drawing.Size(1604, 959);
+            MinimumSize = new System.Drawing.Size(1604, 959);
+            Size = new System.Drawing.Size(1604, 959);
             Controls.Add(pnlGridContainer);
             Controls.Add(subRow);
             Controls.Add(kpiHost);
@@ -182,16 +184,14 @@
             Padding = new Padding(18);
             Text = "Dashboard";
 
-            pnlTopBar.ResumeLayout(false);
-            pnlTopBar.PerformLayout();
-            subRow.ResumeLayout(false);
-            pnlArrivalsCard.ResumeLayout(false);
-            pnlDeparturesCard.ResumeLayout(false);
-            pnlGridContainer.ResumeLayout(false);
-            pnlGridHeader.ResumeLayout(false);
-            pnlGridHeader.PerformLayout();
+            pnlTopBar.ResumeLayout(true);
+            subRow.ResumeLayout(true);
+            pnlArrivalsCard.ResumeLayout(true);
+            pnlDeparturesCard.ResumeLayout(true);
+            pnlGridContainer.ResumeLayout(true);
+            pnlGridHeader.ResumeLayout(true);
             ((System.ComponentModel.ISupportInitialize)dgvRecent).EndInit();
-            ResumeLayout(false);
+            ResumeLayout(true);
         }
 
         private Panel pnlTopBar = null!;

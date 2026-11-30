@@ -87,118 +87,118 @@
             pnlLeftCard.Margin = new Padding(0, 0, 12, 0);
             pnlLeftCard.Padding = new Padding(14);
 
-            lblFormTitle.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
+            lblFormTitle.Font = new System.Drawing.Font("Segoe UI", 15F, System.Drawing.FontStyle.Bold);
             lblFormTitle.ForeColor = System.Drawing.Color.White;
-            lblFormTitle.Location = new System.Drawing.Point(14, 12);
-            lblFormTitle.Size = new System.Drawing.Size(340, 26);
+            lblFormTitle.Location = new System.Drawing.Point(18, 16);
+            lblFormTitle.Size = new System.Drawing.Size(550, 32);
             lblFormTitle.Text = "Guest Maintenance — Add New Guest";
 
             lblDeletedWarning.BackColor = System.Drawing.Color.DarkRed;
-            lblDeletedWarning.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            lblDeletedWarning.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold);
             lblDeletedWarning.ForeColor = System.Drawing.Color.White;
-            lblDeletedWarning.Location = new System.Drawing.Point(14, 42);
-            lblDeletedWarning.Padding = new Padding(6, 4, 6, 4);
-            lblDeletedWarning.Size = new System.Drawing.Size(330, 38);
+            lblDeletedWarning.Location = new System.Drawing.Point(18, 54);
+            lblDeletedWarning.Padding = new Padding(8, 6, 8, 6);
+            lblDeletedWarning.Size = new System.Drawing.Size(548, 46);
             lblDeletedWarning.Text = "This guest was permanently soft-deleted and cannot be restored or edited.";
             lblDeletedWarning.Visible = false;
 
             lblFirst.AutoSize = true;
-            lblFirst.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            lblFirst.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
             lblFirst.ForeColor = System.Drawing.Color.White;
-            lblFirst.Location = new System.Drawing.Point(14, 84);
+            lblFirst.Location = new System.Drawing.Point(18, 110);
             lblFirst.Text = "First Name (Letters Only)";
 
-            txtFirst.Font = new System.Drawing.Font("Segoe UI", 10.5F);
-            txtFirst.Location = new System.Drawing.Point(14, 104);
+            txtFirst.Font = new System.Drawing.Font("Segoe UI", 12.5F);
+            txtFirst.Location = new System.Drawing.Point(18, 134);
             txtFirst.PlaceholderText = "Letters only";
-            txtFirst.Width = 158;
+            txtFirst.Width = 266;
 
             lblLast.AutoSize = true;
-            lblLast.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            lblLast.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
             lblLast.ForeColor = System.Drawing.Color.White;
-            lblLast.Location = new System.Drawing.Point(182, 84);
+            lblLast.Location = new System.Drawing.Point(300, 110);
             lblLast.Text = "Last Name (Letters Only)";
 
-            txtLast.Font = new System.Drawing.Font("Segoe UI", 10.5F);
-            txtLast.Location = new System.Drawing.Point(182, 104);
+            txtLast.Font = new System.Drawing.Font("Segoe UI", 12.5F);
+            txtLast.Location = new System.Drawing.Point(300, 134);
             txtLast.PlaceholderText = "Letters only";
-            txtLast.Width = 162;
+            txtLast.Width = 266;
 
             lblDob.AutoSize = true;
-            lblDob.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            lblDob.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
             lblDob.ForeColor = System.Drawing.Color.White;
-            lblDob.Location = new System.Drawing.Point(14, 142);
+            lblDob.Location = new System.Drawing.Point(18, 182);
             lblDob.Text = "Date of Birth (18+ Only)";
 
-            dtpDob.Font = new System.Drawing.Font("Segoe UI", 10.5F);
+            dtpDob.Font = new System.Drawing.Font("Segoe UI", 12.5F);
             dtpDob.Format = DateTimePickerFormat.Short;
-            dtpDob.Location = new System.Drawing.Point(14, 162);
-            dtpDob.Width = 158;
+            dtpDob.Location = new System.Drawing.Point(18, 206);
+            dtpDob.Width = 266;
 
             lblPhone.AutoSize = true;
-            lblPhone.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            lblPhone.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
             lblPhone.ForeColor = System.Drawing.Color.White;
-            lblPhone.Location = new System.Drawing.Point(182, 142);
+            lblPhone.Location = new System.Drawing.Point(300, 182);
             lblPhone.Text = "Contact No. (7-11 digits)";
 
-            txtPhone.Font = new System.Drawing.Font("Segoe UI", 10.5F);
-            txtPhone.Location = new System.Drawing.Point(182, 162);
+            txtPhone.Font = new System.Drawing.Font("Segoe UI", 12.5F);
+            txtPhone.Location = new System.Drawing.Point(300, 206);
             txtPhone.MaxLength = 11;
             txtPhone.PlaceholderText = "7-11 digits";
-            txtPhone.Width = 162;
+            txtPhone.Width = 266;
 
             lblEmail.AutoSize = true;
-            lblEmail.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            lblEmail.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
             lblEmail.ForeColor = System.Drawing.Color.White;
-            lblEmail.Location = new System.Drawing.Point(14, 200);
+            lblEmail.Location = new System.Drawing.Point(18, 254);
             lblEmail.Text = "Email Address";
 
-            txtEmail.Font = new System.Drawing.Font("Segoe UI", 10.5F);
-            txtEmail.Location = new System.Drawing.Point(14, 220);
+            txtEmail.Font = new System.Drawing.Font("Segoe UI", 12.5F);
+            txtEmail.Location = new System.Drawing.Point(18, 278);
             txtEmail.PlaceholderText = "guest@email.com";
-            txtEmail.Width = 330;
+            txtEmail.Width = 548;
 
             lblIdType.AutoSize = true;
-            lblIdType.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            lblIdType.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
             lblIdType.ForeColor = System.Drawing.Color.White;
-            lblIdType.Location = new System.Drawing.Point(14, 258);
+            lblIdType.Location = new System.Drawing.Point(18, 326);
             lblIdType.Text = "ID Type";
 
             cmbIdType.DropDownStyle = ComboBoxStyle.DropDownList;
-            cmbIdType.Font = new System.Drawing.Font("Segoe UI", 10.5F);
+            cmbIdType.Font = new System.Drawing.Font("Segoe UI", 12.5F);
             cmbIdType.Items.AddRange(new object[] { "Passport", "Driver License", "National ID" });
-            cmbIdType.Location = new System.Drawing.Point(14, 278);
-            cmbIdType.Width = 158;
+            cmbIdType.Location = new System.Drawing.Point(18, 350);
+            cmbIdType.Width = 266;
 
             lblIdNum.AutoSize = true;
-            lblIdNum.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            lblIdNum.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
             lblIdNum.ForeColor = System.Drawing.Color.White;
-            lblIdNum.Location = new System.Drawing.Point(182, 258);
+            lblIdNum.Location = new System.Drawing.Point(300, 326);
             lblIdNum.Text = "ID Number";
 
-            txtIdNumber.Font = new System.Drawing.Font("Segoe UI", 10.5F);
-            txtIdNumber.Location = new System.Drawing.Point(182, 278);
+            txtIdNumber.Font = new System.Drawing.Font("Segoe UI", 12.5F);
+            txtIdNumber.Location = new System.Drawing.Point(300, 350);
             txtIdNumber.PlaceholderText = "Valid ID Number";
-            txtIdNumber.Width = 162;
+            txtIdNumber.Width = 266;
 
             lblAddress.AutoSize = true;
-            lblAddress.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            lblAddress.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
             lblAddress.ForeColor = System.Drawing.Color.White;
-            lblAddress.Location = new System.Drawing.Point(14, 316);
+            lblAddress.Location = new System.Drawing.Point(18, 398);
             lblAddress.Text = "Address";
 
-            txtAddress.Font = new System.Drawing.Font("Segoe UI", 10.5F);
-            txtAddress.Location = new System.Drawing.Point(14, 336);
+            txtAddress.Font = new System.Drawing.Font("Segoe UI", 12.5F);
+            txtAddress.Location = new System.Drawing.Point(18, 422);
             txtAddress.PlaceholderText = "Full Address";
-            txtAddress.Width = 330;
+            txtAddress.Width = 548;
 
             btnSaveOrUpdate.BackColor = System.Drawing.Color.FromArgb(46, 139, 87);
             btnSaveOrUpdate.FlatAppearance.BorderSize = 0;
             btnSaveOrUpdate.FlatStyle = FlatStyle.Flat;
-            btnSaveOrUpdate.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            btnSaveOrUpdate.Font = new System.Drawing.Font("Segoe UI", 11.5F, System.Drawing.FontStyle.Bold);
             btnSaveOrUpdate.ForeColor = System.Drawing.Color.White;
-            btnSaveOrUpdate.Location = new System.Drawing.Point(14, 382);
-            btnSaveOrUpdate.Size = new System.Drawing.Size(106, 38);
+            btnSaveOrUpdate.Location = new System.Drawing.Point(18, 476);
+            btnSaveOrUpdate.Size = new System.Drawing.Size(174, 46);
             btnSaveOrUpdate.Text = "Add Guest";
             btnSaveOrUpdate.UseVisualStyleBackColor = false;
 
@@ -206,20 +206,20 @@
             btnDelete.Enabled = false;
             btnDelete.FlatAppearance.BorderSize = 0;
             btnDelete.FlatStyle = FlatStyle.Flat;
-            btnDelete.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            btnDelete.Font = new System.Drawing.Font("Segoe UI", 11.5F, System.Drawing.FontStyle.Bold);
             btnDelete.ForeColor = System.Drawing.Color.White;
-            btnDelete.Location = new System.Drawing.Point(126, 382);
-            btnDelete.Size = new System.Drawing.Size(106, 38);
+            btnDelete.Location = new System.Drawing.Point(204, 476);
+            btnDelete.Size = new System.Drawing.Size(174, 46);
             btnDelete.Text = "Delete Guest";
             btnDelete.UseVisualStyleBackColor = false;
 
             btnClear.BackColor = System.Drawing.Color.FromArgb(54, 100, 139);
             btnClear.FlatAppearance.BorderSize = 0;
             btnClear.FlatStyle = FlatStyle.Flat;
-            btnClear.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            btnClear.Font = new System.Drawing.Font("Segoe UI", 11.5F, System.Drawing.FontStyle.Bold);
             btnClear.ForeColor = System.Drawing.Color.White;
-            btnClear.Location = new System.Drawing.Point(238, 382);
-            btnClear.Size = new System.Drawing.Size(106, 38);
+            btnClear.Location = new System.Drawing.Point(390, 476);
+            btnClear.Size = new System.Drawing.Size(176, 46);
             btnClear.Text = "Clear";
             btnClear.UseVisualStyleBackColor = false;
 
@@ -235,28 +235,26 @@
             pnlRightTop.Controls.Add(txtSearch);
             pnlRightTop.Controls.Add(flpAdminFilters);
             pnlRightTop.Dock = DockStyle.Top;
-            pnlRightTop.Height = 84;
+            pnlRightTop.Size = new System.Drawing.Size(940, 96);
 
             lblSearchTitle.AutoSize = true;
-            lblSearchTitle.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
+            lblSearchTitle.Font = new System.Drawing.Font("Segoe UI", 14.5F, System.Drawing.FontStyle.Bold);
             lblSearchTitle.ForeColor = System.Drawing.Color.FromArgb(30, 42, 56);
             lblSearchTitle.Location = new System.Drawing.Point(0, 2);
-            lblSearchTitle.Text = "Search Guests & Stay History";
+            lblSearchTitle.Text = "Search Guests";
 
             lblSearchSub.AutoSize = true;
-            lblSearchSub.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            lblSearchSub.Font = new System.Drawing.Font("Segoe UI", 10.5F);
             lblSearchSub.ForeColor = System.Drawing.Color.DimGray;
-            lblSearchSub.Location = new System.Drawing.Point(2, 28);
+            lblSearchSub.Location = new System.Drawing.Point(2, 30);
 
-            txtSearch.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            txtSearch.Font = new System.Drawing.Font("Segoe UI", 10.5F);
-            txtSearch.Location = new System.Drawing.Point(290, 6);
+            txtSearch.Dock = DockStyle.Right;
+            txtSearch.Font = new System.Drawing.Font("Segoe UI", 11.5F);
             txtSearch.PlaceholderText = "Search name, phone, email...";
-            txtSearch.Width = 250;
+            txtSearch.Width = 300;
 
-            flpAdminFilters.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            flpAdminFilters.Location = new System.Drawing.Point(0, 48);
-            flpAdminFilters.Size = new System.Drawing.Size(540, 32);
+            flpAdminFilters.Dock = DockStyle.Bottom;
+            flpAdminFilters.Height = 36;
 
             dgv.Dock = DockStyle.Fill;
 
@@ -264,16 +262,16 @@
             Controls.Add(layoutMain);
             Name = "GuestMaintenanceUserControl";
             Padding = new Padding(16);
-            Size = new System.Drawing.Size(960, 640);
+            MaximumSize = new System.Drawing.Size(1604, 959);
+            MinimumSize = new System.Drawing.Size(1604, 959);
+            Size = new System.Drawing.Size(1604, 959);
 
-            layoutMain.ResumeLayout(false);
-            pnlLeftCard.ResumeLayout(false);
-            pnlLeftCard.PerformLayout();
-            pnlRightCard.ResumeLayout(false);
-            pnlRightTop.ResumeLayout(false);
-            pnlRightTop.PerformLayout();
+            layoutMain.ResumeLayout(true);
+            pnlLeftCard.ResumeLayout(true);
+            pnlRightCard.ResumeLayout(true);
+            pnlRightTop.ResumeLayout(true);
             ((System.ComponentModel.ISupportInitialize)dgv).EndInit();
-            ResumeLayout(false);
+            ResumeLayout(true);
         }
 
         private TableLayoutPanel layoutMain = null!;

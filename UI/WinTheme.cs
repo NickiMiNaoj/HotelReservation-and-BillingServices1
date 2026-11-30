@@ -1,6 +1,8 @@
 using System;
+using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Drawing2D;
+using System.IO;
 using System.Linq;
 using System.Windows.Forms;
 
@@ -41,13 +43,13 @@ namespace UI
             grid.EnableHeadersVisualStyles = false;
             grid.ColumnHeadersDefaultCellStyle.BackColor = SteelBlue;
             grid.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
-            grid.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 10.5f, FontStyle.Bold);
-            grid.ColumnHeadersHeight = 40;
-            grid.DefaultCellStyle.Font = new Font("Segoe UI", 10.5f);
+            grid.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 11.5f, FontStyle.Bold);
+            grid.ColumnHeadersHeight = 44;
+            grid.DefaultCellStyle.Font = new Font("Segoe UI", 11.5f);
             grid.DefaultCellStyle.SelectionBackColor = ColorTranslator.FromHtml("#D0E4F7");
             grid.DefaultCellStyle.SelectionForeColor = WinNavy;
             grid.AlternatingRowsDefaultCellStyle.BackColor = ColorTranslator.FromHtml("#F8FAFC");
-            grid.RowTemplate.Height = 36;
+            grid.RowTemplate.Height = 40;
             grid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
         }
 
@@ -63,11 +65,113 @@ namespace UI
             _ => (ColorTranslator.FromHtml("#F3F4F6"), ColorTranslator.FromHtml("#1F2937"))
         };
 
+        private static readonly Dictionary<int, Bitmap?> _bedImageCache = new Dictionary<int, Bitmap?>();
+
+        private static string? FindImagesDirectory()
+        {
+            string? dir = AppContext.BaseDirectory;
+            for (int i = 0; i < 6 && !string.IsNullOrEmpty(dir); i++)
+            {
+                string candidate = Path.Combine(dir, "Images");
+                if (Directory.Exists(candidate))
+                    return candidate;
+                dir = Directory.GetParent(dir)?.FullName;
+            }
+            return null;
+        }
+
+        private static Bitmap? LoadBedPhoto(int bedCount)
+        {
+            int count = bedCount == 3 ? 3 : bedCount == 2 ? 2 : 1;
+            if (_bedImageCache.TryGetValue(count, out Bitmap? cached))
+                return cached;
+
+            Bitmap? loaded = null;
+            try
+            {
+                string? imagesDir = FindImagesDirectory();
+                if (imagesDir != null)
+                {
+                    string[] exts = { ".jpg", ".jpeg", ".png", ".bmp" };
+                    string? match = null;
+
+                    // Prefer exact numeric filename (e.g. 1.jpg, 2.png, 3.jpg)
+                    foreach (string ext in exts)
+                    {
+                        string exact = Path.Combine(imagesDir, $"{count}{ext}");
+                        if (File.Exists(exact))
+                        {
+                            match = exact;
+                            break;
+                        }
+                    }
+
+                    // Otherwise match files starting with the bed count (e.g. "1 Bed.jpg", "2 Beds.jpg", "3 beds.jpg")
+                    if (match == null)
+                    {
+                        match = Directory.GetFiles(imagesDir)
+                            .Where(f => exts.Contains(Path.GetExtension(f), StringComparer.OrdinalIgnoreCase)
+                                && !f.EndsWith(".lnk.png", StringComparison.OrdinalIgnoreCase))
+                            .FirstOrDefault(f =>
+                            {
+                                string name = Path.GetFileNameWithoutExtension(f).Trim();
+                                return name.Equals(count.ToString(), StringComparison.OrdinalIgnoreCase)
+                                    || name.StartsWith(count + " ", StringComparison.OrdinalIgnoreCase)
+                                    || name.StartsWith(count + "_", StringComparison.OrdinalIgnoreCase)
+                                    || name.StartsWith(count + "-", StringComparison.OrdinalIgnoreCase);
+                            });
+                    }
+
+                    if (match != null)
+                    {
+                        using var fs = new FileStream(match, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
+                        using var raw = Image.FromStream(fs);
+                        loaded = new Bitmap(raw);
+                    }
+                }
+            }
+            catch
+            {
+                loaded = null;
+            }
+
+            _bedImageCache[count] = loaded;
+            return loaded;
+        }
+
         public static Bitmap CreateRoomPreviewBitmap(string roomType, int bedCount, int width = 268, int height = 150)
         {
             var bmp = new Bitmap(width, height);
             using var g = Graphics.FromImage(bmp);
             g.SmoothingMode = SmoothingMode.AntiAlias;
+            g.InterpolationMode = InterpolationMode.HighQualityBicubic;
+
+            int topBarH = 26;
+            Bitmap? photo = LoadBedPhoto(bedCount);
+            if (photo != null)
+            {
+                // Center-crop ("cover") the bed photo below the top bar so it fills cleanly without distortion
+                int targetY = topBarH;
+                int targetH = height - topBarH;
+                float scale = Math.Max((float)width / photo.Width, (float)targetH / photo.Height);
+                float drawW = photo.Width * scale;
+                float drawH = photo.Height * scale;
+                float drawX = (width - drawW) / 2f;
+                float drawY = targetY + (targetH - drawH) / 2f;
+
+                g.SetClip(new Rectangle(0, targetY, width, targetH));
+                g.DrawImage(photo, drawX, drawY, drawW, drawH);
+                g.ResetClip();
+
+                using (var topBar = new SolidBrush(Color.FromArgb(230, 26, 38, 54)))
+                    g.FillRectangle(topBar, 0, 0, width, topBarH);
+
+                using (var font = new Font("Segoe UI", 8.5f, FontStyle.Bold))
+                using (var sf = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center })
+                    g.DrawString(roomType.ToUpperInvariant(), font, Brushes.White, new RectangleF(0, 0, width, topBarH), sf);
+
+                return bmp;
+            }
 
             Color wallTop = ColorTranslator.FromHtml("#F2F4F7");
             Color wallBottom = ColorTranslator.FromHtml("#E0E5EC");

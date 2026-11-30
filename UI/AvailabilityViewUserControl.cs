@@ -154,9 +154,9 @@ namespace UI
 
             var card = new Panel
             {
-                Width = 326,
-                Height = 375,
-                Margin = new Padding(8),
+                Width = 368,
+                Height = 420,
+                Margin = new Padding(10),
                 BackColor = isSelected ? ColorTranslator.FromHtml("#ECFDF5") : Color.White,
                 BorderStyle = BorderStyle.FixedSingle
             };
@@ -164,9 +164,9 @@ namespace UI
             var pic = new PictureBox
             {
                 Dock = DockStyle.Top,
-                Height = 152,
+                Height = 164,
                 SizeMode = PictureBoxSizeMode.StretchImage,
-                Image = WinTheme.CreateRoomPreviewBitmap(room.RoomType, room.BedCount, 326, 152)
+                Image = WinTheme.CreateRoomPreviewBitmap(room.RoomType, room.BedCount, 368, 164)
             };
 
             var (badgeBack, badgeFore) = WinTheme.GetStatusColors(room.LiveStatus);
@@ -175,13 +175,13 @@ namespace UI
                 Text = room.LiveStatus,
                 BackColor = badgeBack,
                 ForeColor = badgeFore,
-                Font = new Font("Segoe UI", 9.5f, FontStyle.Bold),
+                Font = new Font("Segoe UI", 10.5f, FontStyle.Bold),
                 AutoSize = true,
-                Padding = new Padding(8, 3, 8, 3),
-                Location = new Point(10, 10)
+                Padding = new Padding(10, 4, 10, 4),
+                Location = new Point(10, 34)
             });
 
-            var body = new Panel { Dock = DockStyle.Fill, Padding = new Padding(12, 8, 12, 10) };
+            var body = new Panel { Dock = DockStyle.Fill, Padding = new Padding(14, 10, 14, 12) };
 
             var btnDetails = new Button
             {
@@ -189,9 +189,9 @@ namespace UI
                 BackColor = WinTheme.SteelBlue,
                 ForeColor = Color.White,
                 FlatStyle = FlatStyle.Flat,
-                Font = new Font("Segoe UI", 9.5f, FontStyle.Bold),
-                Size = new Size(80, 34),
-                Location = new Point(116, 174)
+                Font = new Font("Segoe UI", 10.5f, FontStyle.Bold),
+                Size = new Size(92, 38),
+                Location = new Point(126, 200)
             };
             btnDetails.FlatAppearance.BorderSize = 0;
             btnDetails.Click += (s, e) =>
@@ -204,9 +204,9 @@ namespace UI
             var btnAction = new Button
             {
                 FlatStyle = FlatStyle.Flat,
-                Font = new Font("Segoe UI", 9.5f, FontStyle.Bold),
-                Size = new Size(108, 34),
-                Location = new Point(204, 174)
+                Font = new Font("Segoe UI", 10.5f, FontStyle.Bold),
+                Size = new Size(124, 38),
+                Location = new Point(226, 200)
             };
             btnAction.FlatAppearance.BorderSize = 0;
 
@@ -240,12 +240,12 @@ namespace UI
 
             body.Controls.AddRange(new Control[]
             {
-                new Label { Text = $"Room {room.RoomNumber} — {room.RoomType}", Font = new Font("Segoe UI", 11f, FontStyle.Bold), ForeColor = WinTheme.WinNavy, Location = new Point(10, 8), Size = new Size(248, 24) },
-                new Label { Text = $"Fl {room.Floor}", Font = new Font("Segoe UI", 9.5f, FontStyle.Bold), ForeColor = Color.Gray, Location = new Point(262, 10), Size = new Size(50, 20), TextAlign = ContentAlignment.TopRight },
-                new Label { Text = $"{room.QueenBedLabel} • Max {room.MaxCapacity} Person(s)", Font = new Font("Segoe UI", 9.5f, FontStyle.Bold), ForeColor = WinTheme.SteelBlue, Location = new Point(10, 34), Size = new Size(302, 22) },
-                new Label { Text = string.IsNullOrWhiteSpace(room.Amenities) ? "Standard Room Amenities" : room.Amenities, Font = new Font("Segoe UI", 9f), ForeColor = Color.DimGray, Location = new Point(10, 58), Size = new Size(302, 42) },
-                new Label { Text = $"{WinTheme.FormatCurrency(room.NightlyRate)} / night", Font = new Font("Segoe UI", 11.5f, FontStyle.Bold), ForeColor = WinTheme.WinNavy, Location = new Point(10, 108), Size = new Size(200, 24) },
-                new Label { Text = $"{WinTheme.FormatCurrency(room.NightlyRate * nights)} ({nights}n)", Font = new Font("Segoe UI", 9.5f, FontStyle.Bold), ForeColor = WinTheme.SeaGreen, Location = new Point(10, 134), Size = new Size(200, 22) },
+                new Label { Text = $"Room {room.RoomNumber} — {room.RoomType}", Font = new Font("Segoe UI", 12.5f, FontStyle.Bold), ForeColor = WinTheme.WinNavy, Location = new Point(12, 8), Size = new Size(284, 26) },
+                new Label { Text = $"Fl {room.Floor}", Font = new Font("Segoe UI", 10.5f, FontStyle.Bold), ForeColor = Color.Gray, Location = new Point(300, 10), Size = new Size(54, 22), TextAlign = ContentAlignment.TopRight },
+                new Label { Text = $"{room.QueenBedLabel} • Max {room.MaxCapacity} Person(s)", Font = new Font("Segoe UI", 10.5f, FontStyle.Bold), ForeColor = WinTheme.SteelBlue, Location = new Point(12, 38), Size = new Size(342, 24) },
+                new Label { Text = string.IsNullOrWhiteSpace(room.Amenities) ? "Standard Room Amenities" : room.Amenities, Font = new Font("Segoe UI", 10f), ForeColor = Color.DimGray, Location = new Point(12, 66), Size = new Size(342, 48) },
+                new Label { Text = $"{WinTheme.FormatCurrency(room.NightlyRate)} / night", Font = new Font("Segoe UI", 13f, FontStyle.Bold), ForeColor = WinTheme.WinNavy, Location = new Point(12, 122), Size = new Size(240, 26) },
+                new Label { Text = $"{WinTheme.FormatCurrency(room.NightlyRate * nights)} ({nights}n)", Font = new Font("Segoe UI", 10.5f, FontStyle.Bold), ForeColor = WinTheme.SeaGreen, Location = new Point(12, 152), Size = new Size(240, 24) },
                 btnDetails, btnAction
             });
             card.Controls.Add(body);
