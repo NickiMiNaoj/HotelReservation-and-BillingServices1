@@ -31,5 +31,24 @@ namespace Model
         public bool IsDeleted { get; set; }
         public DateTime? DeletedAt { get; set; }
         public string DeletedByName { get; set; } = string.Empty;
+
+        // Multi-room & UI_Preview workflow fields
+        public List<int> RoomIds { get; set; } = new List<int>();
+        public string RoomNumbersDisplay { get; set; } = string.Empty;
+        public int MaxPaxCount { get; set; } = 2;
+        public decimal RoomSubtotal { get; set; }
+        public int DiscountRate { get; set; }
+        public string DiscountLabel { get; set; } = "Regular / No Discount";
+        public decimal AmountPaid { get; set; }
+        public string KeyCardNo { get; set; } = string.Empty;
+        public bool AddOnsReviewed { get; set; }
+        public bool BillingVerified { get; set; }
+
+        public decimal NetRoomTotal => Math.Max(0m, RoomSubtotal - Discount);
+        public decimal GrandTotal => Math.Max(0m, RoomSubtotal - Discount + AdditionalCharges);
+        public decimal BalanceDue => Math.Max(0m, GrandTotal - AmountPaid);
+        public string PaymentStatus => BalanceDue <= 0m ? "CLEARED" : "PENDING";
+        public decimal VatableAmount => Math.Round(GrandTotal / 1.12m, 2);
+        public decimal VatAmount => GrandTotal - VatableAmount;
     }
 }

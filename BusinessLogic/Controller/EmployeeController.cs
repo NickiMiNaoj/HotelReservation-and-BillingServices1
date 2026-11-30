@@ -27,9 +27,14 @@ namespace BusinessLogic.Controller
 
             try
             {
-                Employee? employee = _repository.Login(username.Trim(), password);
+                Employee? employee = _repository.Login(username.Trim().ToLowerInvariant(), password);
                 if (employee == null)
-                    message = "Invalid username or password, or account is inactive.";
+                {
+                    message = "Invalid credentials.";
+                    return null;
+                }
+
+                UserSession.SetUser(employee);
                 return employee;
             }
             catch (SqlException ex)
