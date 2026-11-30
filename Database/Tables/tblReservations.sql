@@ -7,19 +7,25 @@
     [CheckOutDate]      DATE            NOT NULL,
     [NumAdults]         INT             NOT NULL CONSTRAINT [DF_tblReservations_NumAdults] DEFAULT (1),
     [NumChildren]       INT             NOT NULL CONSTRAINT [DF_tblReservations_NumChildren] DEFAULT (0),
+    [MaxPaxCount]       INT             NOT NULL CONSTRAINT [DF_tblReservations_MaxPaxCount] DEFAULT (2),
     [SpecialRequests]   NVARCHAR (500)  NULL,
-    [RoomRate]          DECIMAL (10, 2) NOT NULL,   -- room rate per night at the time of booking
+    [RoomRate]          DECIMAL (10, 2) NOT NULL,
+    [RoomSubtotal]      DECIMAL (10, 2) NOT NULL CONSTRAINT [DF_tblReservations_RoomSubtotal] DEFAULT (0),
     [AdditionalCharges] DECIMAL (10, 2) NOT NULL CONSTRAINT [DF_tblReservations_AdditionalCharges] DEFAULT (0),
+    [DiscountRate]      INT             NOT NULL CONSTRAINT [DF_tblReservations_DiscountRate] DEFAULT (0),
+    [DiscountLabel]     NVARCHAR (50)   NULL,
     [Discount]          DECIMAL (10, 2) NOT NULL CONSTRAINT [DF_tblReservations_Discount] DEFAULT (0),
     [TotalNights]       AS (DATEDIFF(DAY, [CheckInDate], [CheckOutDate])) PERSISTED,
     [TotalAmount]       AS (DATEDIFF(DAY, [CheckInDate], [CheckOutDate]) * [RoomRate] + [AdditionalCharges] - [Discount]) PERSISTED,
-    [Status]            NVARCHAR (20)   NOT NULL CONSTRAINT [DF_tblReservations_Status] DEFAULT ('Pending'),
+    [Status]            NVARCHAR (20)   NOT NULL CONSTRAINT [DF_tblReservations_Status] DEFAULT ('Reserved'),
     [Remarks]           NVARCHAR (500)  NULL,
+    [KeyCardNo]         NVARCHAR (30)   NULL,
+    [AddOnsReviewed]    BIT             NOT NULL CONSTRAINT [DF_tblReservations_AddOnsReviewed] DEFAULT (0),
+    [BillingVerified]   BIT             NOT NULL CONSTRAINT [DF_tblReservations_BillingVerified] DEFAULT (0),
     [ActualCheckIn]     DATETIME2 (0)   NULL,
     [ActualCheckOut]    DATETIME2 (0)   NULL,
     [CreatedAt]         DATETIME2 (0)   NOT NULL CONSTRAINT [DF_tblReservations_CreatedAt] DEFAULT (SYSDATETIME()),
 
-    -- Soft delete: the row is never removed, only flagged
     [IsDeleted]         BIT             NOT NULL CONSTRAINT [DF_tblReservations_IsDeleted] DEFAULT (0),
     [DeletedAt]         DATETIME2 (0)   NULL,
     [DeletedBy]         INT             NULL,
@@ -32,5 +38,6 @@
     CONSTRAINT [CK_tblReservations_NumAdults] CHECK ([NumAdults] >= 1),
     CONSTRAINT [CK_tblReservations_NumChildren] CHECK ([NumChildren] >= 0),
     CONSTRAINT [CK_tblReservations_Charges] CHECK ([AdditionalCharges] >= 0 AND [Discount] >= 0),
-    CONSTRAINT [CK_tblReservations_Status] CHECK ([Status] IN ('Pending', 'Confirmed', 'Cancelled', 'CheckedIn', 'CheckedOut'))
+    CONSTRAINT [CK_tblReservations_Status] CHECK ([Status] IN ('Reserved', 'Checked-In', 'Checked-Out', 'Cancelled', 'Pending', 'Confirmed', 'CheckedIn', 'CheckedOut'))
 );
+GO

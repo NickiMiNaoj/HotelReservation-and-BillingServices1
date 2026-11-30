@@ -11,3 +11,4 @@ Post-Deployment Script Template
 */
 :r .\SeedEmployees.sql
 :r .\SeedRooms.sql
+:r .\SeedDemoData.sql
