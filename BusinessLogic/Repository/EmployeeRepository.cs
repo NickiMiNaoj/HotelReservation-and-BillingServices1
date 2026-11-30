@@ -13,10 +13,10 @@ namespace BusinessLogic.Repository
         public Employee? Login(string username, string password)
         {
             using (SqlConnection conn = new SqlConnection(DatabaseConfig.ConnectionString))
-            using (SqlCommand cmd = new SqlCommand("usp_Employee_Login", conn))
+            using (SqlCommand cmd = new SqlCommand("spValidateUserCredentials", conn))
             {
                 cmd.CommandType = CommandType.StoredProcedure;
-                cmd.Parameters.AddWithValue("@Username", username);
+                cmd.Parameters.AddWithValue("@Username", username.Trim().ToLowerInvariant());
                 cmd.Parameters.AddWithValue("@Password", password);
 
                 conn.Open();

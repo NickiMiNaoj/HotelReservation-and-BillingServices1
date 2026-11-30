@@ -14,6 +14,10 @@ namespace Model
         public string Status { get; set; } = "Available"; // Available, Occupied, Needs Housekeeping, Under Maintenance
         public string Description { get; set; } = string.Empty;
         public string Amenities { get; set; } = string.Empty; // comma-separated, e.g. "Wi-Fi, Safe"
+        public string LiveStatus { get; set; } = "Available";
+
+        public int BedCount => BedType.StartsWith("3") ? 3 : BedType.StartsWith("2") ? 2 : 1;
+        public string QueenBedLabel => BedCount == 1 ? "1 Queen Bed" : $"{BedCount} Queen Beds";
     }
 
     public class RoomBookingInfo
