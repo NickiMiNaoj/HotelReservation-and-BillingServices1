@@ -1,317 +1,143 @@
-﻿
-using System;
-using System.Data;
-using System.Drawing;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Windows.Forms;
-using HotelReservation.BusinessLogic;
+using BusinessLogic.Controller;
+using Model;
 
 namespace UI
 {
     public partial class CheckInUserControl : UserControl
     {
-        private readonly CheckInController controller;
+        private readonly HotelOperationsController _ops = new HotelOperationsController();
+        private readonly int? _preselectResId;
+        private readonly Action? _onCheckedInSwitchToCheckOut;
+        private Reservation? _selectedRes;
 
-        private int selectedReservationID = 0;
-        private int selectedRoomID = 0;
-        private string selectedPaymentStatus = "";
+        public CheckInUserControl() : this(null, null) { }
 
-        public CheckInUserControl()
+        public CheckInUserControl(int? preselectResId, Action? onCheckedInSwitchToCheckOut)
         {
+            _preselectResId = preselectResId;
+            _onCheckedInSwitchToCheckOut = onCheckedInSwitchToCheckOut;
             InitializeComponent();
-
-            controller = new CheckInController();
-
-            // FORM EVENTS
-            this.Load += CheckInUserControl_Load;
-
-            // BUTTON EVENTS
-            btnSearch.Click += btnSearch_Click;
-            btnSearchIcon.Click += btnSearch_Click;
-            btnClearLookup.Click += btnClearLookup_Click;
-            btnConfirmCheckIn.Click += btnConfirmCheckIn_Click;
-
-            // DATAGRIDVIEW EVENT
-            dgvReservationLookup.CellClick +=
-                dgvReservationLookup_CellClick;
+            WinTheme.StyleGrid(dgv);
+            WireEvents();
+            this.Load += (s, e) => RefreshArrivals();
         }
 
-        // LOAD FORM
-        private void CheckInUserControl_Load(object sender, EventArgs e)
+        private void WireEvents()
         {
-            SetupReservationGrid();
-            LoadReservations("");
-            ClearSelectedReservation();
-        }
-
-        // DATAGRIDVIEW SETTINGS
-        private void SetupReservationGrid()
-        {
-            dgvReservationLookup.AutoGenerateColumns = true;
-            dgvReservationLookup.ReadOnly = true;
-            dgvReservationLookup.AllowUserToAddRows = false;
-            dgvReservationLookup.SelectionMode =
-                DataGridViewSelectionMode.FullRowSelect;
-            dgvReservationLookup.MultiSelect = false;
-            dgvReservationLookup.AutoSizeColumnsMode =
-                DataGridViewAutoSizeColumnsMode.Fill;
-        }
-
-        // LOAD RESERVATIONS
-        private void LoadReservations(string searchTerm)
-        {
-            try
+            dgv.CellClick += (s, e) =>
             {
-                DataTable dt =
-                    controller.SearchReservations(searchTerm);
-
-                dgvReservationLookup.DataSource = dt;
-
-                if (dgvReservationLookup.Columns.Contains("GuestID"))
-                    dgvReservationLookup.Columns["GuestID"].Visible = false;
-
-                if (dgvReservationLookup.Columns.Contains("RoomID"))
-                    dgvReservationLookup.Columns["RoomID"].Visible = false;
-
-                if (dgvReservationLookup.Columns.Contains("TotalPaid"))
-                    dgvReservationLookup.Columns["TotalPaid"].Visible = false;
-
-                if (dgvReservationLookup.Columns.Contains("TotalAmountDue"))
-                    dgvReservationLookup.Columns["TotalAmountDue"].Visible = false;
-            }
-            catch (Exception ex)
+                if (e.RowIndex >= 0 && dgv.Rows[e.RowIndex].DataBoundItem is ArrivalRow row)
+                    SelectReservation(row.Source);
+            };
+            btnOpenBilling.Click += (s, e) =>
             {
-                MessageBox.Show(
-                    "Unable to load reservations.\n" + ex.Message,
-                    "Database Error",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
+                if (_selectedRes == null) return;
+                using var dlg = new BillingDialog(_selectedRes, BillingDialog.BillingMode.CheckInVerify);
+                if (dlg.ShowDialog(this) == DialogResult.OK)
+                    RefreshArrivals();
+            };
+        }
+
+        private sealed class ArrivalRow
+        {
+            public string ResID { get; init; } = string.Empty;
+            public string Guest { get; init; } = string.Empty;
+            public string Rooms { get; init; } = string.Empty;
+            public string Arrival { get; init; } = string.Empty;
+            public string Billing { get; init; } = string.Empty;
+            public Reservation Source { get; init; } = null!;
+        }
+
+        private void RefreshArrivals()
+        {
+            List<Reservation> arrivals = _ops.GetReservations("Reserved", null);
+            dgv.DataSource = arrivals.Select(r => new ArrivalRow
+            {
+                ResID = $"#{r.ReservationID}",
+                Guest = r.GuestName,
+                Rooms = $"Room {r.RoomNumbersDisplay}",
+                Arrival = r.CheckInDate.ToString("MMM dd, yyyy"),
+                Billing = r.PaymentStatus,
+                Source = r
+            }).ToList();
+
+            if (dgv.Columns["Source"] != null) dgv.Columns["Source"].Visible = false;
+
+            Reservation? target = _preselectResId.HasValue
+                ? arrivals.FirstOrDefault(r => r.ReservationID == _preselectResId.Value)
+                : arrivals.FirstOrDefault();
+
+            if (target != null)
+                SelectReservation(target);
+            else
+            {
+                _selectedRes = null;
+                lblDetails.Text = "No reserved arrivals waiting for check-in.";
+                btnOpenBilling.Enabled = false;
+                btnConfirmCheckIn.Enabled = false;
             }
         }
 
-        // SEARCH RESERVATIONS
-        private void btnSearch_Click(object sender, EventArgs e)
+        private void SelectReservation(Reservation res)
         {
-            string searchTerm = cmbSearchRes.Text.Trim();
+            _selectedRes = res;
+            bool isFuture = res.CheckInDate.Date > DateTime.Today;
+            lblDetails.Text =
+                $"Reservation: #{res.ReservationID} — {res.GuestName}\r\n" +
+                $"Room(s): Room {res.RoomNumbersDisplay}\r\n" +
+                $"Dates: {res.CheckInDate:MMM dd, yyyy} → {res.CheckOutDate:MMM dd, yyyy}\r\n" +
+                $"Invoice: {res.PaymentStatus} ({WinTheme.FormatCurrency(res.AmountPaid)} / {WinTheme.FormatCurrency(res.GrandTotal)})\r\n" +
+                (isFuture ? "⚠ Future Arrival — Check-in blocked until scheduled date." : "✓ Ready for Check-In today.");
 
-            LoadReservations(searchTerm);
-
-            ClearSelectedReservation();
+            txtKeyCardNo.Text = string.IsNullOrWhiteSpace(res.KeyCardNo) ? $"KC-{res.RoomNumbersDisplay.Replace(", ", "-")}" : res.KeyCardNo;
+            btnOpenBilling.Enabled = true;
+            btnConfirmCheckIn.Enabled = true;
         }
 
-        // SELECT RESERVATION
-        private void dgvReservationLookup_CellClick(
-            object sender, DataGridViewCellEventArgs e)
+        private void btnConfirmCheckIn_Click(object? sender, EventArgs e)
         {
-            if (e.RowIndex < 0)
+            if (_selectedRes == null) return;
+
+            if (!chkIdVerified.Checked || !chkKeyIssued.Checked)
+            {
+                MessageBox.Show("Please verify Guest ID and Key Card issuance first.", "Verification Required", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
-
-            DataGridViewRow row =
-                dgvReservationLookup.Rows[e.RowIndex];
-
-            try
+            }
+            if (string.IsNullOrWhiteSpace(txtKeyCardNo.Text))
             {
-                selectedReservationID =
-                    Convert.ToInt32(row.Cells["ReservationID"].Value);
+                MessageBox.Show("Key Card Number is required.", "Verification Required", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            if (_selectedRes.CheckInDate.Date > DateTime.Today)
+            {
+                MessageBox.Show($"Cannot check in a future reservation before its scheduled check-in date ({_selectedRes.CheckInDate:MMM dd, yyyy}).", "Early Check-In Blocked", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
 
-                selectedRoomID =
-                    Convert.ToInt32(row.Cells["RoomID"].Value);
-
-                txtGuestName.Text =
-                    row.Cells["GuestName"].Value?.ToString() ?? "";
-
-                selectedPaymentStatus =
-                    row.Cells["PaymentStatus"].Value?.ToString() ?? "PENDING";
-
-                // DISPLAY PAYMENT STATUS
-                lblPaymentStatus.Text =
-                    "Payment Status: " + selectedPaymentStatus;
-
-                if (selectedPaymentStatus == "CLEARED")
+            if (_selectedRes.BalanceDue > 0)
+            {
+                using var dlg = new BillingDialog(_selectedRes, BillingDialog.BillingMode.CheckInConfirm, txtKeyCardNo.Text.Trim());
+                if (dlg.ShowDialog(this) == DialogResult.OK)
                 {
-                    lblPaymentStatus.ForeColor = Color.Green;
+                    MessageBox.Show("Guest checked in! Room status is now Occupied.", "Checked In", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    _onCheckedInSwitchToCheckOut?.Invoke();
                 }
-                else
-                {
-                    lblPaymentStatus.ForeColor = Color.Red;
-                }
-
-                // RESET VERIFICATION
-                chkIdVerified.Checked = false;
-                chkKeyIssued.Checked = false;
-                txtKeyCard.Clear();
-
-                UpdateCheckInButton();
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(
-                    "Unable to display reservation details.\n" + ex.Message,
-                    "Error",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
-            }
-        }
-
-        // UPDATE CONFIRM BUTTON
-        private void UpdateCheckInButton()
-        {
-            btnConfirmCheckIn.Enabled =
-                selectedReservationID > 0 &&
-                selectedPaymentStatus == "CLEARED" &&
-                chkIdVerified.Checked &&
-                chkKeyIssued.Checked &&
-                !string.IsNullOrWhiteSpace(txtKeyCard.Text);
-        }
-
-        // GUEST ID VERIFICATION
-        private void chkIdVerified_CheckedChanged(
-            object sender, EventArgs e)
-        {
-            UpdateCheckInButton();
-        }
-
-        // ROOM KEY ISSUANCE
-        private void chkKeyIssued_CheckedChanged(
-            object sender, EventArgs e)
-        {
-            UpdateCheckInButton();
-        }
-
-        // KEY CARD VALIDATION
-        private void txtKeyCard_TextChanged(
-            object sender, EventArgs e)
-        {
-            UpdateCheckInButton();
-        }
-
-        // CONFIRM CHECK-IN
-        private void btnConfirmCheckIn_Click(
-            object sender, EventArgs e)
-        {
-            if (selectedReservationID == 0)
-            {
-                MessageBox.Show(
-                    "Please select a reservation first.",
-                    "No Reservation",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Warning);
                 return;
             }
 
-            if (selectedPaymentStatus != "CLEARED")
+            if (_ops.CompleteCheckIn(_selectedRes, txtKeyCardNo.Text.Trim(), true, true, null, null, 0m, 0m, out string msg))
             {
-                MessageBox.Show(
-                    "Payment must be cleared before check-in.",
-                    "Payment Pending",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Warning);
-                return;
+                MessageBox.Show(msg, "Checked In", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                _onCheckedInSwitchToCheckOut?.Invoke();
             }
-
-            if (!chkIdVerified.Checked)
+            else
             {
-                MessageBox.Show(
-                    "Please verify the guest's identification.",
-                    "Verification Required",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Warning);
-                return;
+                MessageBox.Show(msg, "Check-In Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
-
-            if (!chkKeyIssued.Checked)
-            {
-                MessageBox.Show(
-                    "Please confirm that the room key has been issued.",
-                    "Key Required",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Warning);
-                return;
-            }
-
-            string keyCardNumber = txtKeyCard.Text.Trim();
-
-            if (string.IsNullOrWhiteSpace(keyCardNumber))
-            {
-                MessageBox.Show(
-                    "Please enter the key card number.",
-                    "Missing Key Card",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Warning);
-                txtKeyCard.Focus();
-                return;
-            }
-
-            DialogResult result = MessageBox.Show(
-                "Are you sure you want to confirm check-in?",
-                "Confirm Check-In",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Question);
-
-            if (result != DialogResult.Yes)
-                return;
-
-            try
-            {
-                bool success = controller.ProcessCheckIn(
-                selectedReservationID,
-                selectedRoomID,
-                keyCardNumber,
-                string.Empty
-                );
-
-                if (success)
-                {
-                    MessageBox.Show(
-                        "Guest check-in completed successfully!",
-                        "Check-In Successful",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Information);
-
-                    LoadReservations(cmbSearchRes.Text.Trim());
-
-                    ClearSelectedReservation();
-                }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(
-                    "Check-in failed.\n" + ex.Message,
-                    "Check-In Error",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
-            }
-        }
-
-        // CLEAR SELECTED RESERVATION
-        private void ClearSelectedReservation()
-        {
-            selectedReservationID = 0;
-            selectedRoomID = 0;
-            selectedPaymentStatus = "";
-
-            txtGuestName.Clear();
-            txtKeyCard.Clear();
-
-            chkIdVerified.Checked = false;
-            chkKeyIssued.Checked = false;
-
-            lblPaymentStatus.Text = "Payment Status: N/A";
-            lblPaymentStatus.ForeColor = Color.Black;
-
-            btnConfirmCheckIn.Enabled = false;
-
-            dgvReservationLookup.ClearSelection();
-        }
-
-        // CLEAR SEARCH
-        private void btnClearLookup_Click(object sender, EventArgs e)
-        {
-            cmbSearchRes.SelectedIndex = -1;
-            cmbSearchRes.Text = "";
-
-            LoadReservations("");
-
-            ClearSelectedReservation();
         }
     }
 }

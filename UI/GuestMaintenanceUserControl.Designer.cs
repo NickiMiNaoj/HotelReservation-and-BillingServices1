@@ -2,458 +2,309 @@
 {
     partial class GuestMaintenanceUserControl
     {
-        /// <summary> 
-        /// Required designer variable.
-        /// </summary>
-        private System.ComponentModel.IContainer components = null;
+        private System.ComponentModel.IContainer? components = null;
 
-        /// <summary> 
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            if (disposing && (components != null))
-            {
-                components.Dispose();
-            }
+            if (disposing && (components != null)) components.Dispose();
             base.Dispose(disposing);
         }
 
-        #region Component Designer generated code
-
-        /// <summary> 
-        /// Required method for Designer support - do not modify 
-        /// the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
-            pnlForm = new Panel();
-            lblTitle = new Label();
-            lblGuestID = new Label();
-            txtGuestID = new TextBox();
-            lblNationality = new Label();
-            cboNationality = new ComboBox();
-            lblFirstName = new Label();
-            txtFirstName = new TextBox();
-            lblLastName = new Label();
-            txtLastName = new TextBox();
-            lblContactNumber = new Label();
-            txtContactNumber = new TextBox();
-            lblEmailAddress = new Label();
-            txtEmailAddress = new TextBox();
-            lblIDType = new Label();
-            cboIDType = new ComboBox();
-            lblIDNumber = new Label();
-            txtIDNumber = new TextBox();
+            layoutMain = new TableLayoutPanel();
+            pnlLeftCard = new Panel();
+            lblFormTitle = new Label();
+            lblDeletedWarning = new Label();
+            lblFirst = new Label();
+            txtFirst = new TextBox();
+            lblLast = new Label();
+            txtLast = new TextBox();
+            lblDob = new Label();
+            dtpDob = new DateTimePicker();
+            lblPhone = new Label();
+            txtPhone = new TextBox();
+            lblEmail = new Label();
+            txtEmail = new TextBox();
+            lblIdType = new Label();
+            cmbIdType = new ComboBox();
+            lblIdNum = new Label();
+            txtIdNumber = new TextBox();
             lblAddress = new Label();
             txtAddress = new TextBox();
-            lblGuestPreferences = new Label();
-            rtbGuestPreferences = new RichTextBox();
-            btnSave = new Button();
-            btnUpdate = new Button();
+            btnSaveOrUpdate = new Button();
             btnDelete = new Button();
             btnClear = new Button();
-            lblGuestList = new Label();
-            dgvGuestList = new DataGridView();
-            colGuestID = new DataGridViewTextBoxColumn();
-            colFirstName = new DataGridViewTextBoxColumn();
-            colLastName = new DataGridViewTextBoxColumn();
-            colContactNumber = new DataGridViewTextBoxColumn();
-            colEmailAddress = new DataGridViewTextBoxColumn();
-            colNationality = new DataGridViewTextBoxColumn();
-            pnlForm.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dgvGuestList).BeginInit();
+            pnlRightCard = new Panel();
+            pnlRightTop = new Panel();
+            lblSearchTitle = new Label();
+            lblSearchSub = new Label();
+            txtSearch = new TextBox();
+            flpAdminFilters = new FlowLayoutPanel();
+            dgv = new DataGridView();
+
+            layoutMain.SuspendLayout();
+            pnlLeftCard.SuspendLayout();
+            pnlRightCard.SuspendLayout();
+            pnlRightTop.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dgv).BeginInit();
             SuspendLayout();
-            // 
-            // lblTitle
-            // 
-            lblTitle.AutoSize = true;
-            lblTitle.Font = new Font("Segoe UI", 20F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblTitle.Location = new Point(30, 15);
-            lblTitle.Name = "lblTitle";
-            lblTitle.Size = new Size(300, 40);
-            lblTitle.TabIndex = 0;
-            lblTitle.Text = "Guest Maintenance";
-            // 
-            // pnlForm
-            // 
-            pnlForm.BackColor = Color.White;
-            pnlForm.BorderStyle = BorderStyle.FixedSingle;
-            pnlForm.Controls.Add(btnClear);
-            pnlForm.Controls.Add(btnDelete);
-            pnlForm.Controls.Add(btnUpdate);
-            pnlForm.Controls.Add(btnSave);
-            pnlForm.Controls.Add(rtbGuestPreferences);
-            pnlForm.Controls.Add(lblGuestPreferences);
-            pnlForm.Controls.Add(txtAddress);
-            pnlForm.Controls.Add(lblAddress);
-            pnlForm.Controls.Add(txtIDNumber);
-            pnlForm.Controls.Add(lblIDNumber);
-            pnlForm.Controls.Add(cboIDType);
-            pnlForm.Controls.Add(lblIDType);
-            pnlForm.Controls.Add(txtEmailAddress);
-            pnlForm.Controls.Add(lblEmailAddress);
-            pnlForm.Controls.Add(txtContactNumber);
-            pnlForm.Controls.Add(lblContactNumber);
-            pnlForm.Controls.Add(txtLastName);
-            pnlForm.Controls.Add(lblLastName);
-            pnlForm.Controls.Add(txtFirstName);
-            pnlForm.Controls.Add(lblFirstName);
-            pnlForm.Controls.Add(cboNationality);
-            pnlForm.Controls.Add(lblNationality);
-            pnlForm.Controls.Add(txtGuestID);
-            pnlForm.Controls.Add(lblGuestID);
-            pnlForm.Location = new Point(30, 70);
-            pnlForm.Name = "pnlForm";
-            pnlForm.Size = new Size(620, 690);
-            pnlForm.TabIndex = 1;
-            // 
-            // lblGuestID
-            // 
-            lblGuestID.AutoSize = true;
-            lblGuestID.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblGuestID.Location = new Point(20, 20);
-            lblGuestID.Name = "lblGuestID";
-            lblGuestID.Size = new Size(70, 20);
-            lblGuestID.TabIndex = 0;
-            lblGuestID.Text = "Guest ID";
-            // 
-            // txtGuestID
-            // 
-            txtGuestID.Font = new Font("Segoe UI", 11F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtGuestID.Location = new Point(20, 45);
-            txtGuestID.Name = "txtGuestID";
-            txtGuestID.Size = new Size(270, 27);
-            txtGuestID.TabIndex = 1;
-            txtGuestID.ReadOnly = true;
-            txtGuestID.Text = "Auto-generated";
-            // 
-            // lblNationality
-            // 
-            lblNationality.AutoSize = true;
-            lblNationality.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblNationality.Location = new Point(320, 20);
-            lblNationality.Name = "lblNationality";
-            lblNationality.Size = new Size(90, 20);
-            lblNationality.TabIndex = 2;
-            lblNationality.Text = "Nationality";
-            // 
-            // cboNationality
-            // 
-            cboNationality.DropDownStyle = ComboBoxStyle.DropDown;
-            cboNationality.Font = new Font("Segoe UI", 11F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            cboNationality.FormattingEnabled = true;
-            cboNationality.Items.AddRange(new object[] { "Filipino", "American", "British", "Australian", "Chinese", "Japanese", "Korean" });
-            cboNationality.Location = new Point(320, 45);
-            cboNationality.Name = "cboNationality";
-            cboNationality.Size = new Size(280, 28);
-            cboNationality.TabIndex = 3;
-            // 
-            // lblFirstName
-            // 
-            lblFirstName.AutoSize = true;
-            lblFirstName.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblFirstName.Location = new Point(20, 100);
-            lblFirstName.Name = "lblFirstName";
-            lblFirstName.Size = new Size(85, 20);
-            lblFirstName.TabIndex = 4;
-            lblFirstName.Text = "First Name";
-            // 
-            // txtFirstName
-            // 
-            txtFirstName.Font = new Font("Segoe UI", 11F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtFirstName.Location = new Point(20, 125);
-            txtFirstName.Name = "txtFirstName";
-            txtFirstName.Size = new Size(270, 27);
-            txtFirstName.TabIndex = 5;
-            // 
-            // lblLastName
-            // 
-            lblLastName.AutoSize = true;
-            lblLastName.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblLastName.Location = new Point(320, 100);
-            lblLastName.Name = "lblLastName";
-            lblLastName.Size = new Size(80, 20);
-            lblLastName.TabIndex = 6;
-            lblLastName.Text = "Last Name";
-            // 
-            // txtLastName
-            // 
-            txtLastName.Font = new Font("Segoe UI", 11F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtLastName.Location = new Point(320, 125);
-            txtLastName.Name = "txtLastName";
-            txtLastName.Size = new Size(280, 27);
-            txtLastName.TabIndex = 7;
-            // 
-            // lblContactNumber
-            // 
-            lblContactNumber.AutoSize = true;
-            lblContactNumber.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblContactNumber.Location = new Point(20, 180);
-            lblContactNumber.Name = "lblContactNumber";
-            lblContactNumber.Size = new Size(125, 20);
-            lblContactNumber.TabIndex = 8;
-            lblContactNumber.Text = "Contact Number";
-            // 
-            // txtContactNumber
-            // 
-            txtContactNumber.Font = new Font("Segoe UI", 11F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtContactNumber.Location = new Point(20, 205);
-            txtContactNumber.Name = "txtContactNumber";
-            txtContactNumber.Size = new Size(270, 27);
-            txtContactNumber.TabIndex = 9;
-            // 
-            // lblEmailAddress
-            // 
-            lblEmailAddress.AutoSize = true;
-            lblEmailAddress.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblEmailAddress.Location = new Point(320, 180);
-            lblEmailAddress.Name = "lblEmailAddress";
-            lblEmailAddress.Size = new Size(110, 20);
-            lblEmailAddress.TabIndex = 10;
-            lblEmailAddress.Text = "Email Address";
-            // 
-            // txtEmailAddress
-            // 
-            txtEmailAddress.Font = new Font("Segoe UI", 11F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtEmailAddress.Location = new Point(320, 205);
-            txtEmailAddress.Name = "txtEmailAddress";
-            txtEmailAddress.Size = new Size(280, 27);
-            txtEmailAddress.TabIndex = 11;
-            // 
-            // lblIDType
-            // 
-            lblIDType.AutoSize = true;
-            lblIDType.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblIDType.Location = new Point(20, 260);
-            lblIDType.Name = "lblIDType";
-            lblIDType.Size = new Size(55, 20);
-            lblIDType.TabIndex = 12;
-            lblIDType.Text = "ID Type";
-            // 
-            // cboIDType
-            // 
-            cboIDType.DropDownStyle = ComboBoxStyle.DropDownList;
-            cboIDType.Font = new Font("Segoe UI", 11F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            cboIDType.FormattingEnabled = true;
-            cboIDType.Items.AddRange(new object[] { "Passport", "National ID", "Driver's License" });
-            cboIDType.Location = new Point(20, 285);
-            cboIDType.Name = "cboIDType";
-            cboIDType.Size = new Size(270, 28);
-            cboIDType.TabIndex = 13;
-            // 
-            // lblIDNumber
-            // 
-            lblIDNumber.AutoSize = true;
-            lblIDNumber.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblIDNumber.Location = new Point(320, 260);
-            lblIDNumber.Name = "lblIDNumber";
-            lblIDNumber.Size = new Size(80, 20);
-            lblIDNumber.TabIndex = 14;
-            lblIDNumber.Text = "ID Number";
-            // 
-            // txtIDNumber
-            // 
-            txtIDNumber.Font = new Font("Segoe UI", 11F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtIDNumber.Location = new Point(320, 285);
-            txtIDNumber.Name = "txtIDNumber";
-            txtIDNumber.Size = new Size(280, 27);
-            txtIDNumber.TabIndex = 15;
-            // 
-            // lblAddress
-            // 
+
+            layoutMain.BackColor = System.Drawing.Color.Transparent;
+            layoutMain.ColumnCount = 2;
+            layoutMain.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 38F));
+            layoutMain.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 62F));
+            layoutMain.Controls.Add(pnlLeftCard, 0, 0);
+            layoutMain.Controls.Add(pnlRightCard, 1, 0);
+            layoutMain.Dock = DockStyle.Fill;
+            layoutMain.RowCount = 1;
+            layoutMain.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+
+            pnlLeftCard.AutoScroll = true;
+            pnlLeftCard.BackColor = System.Drawing.Color.FromArgb(70, 130, 180);
+            pnlLeftCard.Controls.Add(lblFormTitle);
+            pnlLeftCard.Controls.Add(lblDeletedWarning);
+            pnlLeftCard.Controls.Add(lblFirst);
+            pnlLeftCard.Controls.Add(txtFirst);
+            pnlLeftCard.Controls.Add(lblLast);
+            pnlLeftCard.Controls.Add(txtLast);
+            pnlLeftCard.Controls.Add(lblDob);
+            pnlLeftCard.Controls.Add(dtpDob);
+            pnlLeftCard.Controls.Add(lblPhone);
+            pnlLeftCard.Controls.Add(txtPhone);
+            pnlLeftCard.Controls.Add(lblEmail);
+            pnlLeftCard.Controls.Add(txtEmail);
+            pnlLeftCard.Controls.Add(lblIdType);
+            pnlLeftCard.Controls.Add(cmbIdType);
+            pnlLeftCard.Controls.Add(lblIdNum);
+            pnlLeftCard.Controls.Add(txtIdNumber);
+            pnlLeftCard.Controls.Add(lblAddress);
+            pnlLeftCard.Controls.Add(txtAddress);
+            pnlLeftCard.Controls.Add(btnSaveOrUpdate);
+            pnlLeftCard.Controls.Add(btnDelete);
+            pnlLeftCard.Controls.Add(btnClear);
+            pnlLeftCard.Dock = DockStyle.Fill;
+            pnlLeftCard.Margin = new Padding(0, 0, 12, 0);
+            pnlLeftCard.Padding = new Padding(14);
+
+            lblFormTitle.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
+            lblFormTitle.ForeColor = System.Drawing.Color.White;
+            lblFormTitle.Location = new System.Drawing.Point(14, 12);
+            lblFormTitle.Size = new System.Drawing.Size(340, 26);
+            lblFormTitle.Text = "Guest Maintenance — Add New Guest";
+
+            lblDeletedWarning.BackColor = System.Drawing.Color.DarkRed;
+            lblDeletedWarning.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            lblDeletedWarning.ForeColor = System.Drawing.Color.White;
+            lblDeletedWarning.Location = new System.Drawing.Point(14, 42);
+            lblDeletedWarning.Padding = new Padding(6, 4, 6, 4);
+            lblDeletedWarning.Size = new System.Drawing.Size(330, 38);
+            lblDeletedWarning.Text = "This guest was permanently soft-deleted and cannot be restored or edited.";
+            lblDeletedWarning.Visible = false;
+
+            lblFirst.AutoSize = true;
+            lblFirst.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            lblFirst.ForeColor = System.Drawing.Color.White;
+            lblFirst.Location = new System.Drawing.Point(14, 84);
+            lblFirst.Text = "First Name (Letters Only)";
+
+            txtFirst.Font = new System.Drawing.Font("Segoe UI", 10.5F);
+            txtFirst.Location = new System.Drawing.Point(14, 104);
+            txtFirst.PlaceholderText = "Letters only";
+            txtFirst.Width = 158;
+
+            lblLast.AutoSize = true;
+            lblLast.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            lblLast.ForeColor = System.Drawing.Color.White;
+            lblLast.Location = new System.Drawing.Point(182, 84);
+            lblLast.Text = "Last Name (Letters Only)";
+
+            txtLast.Font = new System.Drawing.Font("Segoe UI", 10.5F);
+            txtLast.Location = new System.Drawing.Point(182, 104);
+            txtLast.PlaceholderText = "Letters only";
+            txtLast.Width = 162;
+
+            lblDob.AutoSize = true;
+            lblDob.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            lblDob.ForeColor = System.Drawing.Color.White;
+            lblDob.Location = new System.Drawing.Point(14, 142);
+            lblDob.Text = "Date of Birth (18+ Only)";
+
+            dtpDob.Font = new System.Drawing.Font("Segoe UI", 10.5F);
+            dtpDob.Format = DateTimePickerFormat.Short;
+            dtpDob.Location = new System.Drawing.Point(14, 162);
+            dtpDob.Width = 158;
+
+            lblPhone.AutoSize = true;
+            lblPhone.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            lblPhone.ForeColor = System.Drawing.Color.White;
+            lblPhone.Location = new System.Drawing.Point(182, 142);
+            lblPhone.Text = "Contact No. (7-11 digits)";
+
+            txtPhone.Font = new System.Drawing.Font("Segoe UI", 10.5F);
+            txtPhone.Location = new System.Drawing.Point(182, 162);
+            txtPhone.MaxLength = 11;
+            txtPhone.PlaceholderText = "7-11 digits";
+            txtPhone.Width = 162;
+
+            lblEmail.AutoSize = true;
+            lblEmail.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            lblEmail.ForeColor = System.Drawing.Color.White;
+            lblEmail.Location = new System.Drawing.Point(14, 200);
+            lblEmail.Text = "Email Address";
+
+            txtEmail.Font = new System.Drawing.Font("Segoe UI", 10.5F);
+            txtEmail.Location = new System.Drawing.Point(14, 220);
+            txtEmail.PlaceholderText = "guest@email.com";
+            txtEmail.Width = 330;
+
+            lblIdType.AutoSize = true;
+            lblIdType.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            lblIdType.ForeColor = System.Drawing.Color.White;
+            lblIdType.Location = new System.Drawing.Point(14, 258);
+            lblIdType.Text = "ID Type";
+
+            cmbIdType.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbIdType.Font = new System.Drawing.Font("Segoe UI", 10.5F);
+            cmbIdType.Items.AddRange(new object[] { "Passport", "Driver License", "National ID" });
+            cmbIdType.Location = new System.Drawing.Point(14, 278);
+            cmbIdType.Width = 158;
+
+            lblIdNum.AutoSize = true;
+            lblIdNum.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            lblIdNum.ForeColor = System.Drawing.Color.White;
+            lblIdNum.Location = new System.Drawing.Point(182, 258);
+            lblIdNum.Text = "ID Number";
+
+            txtIdNumber.Font = new System.Drawing.Font("Segoe UI", 10.5F);
+            txtIdNumber.Location = new System.Drawing.Point(182, 278);
+            txtIdNumber.PlaceholderText = "Valid ID Number";
+            txtIdNumber.Width = 162;
+
             lblAddress.AutoSize = true;
-            lblAddress.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblAddress.Location = new Point(20, 340);
-            lblAddress.Name = "lblAddress";
-            lblAddress.Size = new Size(60, 20);
-            lblAddress.TabIndex = 16;
+            lblAddress.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            lblAddress.ForeColor = System.Drawing.Color.White;
+            lblAddress.Location = new System.Drawing.Point(14, 316);
             lblAddress.Text = "Address";
-            // 
-            // txtAddress
-            // 
-            txtAddress.Font = new Font("Segoe UI", 11F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtAddress.Location = new Point(20, 365);
-            txtAddress.Name = "txtAddress";
-            txtAddress.Size = new Size(580, 27);
-            txtAddress.TabIndex = 17;
-            // 
-            // lblGuestPreferences
-            // 
-            lblGuestPreferences.AutoSize = true;
-            lblGuestPreferences.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblGuestPreferences.Location = new Point(20, 420);
-            lblGuestPreferences.Name = "lblGuestPreferences";
-            lblGuestPreferences.Size = new Size(135, 20);
-            lblGuestPreferences.TabIndex = 18;
-            lblGuestPreferences.Text = "Guest Preferences";
-            // 
-            // rtbGuestPreferences
-            // 
-            rtbGuestPreferences.Font = new Font("Segoe UI", 11F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            rtbGuestPreferences.Location = new Point(20, 445);
-            rtbGuestPreferences.Name = "rtbGuestPreferences";
-            rtbGuestPreferences.Size = new Size(580, 130);
-            rtbGuestPreferences.TabIndex = 19;
-            rtbGuestPreferences.Text = "";
-            // 
-            // btnSave
-            // 
-            btnSave.Font = new Font("Calisto MT", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnSave.Location = new Point(20, 605);
-            btnSave.Name = "btnSave";
-            btnSave.Size = new Size(135, 55);
-            btnSave.TabIndex = 20;
-            btnSave.Text = "Save";
-            btnSave.UseVisualStyleBackColor = true;
-            // 
-            // btnUpdate
-            // 
-            btnUpdate.Font = new Font("Calisto MT", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnUpdate.Location = new Point(165, 605);
-            btnUpdate.Name = "btnUpdate";
-            btnUpdate.Size = new Size(135, 55);
-            btnUpdate.TabIndex = 21;
-            btnUpdate.Text = "Update";
-            btnUpdate.UseVisualStyleBackColor = true;
-            // 
-            // btnDelete
-            // 
-            btnDelete.Font = new Font("Calisto MT", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnDelete.Location = new Point(310, 605);
-            btnDelete.Name = "btnDelete";
-            btnDelete.Size = new Size(135, 55);
-            btnDelete.TabIndex = 22;
-            btnDelete.Text = "Delete";
-            btnDelete.UseVisualStyleBackColor = true;
-            // 
-            // btnClear
-            // 
-            btnClear.Font = new Font("Calisto MT", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnClear.Location = new Point(455, 605);
-            btnClear.Name = "btnClear";
-            btnClear.Size = new Size(145, 55);
-            btnClear.TabIndex = 23;
+
+            txtAddress.Font = new System.Drawing.Font("Segoe UI", 10.5F);
+            txtAddress.Location = new System.Drawing.Point(14, 336);
+            txtAddress.PlaceholderText = "Full Address";
+            txtAddress.Width = 330;
+
+            btnSaveOrUpdate.BackColor = System.Drawing.Color.FromArgb(46, 139, 87);
+            btnSaveOrUpdate.FlatAppearance.BorderSize = 0;
+            btnSaveOrUpdate.FlatStyle = FlatStyle.Flat;
+            btnSaveOrUpdate.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            btnSaveOrUpdate.ForeColor = System.Drawing.Color.White;
+            btnSaveOrUpdate.Location = new System.Drawing.Point(14, 382);
+            btnSaveOrUpdate.Size = new System.Drawing.Size(106, 38);
+            btnSaveOrUpdate.Text = "Add Guest";
+            btnSaveOrUpdate.UseVisualStyleBackColor = false;
+
+            btnDelete.BackColor = System.Drawing.Color.Firebrick;
+            btnDelete.Enabled = false;
+            btnDelete.FlatAppearance.BorderSize = 0;
+            btnDelete.FlatStyle = FlatStyle.Flat;
+            btnDelete.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            btnDelete.ForeColor = System.Drawing.Color.White;
+            btnDelete.Location = new System.Drawing.Point(126, 382);
+            btnDelete.Size = new System.Drawing.Size(106, 38);
+            btnDelete.Text = "Delete Guest";
+            btnDelete.UseVisualStyleBackColor = false;
+
+            btnClear.BackColor = System.Drawing.Color.FromArgb(54, 100, 139);
+            btnClear.FlatAppearance.BorderSize = 0;
+            btnClear.FlatStyle = FlatStyle.Flat;
+            btnClear.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            btnClear.ForeColor = System.Drawing.Color.White;
+            btnClear.Location = new System.Drawing.Point(238, 382);
+            btnClear.Size = new System.Drawing.Size(106, 38);
             btnClear.Text = "Clear";
-            btnClear.UseVisualStyleBackColor = true;
-            // 
-            // lblGuestList
-            // 
-            lblGuestList.AutoSize = true;
-            lblGuestList.Font = new Font("Segoe UI", 13F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblGuestList.Location = new Point(680, 75);
-            lblGuestList.Name = "lblGuestList";
-            lblGuestList.Size = new Size(90, 26);
-            lblGuestList.TabIndex = 2;
-            lblGuestList.Text = "Guest List";
-            // 
-            // dgvGuestList
-            // 
-            dgvGuestList.AllowUserToAddRows = false;
-            dgvGuestList.AllowUserToDeleteRows = false;
-            dgvGuestList.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            dgvGuestList.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dgvGuestList.BackgroundColor = Color.White;
-            dgvGuestList.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvGuestList.Columns.AddRange(new DataGridViewColumn[] { colGuestID, colFirstName, colLastName, colContactNumber, colEmailAddress, colNationality });
-            dgvGuestList.Location = new Point(680, 110);
-            dgvGuestList.Name = "dgvGuestList";
-            dgvGuestList.ReadOnly = true;
-            dgvGuestList.RowHeadersVisible = false;
-            dgvGuestList.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvGuestList.Size = new Size(735, 820);
-            dgvGuestList.TabIndex = 3;
-            // 
-            // colGuestID
-            // 
-            colGuestID.HeaderText = "Guest ID";
-            colGuestID.Name = "colGuestID";
-            colGuestID.ReadOnly = true;
-            // 
-            // colFirstName
-            // 
-            colFirstName.HeaderText = "First Name";
-            colFirstName.Name = "colFirstName";
-            colFirstName.ReadOnly = true;
-            // 
-            // colLastName
-            // 
-            colLastName.HeaderText = "Last Name";
-            colLastName.Name = "colLastName";
-            colLastName.ReadOnly = true;
-            // 
-            // colContactNumber
-            // 
-            colContactNumber.HeaderText = "Contact Number";
-            colContactNumber.Name = "colContactNumber";
-            colContactNumber.ReadOnly = true;
-            // 
-            // colEmailAddress
-            // 
-            colEmailAddress.HeaderText = "Email Address";
-            colEmailAddress.Name = "colEmailAddress";
-            colEmailAddress.ReadOnly = true;
-            // 
-            // colNationality
-            // 
-            colNationality.HeaderText = "Nationality";
-            colNationality.Name = "colNationality";
-            colNationality.ReadOnly = true;
-            // 
-            // GuestMaintenanceUserControl
-            // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
-            AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.WhiteSmoke;
-            Controls.Add(dgvGuestList);
-            Controls.Add(lblGuestList);
-            Controls.Add(pnlForm);
-            Controls.Add(lblTitle);
+            btnClear.UseVisualStyleBackColor = false;
+
+            pnlRightCard.BackColor = System.Drawing.Color.White;
+            pnlRightCard.Controls.Add(dgv);
+            pnlRightCard.Controls.Add(pnlRightTop);
+            pnlRightCard.Dock = DockStyle.Fill;
+            pnlRightCard.Padding = new Padding(14);
+
+            pnlRightTop.BackColor = System.Drawing.Color.White;
+            pnlRightTop.Controls.Add(lblSearchTitle);
+            pnlRightTop.Controls.Add(lblSearchSub);
+            pnlRightTop.Controls.Add(txtSearch);
+            pnlRightTop.Controls.Add(flpAdminFilters);
+            pnlRightTop.Dock = DockStyle.Top;
+            pnlRightTop.Height = 84;
+
+            lblSearchTitle.AutoSize = true;
+            lblSearchTitle.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
+            lblSearchTitle.ForeColor = System.Drawing.Color.FromArgb(30, 42, 56);
+            lblSearchTitle.Location = new System.Drawing.Point(0, 2);
+            lblSearchTitle.Text = "Search Guests & Stay History";
+
+            lblSearchSub.AutoSize = true;
+            lblSearchSub.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            lblSearchSub.ForeColor = System.Drawing.Color.DimGray;
+            lblSearchSub.Location = new System.Drawing.Point(2, 28);
+
+            txtSearch.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            txtSearch.Font = new System.Drawing.Font("Segoe UI", 10.5F);
+            txtSearch.Location = new System.Drawing.Point(290, 6);
+            txtSearch.PlaceholderText = "Search name, phone, email...";
+            txtSearch.Width = 250;
+
+            flpAdminFilters.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            flpAdminFilters.Location = new System.Drawing.Point(0, 48);
+            flpAdminFilters.Size = new System.Drawing.Size(540, 32);
+
+            dgv.Dock = DockStyle.Fill;
+
+            BackColor = System.Drawing.Color.FromArgb(244, 246, 249);
+            Controls.Add(layoutMain);
             Name = "GuestMaintenanceUserControl";
-            Size = new Size(1445, 963);
-            pnlForm.ResumeLayout(false);
-            pnlForm.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)dgvGuestList).EndInit();
+            Padding = new Padding(16);
+            Size = new System.Drawing.Size(960, 640);
+
+            layoutMain.ResumeLayout(false);
+            pnlLeftCard.ResumeLayout(false);
+            pnlLeftCard.PerformLayout();
+            pnlRightCard.ResumeLayout(false);
+            pnlRightTop.ResumeLayout(false);
+            pnlRightTop.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)dgv).EndInit();
             ResumeLayout(false);
-            PerformLayout();
         }
 
-        #endregion
-
-        private Panel pnlForm;
-        private Label lblTitle;
-        private Label lblGuestID;
-        private TextBox txtGuestID;
-        private Label lblNationality;
-        private ComboBox cboNationality;
-        private Label lblFirstName;
-        private TextBox txtFirstName;
-        private Label lblLastName;
-        private TextBox txtLastName;
-        private Label lblContactNumber;
-        private TextBox txtContactNumber;
-        private Label lblEmailAddress;
-        private TextBox txtEmailAddress;
-        private Label lblIDType;
-        private ComboBox cboIDType;
-        private Label lblIDNumber;
-        private TextBox txtIDNumber;
-        private Label lblAddress;
-        private TextBox txtAddress;
-        private Label lblGuestPreferences;
-        private RichTextBox rtbGuestPreferences;
-        private Button btnSave;
-        private Button btnUpdate;
-        private Button btnDelete;
-        private Button btnClear;
-        private Label lblGuestList;
-        private DataGridView dgvGuestList;
-        private DataGridViewTextBoxColumn colGuestID;
-        private DataGridViewTextBoxColumn colFirstName;
-        private DataGridViewTextBoxColumn colLastName;
-        private DataGridViewTextBoxColumn colContactNumber;
-        private DataGridViewTextBoxColumn colEmailAddress;
-        private DataGridViewTextBoxColumn colNationality;
+        private TableLayoutPanel layoutMain = null!;
+        private Panel pnlLeftCard = null!;
+        private Label lblFormTitle = null!;
+        private Label lblDeletedWarning = null!;
+        private Label lblFirst = null!;
+        private TextBox txtFirst = null!;
+        private Label lblLast = null!;
+        private TextBox txtLast = null!;
+        private Label lblDob = null!;
+        private DateTimePicker dtpDob = null!;
+        private Label lblPhone = null!;
+        private TextBox txtPhone = null!;
+        private Label lblEmail = null!;
+        private TextBox txtEmail = null!;
+        private Label lblIdType = null!;
+        private ComboBox cmbIdType = null!;
+        private Label lblIdNum = null!;
+        private TextBox txtIdNumber = null!;
+        private Label lblAddress = null!;
+        private TextBox txtAddress = null!;
+        private Button btnSaveOrUpdate = null!;
+        private Button btnDelete = null!;
+        private Button btnClear = null!;
+        private Panel pnlRightCard = null!;
+        private Panel pnlRightTop = null!;
+        private Label lblSearchTitle = null!;
+        private Label lblSearchSub = null!;
+        private TextBox txtSearch = null!;
+        private FlowLayoutPanel flpAdminFilters = null!;
+        private DataGridView dgv = null!;
     }
 }

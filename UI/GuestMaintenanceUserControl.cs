@@ -1,345 +1,242 @@
-﻿
-using System;
-using System.Data;
+﻿using System;
+using System.Collections.Generic;
+using System.Drawing;
+using System.Linq;
 using System.Windows.Forms;
-using Microsoft.Data.SqlClient;
+using BusinessLogic.Controller;
+using Model;
 
 namespace UI
 {
     public partial class GuestMaintenanceUserControl : UserControl
     {
-        private readonly string connectionString = @"Server=.\SQLEXPRESS09;Database=HotelReservationDB;Trusted_Connection=True;TrustServerCertificate=True;";
-
-        private int selectedGuestID = 0;
+        private readonly GuestController _controller = new GuestController();
+        private Guest? _editingGuest;
+        private string _adminFilter = "All";
 
         public GuestMaintenanceUserControl()
         {
             InitializeComponent();
-
-            this.Load += GuestMaintenanceUserControl_Load;
-
-            btnSave.Click += btnSave_Click;
-            btnUpdate.Click += btnUpdate_Click;
-            btnDelete.Click += btnDelete_Click;
-            btnClear.Click += btnClear_Click;
-
-            dgvGuestList.CellClick += dgvGuestList_CellClick;
+            WinTheme.StyleGrid(dgv);
+            InitializeState();
+            WireEvents();
+            this.Load += (s, e) => RefreshGuestList();
         }
 
-        // LOAD FORM
-        private void GuestMaintenanceUserControl_Load(object sender, EventArgs e)
+        private void InitializeState()
         {
-            LoadNationality();
-            LoadIDTypes();
-            LoadGuestList();
-            ClearFields();
+            dtpDob.MaxDate = DateTime.Today;
+            dtpDob.Value = DateTime.Today.AddYears(-25);
+            cmbIdType.SelectedIndex = 2;
+
+            pnlRightTop.Height = UserSession.IsAdmin ? 84 : 52;
+            flpAdminFilters.Visible = UserSession.IsAdmin;
+            lblSearchSub.Text = UserSession.IsAdmin
+                ? "Admin POV: Includes permanently soft-deleted guests (hidden from Front Desk)"
+                : "Click any active guest row to update or soft-delete";
         }
 
-        // NATIONALITY COMBOBOX
-        private void LoadNationality()
+        private void WireEvents()
         {
-            cboNationality.Items.Clear();
+            txtFirst.TextChanged += (s, e) => { txtFirst.Text = WinTheme.LettersOnly(txtFirst.Text); txtFirst.SelectionStart = txtFirst.Text.Length; };
+            txtLast.TextChanged += (s, e) => { txtLast.Text = WinTheme.LettersOnly(txtLast.Text); txtLast.SelectionStart = txtLast.Text.Length; };
+            txtPhone.TextChanged += (s, e) => { txtPhone.Text = WinTheme.DigitsOnly(txtPhone.Text, 11); txtPhone.SelectionStart = txtPhone.Text.Length; };
 
-            cboNationality.Items.AddRange(new string[]
+            btnSaveOrUpdate.Click += BtnSaveOrUpdate_Click;
+            btnDelete.Click += BtnDelete_Click;
+            btnClear.Click += (s, e) => ClearForm();
+
+            txtSearch.TextChanged += (s, e) => RefreshGuestList();
+            dgv.CellClick += Dgv_CellClick;
+        }
+
+        private sealed class GuestGridRow
+        {
+            public int ID { get; init; }
+            public string FullName { get; init; } = string.Empty;
+            public string ContactNo { get; init; } = string.Empty;
+            public string Email { get; init; } = string.Empty;
+            public string RecordState { get; init; } = string.Empty;
+            public string Reservations { get; init; } = string.Empty;
+            public Guest Source { get; init; } = null!;
+        }
+
+        private void RefreshGuestList()
+        {
+            try
             {
-                "Filipino",
-                "American",
-                "British",
-                "Chinese",
-                "Japanese",
-                "Korean",
-                "Australian",
-                "Canadian",
-                "Other"
-            });
-        }
+                List<Guest> all = _controller.GetAllGuests(includeDeleted: UserSession.IsAdmin, searchQuery: txtSearch.Text);
 
-        // ID TYPE COMBOBOX
-        private void LoadIDTypes()
-        {
-            cboIDType.Items.Clear();
-
-            cboIDType.Items.AddRange(new string[]
-            {
-                "Passport",
-                "Driver's License",
-                "National ID",
-                "SSS ID",
-                "PhilHealth ID",
-                "Postal ID",
-                "Voter's ID",
-                "Other"
-            });
-        }
-
-        // LOAD GUEST LIST
-        private void LoadGuestList()
-        {
-            using (SqlConnection con = new SqlConnection(connectionString))
-            {
-                string query = "SELECT * FROM dbo.tblGuests";
-
-                using (SqlDataAdapter adapter = new SqlDataAdapter(query, con))
+                if (UserSession.IsAdmin)
                 {
-                    DataTable dt = new DataTable();
-                    adapter.Fill(dt);
-                    dgvGuestList.DataSource = dt;
+                    flpAdminFilters.Controls.Clear();
+                    var filters = new[]
+                    {
+                        ("All", $"All Records ({all.Count})"),
+                        ("Active", $"Active Guests ({all.Count(g => !g.IsDeleted)})"),
+                        ("Deleted", $"Soft-Deleted Only ({all.Count(g => g.IsDeleted)})")
+                    };
+                    foreach (var (id, label) in filters)
+                    {
+                        bool active = _adminFilter == id;
+                        var btn = new Button
+                        {
+                            Text = label,
+                            AutoSize = true,
+                            Height = 26,
+                            FlatStyle = FlatStyle.Flat,
+                            BackColor = active ? WinTheme.SteelBlue : ColorTranslator.FromHtml("#F1F5F9"),
+                            ForeColor = active ? Color.White : WinTheme.WinNavy,
+                            Font = new Font("Segoe UI", 8f, FontStyle.Bold),
+                            Margin = new Padding(0, 2, 6, 2)
+                        };
+                        btn.FlatAppearance.BorderSize = 1;
+                        btn.Click += (s, e) => { _adminFilter = id; RefreshGuestList(); };
+                        flpAdminFilters.Controls.Add(btn);
+                    }
                 }
-            }
-        }
 
-        // SAVE
-        private void btnSave_Click(object sender, EventArgs e)
-        {
-            if (!ValidateFields())
-                return;
-
-            using (SqlConnection con = new SqlConnection(connectionString))
-            {
-                string query = @"
-            INSERT INTO dbo.tblGuests
-            (FirstName, LastName, ContactNumber, EmailAddress,
-             Nationality, IDType, IDNumber, Address, GuestPreferences)
-            VALUES
-            (@FirstName, @LastName, @ContactNumber, @EmailAddress,
-             @Nationality, @IDType, @IDNumber, @Address, @GuestPreferences);
-
-            SELECT CAST(SCOPE_IDENTITY() AS INT);";
-
-                using (SqlCommand cmd = new SqlCommand(query, con))
+                IEnumerable<Guest> filtered = all;
+                if (UserSession.IsAdmin)
                 {
-                    cmd.Parameters.AddWithValue("@FirstName", txtFirstName.Text.Trim());
-                    cmd.Parameters.AddWithValue("@LastName", txtLastName.Text.Trim());
-                    cmd.Parameters.AddWithValue("@ContactNumber", txtContactNumber.Text.Trim());
-                    cmd.Parameters.AddWithValue("@EmailAddress",
-                        string.IsNullOrWhiteSpace(txtEmailAddress.Text)
-                            ? DBNull.Value : txtEmailAddress.Text.Trim());
-                    cmd.Parameters.AddWithValue("@Nationality",
-                        string.IsNullOrWhiteSpace(cboNationality.Text)
-                            ? DBNull.Value : cboNationality.Text);
-                    cmd.Parameters.AddWithValue("@IDType",
-                        string.IsNullOrWhiteSpace(cboIDType.Text)
-                            ? DBNull.Value : cboIDType.Text);
-                    cmd.Parameters.AddWithValue("@IDNumber",
-                        string.IsNullOrWhiteSpace(txtIDNumber.Text)
-                            ? DBNull.Value : txtIDNumber.Text.Trim());
-                    cmd.Parameters.AddWithValue("@Address",
-                        string.IsNullOrWhiteSpace(txtAddress.Text)
-                            ? DBNull.Value : txtAddress.Text.Trim());
-                    cmd.Parameters.AddWithValue("@GuestPreferences",
-                        string.IsNullOrWhiteSpace(rtbGuestPreferences.Text)
-                            ? DBNull.Value : rtbGuestPreferences.Text.Trim());
-
-                    con.Open();
-
-                    int newGuestID = Convert.ToInt32(cmd.ExecuteScalar());
-
-                    txtGuestID.Text = newGuestID.ToString();
-
-                    MessageBox.Show(
-                        "Guest added successfully!\nGuest ID: " + newGuestID,
-                        "Success",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Information);
+                    if (_adminFilter == "Active") filtered = all.Where(g => !g.IsDeleted);
+                    else if (_adminFilter == "Deleted") filtered = all.Where(g => g.IsDeleted);
                 }
-            }
 
-            LoadGuestList();
-            ClearFields();
-        }
-
-        // UPDATE
-        private void btnUpdate_Click(object sender, EventArgs e)
-        {
-            if (selectedGuestID == 0)
-            {
-                MessageBox.Show("Please select a guest to update.");
-                return;
-            }
-
-            if (!ValidateFields()) return;
-
-            using (SqlConnection con = new SqlConnection(connectionString))
-            {
-                string query = @"UPDATE dbo.tblGuests SET
-                                FirstName = @FirstName,
-                                LastName = @LastName,
-                                ContactNumber = @ContactNumber,
-                                EmailAddress = @EmailAddress,
-                                Nationality = @Nationality,
-                                IDType = @IDType,
-                                IDNumber = @IDNumber,
-                                Address = @Address,
-                                GuestPreferences = @GuestPreferences
-                                WHERE GuestID = @GuestID";
-                using (SqlCommand cmd = new SqlCommand(query, con))
+                dgv.DataSource = filtered.Select(g => new GuestGridRow
                 {
-                    AddParameters(cmd);
-                    cmd.Parameters.AddWithValue("@GuestID", selectedGuestID);
+                    ID = g.GuestID,
+                    FullName = g.FullName,
+                    ContactNo = g.ContactNumber,
+                    Email = g.EmailAddress,
+                    RecordState = g.IsDeleted ? $"Soft-Deleted ({g.DeletedBy})" : "Active",
+                    Reservations = g.ReservationsSummary,
+                    Source = g
+                }).ToList();
 
-                    con.Open();
-                    cmd.ExecuteNonQuery();
-                }
+                if (dgv.Columns["Source"] != null) dgv.Columns["Source"].Visible = false;
             }
-
-            MessageBox.Show("Guest updated successfully!");
-
-            LoadGuestList();
-            ClearFields();
+            catch (Exception ex)
+            {
+                MessageBox.Show("Failed to load guests: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
-        // DELETE
-        private void btnDelete_Click(object sender, EventArgs e)
+        private void Dgv_CellClick(object? sender, DataGridViewCellEventArgs e)
         {
-            if (selectedGuestID == 0)
-            {
-                MessageBox.Show("Please select a guest first.",
-                    "No Selection",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Warning);
-                return;
-            }
+            if (e.RowIndex < 0) return;
+            if (dgv.Rows[e.RowIndex].DataBoundItem is not GuestGridRow row) return;
 
-            DialogResult result = MessageBox.Show(
-                "Are you sure you want to set this guest as inactive?",
-                "Confirm Deactivation",
+            _editingGuest = row.Source;
+            bool isDeleted = _editingGuest.IsDeleted;
+
+            lblFormTitle.Text = isDeleted
+                ? $"Guest #{_editingGuest.GuestID} (Soft-Deleted)"
+                : $"Guest #{_editingGuest.GuestID} — Edit Profile";
+            lblDeletedWarning.Visible = isDeleted;
+
+            txtFirst.Text = _editingGuest.FirstName;
+            txtLast.Text = _editingGuest.LastName;
+            dtpDob.Value = _editingGuest.DateOfBirth ?? DateTime.Today.AddYears(-25);
+            txtPhone.Text = _editingGuest.ContactNumber;
+            txtEmail.Text = _editingGuest.EmailAddress;
+            cmbIdType.SelectedItem = cmbIdType.Items.Contains(_editingGuest.IDType) ? _editingGuest.IDType : "National ID";
+            txtIdNumber.Text = _editingGuest.IDNumber;
+            txtAddress.Text = _editingGuest.Address;
+
+            SetFieldsReadOnly(isDeleted);
+            btnSaveOrUpdate.Text = "Update Guest";
+            btnSaveOrUpdate.Enabled = !isDeleted;
+            btnDelete.Enabled = !isDeleted;
+        }
+
+        private void SetFieldsReadOnly(bool readOnly)
+        {
+            txtFirst.ReadOnly = readOnly;
+            txtLast.ReadOnly = readOnly;
+            dtpDob.Enabled = !readOnly;
+            txtPhone.ReadOnly = readOnly;
+            txtEmail.ReadOnly = readOnly;
+            cmbIdType.Enabled = !readOnly;
+            txtIdNumber.ReadOnly = readOnly;
+            txtAddress.ReadOnly = readOnly;
+        }
+
+        private void ClearForm()
+        {
+            _editingGuest = null;
+            lblFormTitle.Text = "Guest Maintenance — Add New Guest";
+            lblDeletedWarning.Visible = false;
+            txtFirst.Clear();
+            txtLast.Clear();
+            dtpDob.Value = DateTime.Today.AddYears(-25);
+            txtPhone.Clear();
+            txtEmail.Clear();
+            cmbIdType.SelectedIndex = 2;
+            txtIdNumber.Clear();
+            txtAddress.Clear();
+            SetFieldsReadOnly(false);
+            btnSaveOrUpdate.Text = "Add Guest";
+            btnSaveOrUpdate.Enabled = true;
+            btnDelete.Enabled = false;
+        }
+
+        private void BtnSaveOrUpdate_Click(object? sender, EventArgs e)
+        {
+            var g = new Guest
+            {
+                GuestID = _editingGuest?.GuestID ?? 0,
+                FirstName = txtFirst.Text.Trim(),
+                LastName = txtLast.Text.Trim(),
+                DateOfBirth = dtpDob.Value.Date,
+                ContactNumber = txtPhone.Text.Trim(),
+                EmailAddress = txtEmail.Text.Trim(),
+                IDType = cmbIdType.SelectedItem?.ToString() ?? "National ID",
+                IDNumber = txtIdNumber.Text.Trim(),
+                Address = txtAddress.Text.Trim()
+            };
+
+            bool ok = _editingGuest == null
+                ? _controller.AddGuest(g, out string msg)
+                : _controller.UpdateGuest(g, out msg);
+
+            if (ok)
+            {
+                MessageBox.Show(msg, "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                ClearForm();
+                RefreshGuestList();
+            }
+            else
+            {
+                MessageBox.Show(msg, "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+
+        private void BtnDelete_Click(object? sender, EventArgs e)
+        {
+            if (_editingGuest == null || _editingGuest.IsDeleted) return;
+
+            var confirm = MessageBox.Show(
+                $"Are you sure you want to permanently soft-delete {_editingGuest.FullName}?\r\n\r\n" +
+                "• This guest will be permanently hidden from Front Desk screens and booking search.\r\n" +
+                "• Only Administrators can view archived records, and they cannot be restored.\r\n" +
+                "• Soft-delete is blocked if the guest has an active Reserved or Checked-In stay.",
+                $"Permanent Soft Delete — Guest #{_editingGuest.GuestID}",
                 MessageBoxButtons.YesNo,
                 MessageBoxIcon.Warning);
 
-            if (result != DialogResult.Yes)
-                return;
+            if (confirm != DialogResult.Yes) return;
 
-            using (SqlConnection con = new SqlConnection(connectionString))
+            if (_controller.SoftDeleteGuest(_editingGuest.GuestID, out string msg))
             {
-                string query = @"
-            UPDATE dbo.tblGuests
-            SET IsActive = 0
-            WHERE GuestID = @GuestID";
-
-                using (SqlCommand cmd = new SqlCommand(query, con))
-                {
-                    cmd.Parameters.AddWithValue("@GuestID", selectedGuestID);
-
-                    con.Open();
-                    cmd.ExecuteNonQuery();
-                }
+                MessageBox.Show(msg, "Soft-Deleted", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                ClearForm();
+                RefreshGuestList();
             }
-
-            MessageBox.Show("Guest has been set to inactive successfully!",
-                "Success",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Information);
-
-            LoadGuestList();
-            ClearFields();
-        }
-
-        // CLEAR
-        private void btnClear_Click(object sender, EventArgs e)
-        {
-            ClearFields();
-        }
-
-        private void ClearFields()
-        {
-            selectedGuestID = 0;
-
-            txtGuestID.Text = "Auto-generated";
-            txtFirstName.Clear();
-            txtLastName.Clear();
-            txtContactNumber.Clear();
-            txtEmailAddress.Clear();
-            txtIDNumber.Clear();
-            txtAddress.Clear();
-            rtbGuestPreferences.Clear();
-
-            cboNationality.SelectedIndex = -1;
-            cboIDType.SelectedIndex = -1;
-
-            dgvGuestList.ClearSelection();
-        }
-
-        // SELECT GUEST FROM DATAGRIDVIEW
-        private void dgvGuestList_CellClick(object sender, DataGridViewCellEventArgs e)
-        {
-            if (e.RowIndex < 0) return;
-
-            DataGridViewRow row = dgvGuestList.Rows[e.RowIndex];
-
-            selectedGuestID = Convert.ToInt32(row.Cells["GuestID"].Value);
-
-            using (SqlConnection con = new SqlConnection(connectionString))
+            else
             {
-                string query = "SELECT * FROM dbo.tblGuests WHERE GuestID = @GuestID";
-
-                using (SqlCommand cmd = new SqlCommand(query, con))
-                {
-                    cmd.Parameters.AddWithValue("@GuestID", selectedGuestID);
-
-                    con.Open();
-
-                    using (SqlDataReader reader = cmd.ExecuteReader())
-                    {
-                        if (reader.Read())
-                        {
-                            txtGuestID.Text = reader["GuestID"].ToString();
-                            txtFirstName.Text = reader["FirstName"].ToString();
-                            txtLastName.Text = reader["LastName"].ToString();
-                            txtContactNumber.Text = reader["ContactNumber"].ToString();
-                            txtEmailAddress.Text = reader["EmailAddress"].ToString();
-                            cboNationality.Text = reader["Nationality"].ToString();
-                            cboIDType.Text = reader["IDType"].ToString();
-                            txtIDNumber.Text = reader["IDNumber"].ToString();
-                            txtAddress.Text = reader["Address"].ToString();
-                            rtbGuestPreferences.Text = reader["GuestPreferences"].ToString();
-                        }
-                    }
-                }
+                MessageBox.Show(msg, "Cannot Soft-Delete", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
-        }
-
-        // VALIDATION
-        private bool ValidateFields()
-        {
-            if (string.IsNullOrWhiteSpace(txtFirstName.Text) ||
-                string.IsNullOrWhiteSpace(txtLastName.Text) ||
-                string.IsNullOrWhiteSpace(txtContactNumber.Text) ||
-                string.IsNullOrWhiteSpace(txtEmailAddress.Text) ||
-                string.IsNullOrWhiteSpace(txtIDNumber.Text) ||
-                string.IsNullOrWhiteSpace(txtAddress.Text) ||
-                cboNationality.SelectedIndex == -1 ||
-                cboIDType.SelectedIndex == -1)
-            {
-                MessageBox.Show("Please complete all required fields.",
-                    "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-
-                return false;
-            }
-
-            if (!System.Text.RegularExpressions.Regex.IsMatch(
-                txtEmailAddress.Text,
-                @"^[^@\s]+@[^@\s]+\.[^@\s]+$"))
-            {
-                MessageBox.Show("Please enter a valid email address.");
-                txtEmailAddress.Focus();
-                return false;
-            }
-
-            return true;
-        }
-
-        // SQL PARAMETERS
-        private void AddParameters(SqlCommand cmd)
-        {
-            cmd.Parameters.AddWithValue("@FirstName", txtFirstName.Text.Trim());
-            cmd.Parameters.AddWithValue("@LastName", txtLastName.Text.Trim());
-            cmd.Parameters.AddWithValue("@ContactNumber", txtContactNumber.Text.Trim());
-            cmd.Parameters.AddWithValue("@EmailAddress", txtEmailAddress.Text.Trim());
-            cmd.Parameters.AddWithValue("@Nationality", cboNationality.Text);
-            cmd.Parameters.AddWithValue("@IDType", cboIDType.Text);
-            cmd.Parameters.AddWithValue("@IDNumber", txtIDNumber.Text.Trim());
-            cmd.Parameters.AddWithValue("@Address", txtAddress.Text.Trim());
-            cmd.Parameters.AddWithValue("@GuestPreferences", rtbGuestPreferences.Text.Trim());
         }
     }
 }

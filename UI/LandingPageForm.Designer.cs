@@ -2,301 +2,276 @@
 {
     partial class LandingPageForm
     {
-        private System.ComponentModel.IContainer components = null;
+        private System.ComponentModel.IContainer? components = null;
 
         protected override void Dispose(bool disposing)
         {
-            if (disposing && (components != null))
-            {
-                components.Dispose();
-            }
+            if (disposing && (components != null)) components.Dispose();
             base.Dispose(disposing);
         }
 
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(LandingPageForm));
-            btnLogout = new Button();
-            panel1 = new Panel();
+            pnlHeader = new Panel();
+            pnlBrandIcon = new Panel();
+            lblBrandIcon = new Label();
+            lblBrandTitle = new Label();
+            lblBrandSub = new Label();
+            pnlUserPill = new Panel();
+            pnlGreenDot = new Panel();
             lblLoggedInUser = new Label();
-            pictureBox1 = new PictureBox();
-            label2 = new Label();
-            label1 = new Label();
-            panel2 = new Panel();
+            btnLogout = new Button();
+            pnlSidebar = new Panel();
+            pnlNavHeader = new Panel();
+            lblNavCaption = new Label();
+            lblRolePill = new Label();
             flpSidebar = new FlowLayoutPanel();
             btnDashboard = new Button();
             btnRooms = new Button();
-            btnRoomsMaintenance = new Button();
-            btnGuestMaintenance = new Button();
-            btnSearchGuest = new Button();
-            btnRoomReservation = new Button();
             btnReservationStatus = new Button();
+            btnGuestMaintenance = new Button();
             btnCheckInOut = new Button();
             pnlHandlingUC = new Panel();
-            panel1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
-            panel2.SuspendLayout();
+
+            pnlHeader.SuspendLayout();
+            pnlBrandIcon.SuspendLayout();
+            pnlUserPill.SuspendLayout();
+            pnlSidebar.SuspendLayout();
+            pnlNavHeader.SuspendLayout();
             flpSidebar.SuspendLayout();
             SuspendLayout();
 
-            //
-            // panel1 (Top Header)
-            //
-            panel1.BackColor = SystemColors.GradientActiveCaption;
-            panel1.BorderStyle = BorderStyle.FixedSingle;
-            panel1.Controls.Add(lblLoggedInUser);
-            panel1.Controls.Add(pictureBox1);
-            panel1.Controls.Add(label2);
-            panel1.Controls.Add(label1);
-            panel1.Controls.Add(btnLogout);
-            panel1.Location = new Point(0, 0);
-            panel1.Name = "panel1";
-            panel1.Size = new Size(1923, 104);
-            panel1.TabIndex = 1;
+            // pnlHeader (#B0C4DE, 70px)
+            pnlHeader.BackColor = System.Drawing.Color.FromArgb(176, 196, 222);
+            pnlHeader.BorderStyle = BorderStyle.FixedSingle;
+            pnlHeader.Controls.Add(pnlBrandIcon);
+            pnlHeader.Controls.Add(lblBrandTitle);
+            pnlHeader.Controls.Add(lblBrandSub);
+            pnlHeader.Controls.Add(pnlUserPill);
+            pnlHeader.Controls.Add(btnLogout);
+            pnlHeader.Dock = DockStyle.Top;
+            pnlHeader.Location = new System.Drawing.Point(0, 0);
+            pnlHeader.Name = "pnlHeader";
+            pnlHeader.Size = new System.Drawing.Size(1280, 70);
 
-            //
-            // pictureBox1
-            //
-            pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
-            pictureBox1.Location = new Point(24, 3);
-            pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(118, 91);
-            pictureBox1.SizeMode = PictureBoxSizeMode.StretchImage;
-            pictureBox1.TabIndex = 12;
-            pictureBox1.TabStop = false;
+            pnlBrandIcon.BackColor = System.Drawing.Color.FromArgb(70, 130, 180);
+            pnlBrandIcon.Controls.Add(lblBrandIcon);
+            pnlBrandIcon.Location = new System.Drawing.Point(16, 12);
+            pnlBrandIcon.Size = new System.Drawing.Size(44, 44);
 
-            //
-            // label1
-            //
-            label1.AutoSize = true;
-            label1.Font = new Font("Felix Titling", 28F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label1.Location = new Point(171, 8);
-            label1.Name = "label1";
-            label1.Size = new Size(416, 44);
-            label1.TabIndex = 3;
-            label1.Text = "HOTEL RESERVATION";
+            lblBrandIcon.Dock = DockStyle.Fill;
+            lblBrandIcon.Font = new System.Drawing.Font("Georgia", 18F, System.Drawing.FontStyle.Bold);
+            lblBrandIcon.ForeColor = System.Drawing.Color.White;
+            lblBrandIcon.Text = "H";
+            lblBrandIcon.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
 
-            //
-            // label2
-            //
-            label2.AutoSize = true;
-            label2.Font = new Font("Segoe UI", 18F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label2.ForeColor = SystemColors.ActiveCaptionText;
-            label2.Location = new Point(318, 52);
-            label2.Name = "label2";
-            label2.Size = new Size(240, 32);
-            label2.TabIndex = 4;
-            label2.Text = "Management System";
+            lblBrandTitle.AutoSize = true;
+            lblBrandTitle.Font = new System.Drawing.Font("Georgia", 15F, System.Drawing.FontStyle.Bold);
+            lblBrandTitle.ForeColor = System.Drawing.Color.FromArgb(30, 42, 56);
+            lblBrandTitle.Location = new System.Drawing.Point(72, 10);
+            lblBrandTitle.Text = "HOTEL RESERVATION";
 
-            //
-            // lblLoggedInUser
-            //
-            lblLoggedInUser.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblLoggedInUser.ForeColor = Color.FromArgb(30, 42, 56);
-            lblLoggedInUser.Location = new Point(1250, 32);
-            lblLoggedInUser.Name = "lblLoggedInUser";
-            lblLoggedInUser.Size = new Size(445, 30);
-            lblLoggedInUser.TabIndex = 5;
-            lblLoggedInUser.Text = "Signed in: Administrator (Admin)";
-            lblLoggedInUser.TextAlign = ContentAlignment.MiddleRight;
+            lblBrandSub.AutoSize = true;
+            lblBrandSub.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            lblBrandSub.ForeColor = System.Drawing.Color.FromArgb(45, 62, 80);
+            lblBrandSub.Location = new System.Drawing.Point(73, 38);
+            lblBrandSub.Text = "& Billing Management System";
 
-            //
-            // btnLogout
-            //
-            btnLogout.Font = new Font("Calisto MT", 14F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnLogout.Location = new Point(1715, 26);
-            btnLogout.Name = "btnLogout";
-            btnLogout.Size = new Size(160, 41);
-            btnLogout.TabIndex = 0;
+            pnlUserPill.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            pnlUserPill.BackColor = System.Drawing.Color.FromArgb(245, 248, 252);
+            pnlUserPill.BorderStyle = BorderStyle.FixedSingle;
+            pnlUserPill.Controls.Add(pnlGreenDot);
+            pnlUserPill.Controls.Add(lblLoggedInUser);
+            pnlUserPill.Location = new System.Drawing.Point(796, 15);
+            pnlUserPill.Size = new System.Drawing.Size(356, 38);
+
+            pnlGreenDot.BackColor = System.Drawing.Color.FromArgb(46, 139, 87);
+            pnlGreenDot.Location = new System.Drawing.Point(12, 14);
+            pnlGreenDot.Size = new System.Drawing.Size(10, 10);
+
+            lblLoggedInUser.AutoEllipsis = true;
+            lblLoggedInUser.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold);
+            lblLoggedInUser.ForeColor = System.Drawing.Color.FromArgb(30, 42, 56);
+            lblLoggedInUser.Location = new System.Drawing.Point(28, 7);
+            lblLoggedInUser.Size = new System.Drawing.Size(320, 24);
+            lblLoggedInUser.Text = "Signed in: User (Role)";
+
+            btnLogout.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnLogout.BackColor = System.Drawing.Color.FromArgb(70, 130, 180);
+            btnLogout.FlatAppearance.BorderSize = 0;
+            btnLogout.FlatStyle = FlatStyle.Flat;
+            btnLogout.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold);
+            btnLogout.ForeColor = System.Drawing.Color.White;
+            btnLogout.Location = new System.Drawing.Point(1162, 15);
+            btnLogout.Size = new System.Drawing.Size(100, 38);
             btnLogout.Text = "Logout";
-            btnLogout.UseVisualStyleBackColor = true;
+            btnLogout.UseVisualStyleBackColor = false;
             btnLogout.Click += btnLogout_Click;
 
-            //
-            // panel2 (Sidebar Container)
-            //
-            panel2.BackColor = SystemColors.GradientActiveCaption;
-            panel2.BackgroundImageLayout = ImageLayout.Stretch;
-            panel2.BorderStyle = BorderStyle.FixedSingle;
-            panel2.Controls.Add(flpSidebar);
-            panel2.Location = new Point(0, 104);
-            panel2.Name = "panel2";
-            panel2.Size = new Size(468, 975);
-            panel2.TabIndex = 2;
+            // pnlSidebar (#B0C4DE, 268px)
+            pnlSidebar.BackColor = System.Drawing.Color.FromArgb(176, 196, 222);
+            pnlSidebar.BorderStyle = BorderStyle.FixedSingle;
+            pnlSidebar.Controls.Add(flpSidebar);
+            pnlSidebar.Controls.Add(pnlNavHeader);
+            pnlSidebar.Dock = DockStyle.Left;
+            pnlSidebar.Location = new System.Drawing.Point(0, 70);
+            pnlSidebar.Padding = new Padding(10);
+            pnlSidebar.Size = new System.Drawing.Size(268, 650);
 
-            //
-            // flpSidebar
-            //
-            flpSidebar.AutoScroll = true;
+            pnlNavHeader.Dock = DockStyle.Top;
+            pnlNavHeader.Height = 36;
+            pnlNavHeader.Controls.Add(lblNavCaption);
+            pnlNavHeader.Controls.Add(lblRolePill);
+
+            lblNavCaption.AutoSize = true;
+            lblNavCaption.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            lblNavCaption.ForeColor = System.Drawing.Color.FromArgb(45, 62, 80);
+            lblNavCaption.Location = new System.Drawing.Point(4, 7);
+            lblNavCaption.Text = "NAVIGATION";
+
+            lblRolePill.AutoSize = true;
+            lblRolePill.BackColor = System.Drawing.Color.FromArgb(70, 130, 180);
+            lblRolePill.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            lblRolePill.ForeColor = System.Drawing.Color.White;
+            lblRolePill.Location = new System.Drawing.Point(148, 5);
+            lblRolePill.Padding = new Padding(8, 3, 8, 3);
+            lblRolePill.Text = "Front Desk";
+
             flpSidebar.Dock = DockStyle.Fill;
             flpSidebar.FlowDirection = FlowDirection.TopDown;
-            flpSidebar.Location = new Point(0, 0);
-            flpSidebar.Name = "flpSidebar";
-            flpSidebar.Padding = new Padding(56, 20, 0, 20);
-            flpSidebar.Size = new Size(466, 973);
-            flpSidebar.TabIndex = 0;
             flpSidebar.WrapContents = false;
+            flpSidebar.Padding = new Padding(0, 8, 0, 0);
             flpSidebar.Controls.Add(btnDashboard);
             flpSidebar.Controls.Add(btnRooms);
-            flpSidebar.Controls.Add(btnRoomsMaintenance);
-            flpSidebar.Controls.Add(btnGuestMaintenance);
-            flpSidebar.Controls.Add(btnSearchGuest);
-            flpSidebar.Controls.Add(btnRoomReservation);
             flpSidebar.Controls.Add(btnReservationStatus);
+            flpSidebar.Controls.Add(btnGuestMaintenance);
             flpSidebar.Controls.Add(btnCheckInOut);
 
-            //
             // btnDashboard
-            //
-            btnDashboard.Font = new Font("Calisto MT", 14F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnDashboard.Location = new Point(56, 20);
-            btnDashboard.Margin = new Padding(0, 0, 0, 22);
+            btnDashboard.AutoSize = false;
+            btnDashboard.FlatAppearance.BorderSize = 0;
+            btnDashboard.FlatStyle = FlatStyle.Flat;
+            btnDashboard.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            btnDashboard.Margin = new Padding(0, 0, 0, 8);
+            btnDashboard.MinimumSize = new System.Drawing.Size(244, 48);
             btnDashboard.Name = "btnDashboard";
-            btnDashboard.Size = new Size(306, 66);
-            btnDashboard.TabIndex = 0;
+            btnDashboard.Padding = new Padding(14, 0, 8, 0);
+            btnDashboard.Size = new System.Drawing.Size(244, 48);
             btnDashboard.Text = "Dashboard";
-            btnDashboard.UseVisualStyleBackColor = true;
+            btnDashboard.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            btnDashboard.UseVisualStyleBackColor = false;
             btnDashboard.Click += btnDashboard_Click;
 
-            //
             // btnRooms
-            //
-            btnRooms.Font = new Font("Calisto MT", 14F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnRooms.Location = new Point(56, 108);
-            btnRooms.Margin = new Padding(0, 0, 0, 22);
+            btnRooms.AutoSize = false;
+            btnRooms.FlatAppearance.BorderSize = 0;
+            btnRooms.FlatStyle = FlatStyle.Flat;
+            btnRooms.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            btnRooms.Margin = new Padding(0, 0, 0, 8);
+            btnRooms.MinimumSize = new System.Drawing.Size(244, 48);
             btnRooms.Name = "btnRooms";
-            btnRooms.Size = new Size(306, 66);
-            btnRooms.TabIndex = 1;
-            btnRooms.Text = "Rooms";
-            btnRooms.UseVisualStyleBackColor = true;
+            btnRooms.Padding = new Padding(14, 0, 8, 0);
+            btnRooms.Size = new System.Drawing.Size(244, 48);
+            btnRooms.Text = "Room Availability";
+            btnRooms.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            btnRooms.UseVisualStyleBackColor = false;
             btnRooms.Click += btnRooms_Click;
 
-            //
-            // btnRoomsMaintenance
-            //
-            btnRoomsMaintenance.Font = new Font("Calisto MT", 14F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnRoomsMaintenance.Location = new Point(56, 196);
-            btnRoomsMaintenance.Margin = new Padding(0, 0, 0, 22);
-            btnRoomsMaintenance.Name = "btnRoomsMaintenance";
-            btnRoomsMaintenance.Size = new Size(306, 66);
-            btnRoomsMaintenance.TabIndex = 2;
-            btnRoomsMaintenance.Text = "Rooms Maintenance";
-            btnRoomsMaintenance.UseVisualStyleBackColor = true;
-            btnRoomsMaintenance.Click += btnRoomsMaintenance_Click;
-
-            //
-            // btnGuestMaintenance
-            //
-            btnGuestMaintenance.Font = new Font("Calisto MT", 14F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnGuestMaintenance.Location = new Point(56, 284);
-            btnGuestMaintenance.Margin = new Padding(0, 0, 0, 22);
-            btnGuestMaintenance.Name = "btnGuestMaintenance";
-            btnGuestMaintenance.Size = new Size(306, 66);
-            btnGuestMaintenance.TabIndex = 3;
-            btnGuestMaintenance.Text = "Guests";
-            btnGuestMaintenance.UseVisualStyleBackColor = true;
-            btnGuestMaintenance.Click += btnGuestMaintenance_Click;
-
-            //
-            // btnSearchGuest
-            //
-            btnSearchGuest.Font = new Font("Calisto MT", 14F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnSearchGuest.Location = new Point(56, 372);
-            btnSearchGuest.Margin = new Padding(0, 0, 0, 22);
-            btnSearchGuest.Name = "btnSearchGuest";
-            btnSearchGuest.Size = new Size(306, 66);
-            btnSearchGuest.TabIndex = 4;
-            btnSearchGuest.Text = "Search Guest";
-            btnSearchGuest.UseVisualStyleBackColor = true;
-            btnSearchGuest.Click += btnSearchGuest_Click;
-
-            //
-            // btnRoomReservation
-            //
-            btnRoomReservation.Font = new Font("Calisto MT", 14F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnRoomReservation.Location = new Point(56, 460);
-            btnRoomReservation.Margin = new Padding(0, 0, 0, 22);
-            btnRoomReservation.Name = "btnRoomReservation";
-            btnRoomReservation.Size = new Size(306, 66);
-            btnRoomReservation.TabIndex = 5;
-            btnRoomReservation.Text = "Reservation";
-            btnRoomReservation.UseVisualStyleBackColor = true;
-            btnRoomReservation.Click += btnRoomReservation_Click;
-
-            //
             // btnReservationStatus
-            //
-            btnReservationStatus.Font = new Font("Calisto MT", 14F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnReservationStatus.Location = new Point(56, 548);
-            btnReservationStatus.Margin = new Padding(0, 0, 0, 22);
+            btnReservationStatus.AutoSize = false;
+            btnReservationStatus.FlatAppearance.BorderSize = 0;
+            btnReservationStatus.FlatStyle = FlatStyle.Flat;
+            btnReservationStatus.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            btnReservationStatus.Margin = new Padding(0, 0, 0, 8);
+            btnReservationStatus.MinimumSize = new System.Drawing.Size(244, 48);
             btnReservationStatus.Name = "btnReservationStatus";
-            btnReservationStatus.Size = new Size(306, 66);
-            btnReservationStatus.TabIndex = 6;
-            btnReservationStatus.Text = "Reservation Status";
-            btnReservationStatus.UseVisualStyleBackColor = true;
+            btnReservationStatus.Padding = new Padding(14, 0, 8, 0);
+            btnReservationStatus.Size = new System.Drawing.Size(244, 48);
+            btnReservationStatus.Text = "Reservations";
+            btnReservationStatus.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            btnReservationStatus.UseVisualStyleBackColor = false;
             btnReservationStatus.Click += btnReservationStatus_Click;
 
-            //
+            // btnGuestMaintenance
+            btnGuestMaintenance.AutoSize = false;
+            btnGuestMaintenance.FlatAppearance.BorderSize = 0;
+            btnGuestMaintenance.FlatStyle = FlatStyle.Flat;
+            btnGuestMaintenance.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            btnGuestMaintenance.Margin = new Padding(0, 0, 0, 8);
+            btnGuestMaintenance.MinimumSize = new System.Drawing.Size(244, 48);
+            btnGuestMaintenance.Name = "btnGuestMaintenance";
+            btnGuestMaintenance.Padding = new Padding(14, 0, 8, 0);
+            btnGuestMaintenance.Size = new System.Drawing.Size(244, 48);
+            btnGuestMaintenance.Text = "Guests";
+            btnGuestMaintenance.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            btnGuestMaintenance.UseVisualStyleBackColor = false;
+            btnGuestMaintenance.Click += btnGuestMaintenance_Click;
+
             // btnCheckInOut
-            //
-            btnCheckInOut.Font = new Font("Calisto MT", 14F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnCheckInOut.Location = new Point(56, 636);
-            btnCheckInOut.Margin = new Padding(0, 0, 0, 22);
+            btnCheckInOut.AutoSize = false;
+            btnCheckInOut.FlatAppearance.BorderSize = 0;
+            btnCheckInOut.FlatStyle = FlatStyle.Flat;
+            btnCheckInOut.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            btnCheckInOut.Margin = new Padding(0, 0, 0, 8);
+            btnCheckInOut.MinimumSize = new System.Drawing.Size(244, 48);
             btnCheckInOut.Name = "btnCheckInOut";
-            btnCheckInOut.Size = new Size(306, 66);
-            btnCheckInOut.TabIndex = 7;
-            btnCheckInOut.Text = "Check-in/Check-out";
-            btnCheckInOut.UseVisualStyleBackColor = true;
+            btnCheckInOut.Padding = new Padding(14, 0, 8, 0);
+            btnCheckInOut.Size = new System.Drawing.Size(244, 48);
+            btnCheckInOut.Text = "Check-In / Check-Out";
+            btnCheckInOut.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            btnCheckInOut.UseVisualStyleBackColor = false;
             btnCheckInOut.Click += btnCheckInOut_Click;
 
-            //
             // pnlHandlingUC
-            //
-            pnlHandlingUC.BackgroundImageLayout = ImageLayout.Stretch;
-            pnlHandlingUC.BorderStyle = BorderStyle.FixedSingle;
-            pnlHandlingUC.Location = new Point(470, 110);
-            pnlHandlingUC.Name = "pnlHandlingUC";
-            pnlHandlingUC.Size = new Size(1447, 965);
-            pnlHandlingUC.TabIndex = 3;
+            pnlHandlingUC.BackColor = System.Drawing.Color.FromArgb(244, 246, 249);
+            pnlHandlingUC.Dock = DockStyle.Fill;
+            pnlHandlingUC.Location = new System.Drawing.Point(268, 70);
+            pnlHandlingUC.Size = new System.Drawing.Size(1012, 650);
 
-            //
-            // LandingPageForm
-            //
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1920, 1080);
+            BackColor = System.Drawing.Color.FromArgb(244, 246, 249);
+            ClientSize = new System.Drawing.Size(1280, 720);
+            MinimumSize = new System.Drawing.Size(1024, 680);
             Controls.Add(pnlHandlingUC);
-            Controls.Add(panel2);
-            Controls.Add(panel1);
-            FormBorderStyle = FormBorderStyle.None;
+            Controls.Add(pnlSidebar);
+            Controls.Add(pnlHeader);
             Name = "LandingPageForm";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "LandingPageForm";
+            Text = "Hotel Reservation & Billing Management System";
+            WindowState = FormWindowState.Maximized;
             Load += LandingPageForm_Load;
-            panel1.ResumeLayout(false);
-            panel1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
-            panel2.ResumeLayout(false);
+
+            pnlHeader.ResumeLayout(false);
+            pnlHeader.PerformLayout();
+            pnlBrandIcon.ResumeLayout(false);
+            pnlUserPill.ResumeLayout(false);
+            pnlSidebar.ResumeLayout(false);
+            pnlNavHeader.ResumeLayout(false);
+            pnlNavHeader.PerformLayout();
             flpSidebar.ResumeLayout(false);
             ResumeLayout(false);
         }
 
-        private Button btnLogout;
-        private Panel panel1;
-        private Panel panel2;
-        private FlowLayoutPanel flpSidebar;
-        private Label label1;
-        private Label label2;
-        private Label lblLoggedInUser;
-        private Button btnDashboard;
-        private Button btnRooms;
-        private Button btnRoomsMaintenance;
-        private Button btnGuestMaintenance;
-        private Button btnSearchGuest;
-        private Button btnRoomReservation;
-        private Button btnReservationStatus;
-        private Button btnCheckInOut;
-        private PictureBox pictureBox1;
-        private Panel pnlHandlingUC;
+        private Panel pnlHeader = null!;
+        private Panel pnlBrandIcon = null!;
+        private Label lblBrandIcon = null!;
+        private Label lblBrandTitle = null!;
+        private Label lblBrandSub = null!;
+        private Panel pnlUserPill = null!;
+        private Panel pnlGreenDot = null!;
+        private Label lblLoggedInUser = null!;
+        private Button btnLogout = null!;
+        private Panel pnlSidebar = null!;
+        private Panel pnlNavHeader = null!;
+        private Label lblNavCaption = null!;
+        private Label lblRolePill = null!;
+        private FlowLayoutPanel flpSidebar = null!;
+        private Button btnDashboard = null!;
+        private Button btnRooms = null!;
+        private Button btnReservationStatus = null!;
+        private Button btnGuestMaintenance = null!;
+        private Button btnCheckInOut = null!;
+        private Panel pnlHandlingUC = null!;
     }
 }
